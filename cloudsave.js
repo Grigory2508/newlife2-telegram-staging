@@ -27,7 +27,10 @@
   const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, String(v)); } catch (e) {} };
   // Диагностика синхронизации в аналитику (analytics.js подключается после этого файла — берём лениво).
-  const diag = (ev, props) => { try { window.NL2Analytics && window.NL2Analytics.capture(ev, props); } catch (e) {} };
+  // До загрузки analytics.js события копятся в window.__nl2Diag (аудит CODE-15).
+  window.__nl2Diag = window.__nl2Diag || [];
+  const diag = (ev, props) => { try { if (window.NL2Analytics) window.NL2Analytics.capture(ev, props); else if (window.__nl2Diag) window.__nl2Diag.push([ev, props]); } catch (e) {} };
+  const ageS = (ts) => (ts ? Math.round((Date.now() - ts) / 1000) : null);   // нет метки — null, а не «секунды с 1970 года»
 
   // Снимок до старта игры: по нему решаем, чья копия новее.
   const startSync = +lsGet(LS_SYNC) || 0;
@@ -367,8 +370,8 @@
         // Базы игры пустые (их очистил Telegram/браузер), а отметки синхронизации остались — облачная копия всё равно нужна.
         if (!take && atStart && !Object.keys(await dumpDb(DBS[0])).length && !Object.keys(await dumpDb(DBS[1])).length) { take = true; reason = 'start_empty_local'; }
         if (atStart || take) diag('cloud_check', { reason, result: take ? 'restore' : 'keep_local', cloud_gen: meta.gen || 0, cloud_slot: meta.slot || 'c', my_gen: +lsGet(LS_GEN) || 0,
-          cloud_age_s: Math.round((Date.now() - meta.ts) / 1000), local_sync_age_s: Math.round((Date.now() - (atStart ? startSync : +lsGet(LS_SYNC) || 0)) / 1000),
-          local_dirty_age_s: Math.round((Date.now() - (atStart ? startDirty : +lsGet(LS_DIRTY) || 0)) / 1000) });
+          cloud_age_s: ageS(meta.ts), local_sync_age_s: ageS(atStart ? startSync : +lsGet(LS_SYNC) || 0),
+          local_dirty_age_s: ageS(atStart ? startDirty : +lsGet(LS_DIRTY) || 0) });
         if (!take) { if (atStart) log('local copy is current'); return; }
         const { data } = await readCloud();
         const sg = data.sgp ? await unpackSg(data.sgp) : data.sg;   // sgp — сжатая копия (нужны JSON-файлы сборки); до записи в базы
@@ -380,7 +383,7 @@
         if (blockedGen) diag('cloud_restore_recovered', { reason, cloud_gen: meta.gen || 0 });
         blockedGen = 0; blockedLogged = false;
         log('restored from cloud', reason, 'gen', meta.gen, new Date(meta.ts).toISOString());
-        window.NL2Analytics && window.NL2Analytics.capture('cloud_restore', { reason, cloud_gen: meta.gen || 0, cloud_ts: meta.ts });
+        diag('cloud_restore', { reason, cloud_gen: meta.gen || 0, cloud_ts: meta.ts });
         // Игра уже прочитала старые данные — перезапускаем страницу, чтобы она взяла восстановленные.
         if (atStart && !window.__nl2GameStarted) {   // игра ещё не запущена (ждёт облако) — перезагрузка не нужна
           restoring = false; window.__nl2Restoring = false; return;
@@ -411,8 +414,35 @@
   }
   const interrupted = +lsGet(LS_PUSHING) || 0;
   if (interrupted) { try { localStorage.removeItem(LS_PUSHING); } catch (e) {} setTimeout(() => diag('cloud_push_interrupted', { age_s: Math.round((Date.now() - interrupted) / 1000) }), 0); }
-  // index.html ждёт этот промис (не дольше 5 с) и только потом запускает игру: нужная копия загружается сразу.
-  window.NL2CloudReady = check('start') || Promise.resolve();
+  // ---- удаление данных по ссылке t.me/<бот>/<app>?startapp=delete_cloud (аудит CODE-19, политика конфиденциальности) ----
+  const startParam = (tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '';
+  function confirmBox(text) {
+    return new Promise((ok) => {
+      try { window.__nl2Asking = Date.now(); tg.showConfirm(text, (yes) => { window.__nl2Asking = false; ok(!!yes); }); }
+      catch (e) { window.__nl2Asking = false; ok(window.confirm ? window.confirm(text) : false); }
+    });
+  }
+  async function deleteAll() {
+    let done = false; try { done = !!sessionStorage.getItem('nl2_deleted'); } catch (e) {}
+    if (done) return false;
+    try { sessionStorage.setItem('nl2_deleted', '1'); } catch (e) {}
+    const yes = await confirmBox(RU ? 'Удалить весь прогресс New Life 2 — в облаке Telegram и на этом устройстве? Это нельзя отменить.'
+      : 'Delete all New Life 2 progress — in Telegram cloud and on this device? This cannot be undone.');
+    if (!yes) return false;
+    try {
+      const keys = (await ckeys()).filter((k) => /^nl2_/.test(k));
+      for (let i = 0; i < keys.length; i += 50) await cdel(keys.slice(i, i + 50));
+      for (const name of DBS) await new Promise((ok) => { const r = indexedDB.deleteDatabase(name); r.onsuccess = r.onerror = r.onblocked = () => ok(); });
+      for (const k of Object.keys(localStorage)) if (/^nl2_/.test(k)) localStorage.removeItem(k);
+      log('all data deleted', keys.length, 'cloud keys');
+      try { tg.showAlert(RU ? 'Данные игры удалены.' : 'Game data deleted.'); } catch (e) {}
+      return true;
+    } catch (e) { console.warn('[NL2Cloud] delete failed', e); try { tg.showAlert(RU ? 'Не удалось удалить данные. Попробуйте ещё раз.' : 'Could not delete data. Please try again.'); } catch (e2) {} return false; }
+  }
+  // index.html ждёт этот промис и только потом запускает игру: нужная копия загружается сразу.
+  window.NL2CloudReady = startParam === 'delete_cloud'
+    ? deleteAll().then((deleted) => (deleted ? undefined : check('start')))
+    : (check('start') || Promise.resolve());
   // Не успели выгрузить в прошлый раз — выгружаем сразу после старта.
   window.NL2CloudReady.then(() => { if (!restoring && unsynced()) schedule(2000); });
   // Пока игра открыта: проверка облака каждые POLL_MS и при возвращении в окно (окно Telegram Desktop не сворачивается).
