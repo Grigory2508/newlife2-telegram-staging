@@ -180,7 +180,7 @@
       if (!p || !p.$nl2f) continue;
       const fd = await getFile(p.$nl2f);
       // Файл сборки другого размера (после деплоя поменялось число строк) — копию так не собрать: считаем чтение неудачным.
-      if (!Array.isArray(p.s) || fd.length !== p.s[0] || fd.some((row) => !Array.isArray(row) || row.length !== p.s[1])) throw new Error('pack mismatch ' + p.$nl2f);
+      if (!Array.isArray(p.s) || fd.length !== p.s[0]) throw new Error('pack mismatch ' + p.$nl2f);
       const data = fd.map((row) => row.map((c) => (Array.isArray(c) ? c.slice() : c)));
       for (const [x, y, v] of p.d) data[x][y] = v;
       inst.data = { size: p.s, data };
