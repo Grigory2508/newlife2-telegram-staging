@@ -3,7 +3,8 @@
 // плагина Mobile Advert перехватываются и идут в window.NL2Ads.
 //
 // Реклама за награду в Telegram: AdsGram (sad.min.js подключён в index.html).
-// Вне Telegram (нет initData) или без blockId — заглушка: награда выдаётся сразу.
+// Заглушка «награда сразу» — только на localhost/test_tg.html и в тестовой версии (NL2_ADS_TEST_STUB).
+// Вне Telegram на настоящем адресе награды нет: иначе открытая в браузере игра раздаёт всё бесплатно.
 //
 // callback плагина: cb(error, result). error != null => событие "failed".
 
@@ -65,8 +66,11 @@ function makeAdsgramRewarded() {
   };
 }
 
+const stubAllowed = !!(tgInfo.devHost || window.NL2_ADS_TEST_STUB);
 ads.showRewarded ??= makeAdsgramRewarded()
-  || (async (kind) => { console.log('[NL2Ads] rewarded →', kind, '(stub: granted)'); ads.lastOutcome = 'stub'; return true; });
+  || (stubAllowed
+    ? (async (kind) => { console.log('[NL2Ads] rewarded →', kind, '(stub: granted)'); ads.lastOutcome = 'stub'; return true; })
+    : (async (kind) => { console.warn('[NL2Ads] rewarded →', kind, tgInfo.hinted ? '(Telegram SDK missing: no reward)' : '(not in Telegram: no reward)'); ads.lastOutcome = tgInfo.hinted ? 'no_tg_sdk' : 'not_in_telegram'; return false; }));
 ads.showInterstitial ??= async (kind) => { console.log('[NL2Ads] interstitial →', kind, '(stub: skipped)'); };
 // Заглушка отвечает мгновенно, паузить игру не нужно. Настоящую рекламу — нужно (см. ниже).
 ads.pauseGame ??= !!(tgInfo.inTelegram && ADSGRAM_BLOCK_ID);

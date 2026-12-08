@@ -107,9 +107,18 @@
     const u8 = new TextEncoder().encode(JSON.stringify(obj));
     return canGz ? { enc: 'gz64', s: b64(await pipe(u8, new CompressionStream('gzip'))) } : { enc: 'json64', s: b64(u8) };
   }
+  // Нет DecompressionStream (iOS < 16.4) — распаковываем своей копией fflate, она подгружается только в этом случае.
+  let fflateP = null;
+  const loadFflate = () => (fflateP = fflateP || new Promise((ok, no) => {
+    if (window.fflate) return ok(window.fflate);
+    const el = document.createElement('script'); el.src = 'vendor/fflate-0.8.2.min.js';
+    el.onload = () => (window.fflate ? ok(window.fflate) : no(new Error('fflate missing')));
+    el.onerror = () => { fflateP = null; no(new Error('fflate load failed')); };
+    document.head.appendChild(el);
+  }));
   async function decode(enc, s) {
     let u8 = unb64(s);
-    if (enc === 'gz64') u8 = await pipe(u8, new DecompressionStream('gzip'));
+    if (enc === 'gz64') u8 = typeof DecompressionStream === 'function' ? await pipe(u8, new DecompressionStream('gzip')) : (await loadFflate()).gunzipSync(u8);
     return JSON.parse(new TextDecoder().decode(u8));
   }
   async function hash(s) {
@@ -170,6 +179,8 @@
       const p = inst.data;
       if (!p || !p.$nl2f) continue;
       const fd = await getFile(p.$nl2f);
+      // Файл сборки другого размера (после деплоя поменялось число строк) — копию так не собрать: считаем чтение неудачным.
+      if (!Array.isArray(p.s) || fd.length !== p.s[0] || fd.some((row) => !Array.isArray(row) || row.length !== p.s[1])) throw new Error('pack mismatch ' + p.$nl2f);
       const data = fd.map((row) => row.map((c) => (Array.isArray(c) ? c.slice() : c)));
       for (const [x, y, v] of p.d) data[x][y] = v;
       inst.data = { size: p.s, data };
@@ -200,11 +211,14 @@
   window.__nl2Pack = { packSg, unpackSg };   // для тестов
 
   // ---- CloudStorage (колбэки -> промисы) ------------------------------------------------
-  const cget = (k) => new Promise((ok, no) => cs.getItem(k, (e, v) => (e ? no(e) : ok(v))));
-  const cgetMany = (ks) => new Promise((ok, no) => cs.getItems(ks, (e, v) => (e ? no(e) : ok(v))));
-  const cset = (k, v) => new Promise((ok, no) => cs.setItem(k, v, (e, r) => (e ? no(e) : ok(r))));
-  const cdel = (ks) => new Promise((ok) => (ks.length ? cs.removeItems(ks, () => ok()) : ok()));
-  const ckeys = () => new Promise((ok, no) => cs.getKeys((e, v) => (e ? no(e) : ok(v || []))));
+  // У каждого запроса тайм-аут: если Telegram не вызвал колбэк, проверка и выгрузка не должны зависать навсегда.
+  const TIMEOUT_MS = 12000;
+  const tmo = (name, p) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(name + ' timeout')), TIMEOUT_MS))]);
+  const cget = (k) => tmo('getItem', new Promise((ok, no) => cs.getItem(k, (e, v) => (e ? no(e) : ok(v)))));
+  const cgetMany = (ks) => tmo('getItems', new Promise((ok, no) => cs.getItems(ks, (e, v) => (e ? no(e) : ok(v)))));
+  const cset = (k, v) => tmo('setItem', new Promise((ok, no) => cs.setItem(k, v, (e, r) => (e ? no(e) : ok(r)))));
+  const cdel = (ks) => (ks.length ? tmo('removeItems', new Promise((ok) => cs.removeItems(ks, () => ok()))) : Promise.resolve());
+  const ckeys = () => tmo('getKeys', new Promise((ok, no) => cs.getKeys((e, v) => (e ? no(e) : ok(v || [])))));
 
   async function readCloud() {
     const raw = await cget('nl2_meta');
@@ -223,6 +237,9 @@
   // ---- выгрузка в облако -------------------------------------------------------------------
   let timer = null, pushing = false, again = false, restoring = false;
   let checking = null;   // промис проверки облака: пока идёт, не выгружаем (иначе старая копия затрёт новую)
+  // Облачная копия этой версии новее нашей, но прочитать её не удалось. Пока она не загружена,
+  // в облако ничего не пишем: иначе пустая или новая игра затрёт настоящее сохранение.
+  let blockedGen = 0, blockedLogged = false, failedAt = 0, popups = 0;   // popups — окон «повторить» за сессию не больше 3
   async function push(reason) {
     if (checking) { try { await checking; } catch (e) {} }
     if (restoring) return;
@@ -246,8 +263,18 @@
       const h = await hash(s);
       if (h === lsGet(LS_HASH)) { lsSet(LS_SYNC, dirtyAtDump); try { localStorage.removeItem(LS_PUSHING); } catch (e) {} return; }
       let cloudGen = 0, cloudSlot = 'c';
-      try { const m = JSON.parse((await cget('nl2_meta')) || 'null'); if (m) { cloudGen = m.gen || 0; cloudSlot = m.slot || 'c'; } } catch (e) {}
+      stage = 'meta_read';   // не прочитали мету — не знаем, что в облаке: не пишем вслепую
+      { const m = JSON.parse((await cget('nl2_meta')) || 'null'); if (m) { cloudGen = m.gen || 0; cloudSlot = m.slot || 'c'; } }
       const myGen = +lsGet(LS_GEN) || 0;
+      if ((blockedGen && cloudGen >= blockedGen && myGen < blockedGen)) {
+        log('push blocked: unread cloud copy is newer', cloudGen, myGen);
+        if (!blockedLogged) { blockedLogged = true; diag('cloud_push_blocked', { reason, cloud_gen: cloudGen, my_gen: myGen }); }
+        return;
+      }
+      if (cloudGen && !Object.keys(raw.ls).length) {   // локальные базы пустые (их очистили), а в облаке есть копия — не затираем
+        log('push skipped: local storage is empty'); diag('cloud_push_blocked', { reason, cloud_gen: cloudGen, my_gen: myGen, empty_local: true });
+        return;
+      }
       if (cloudGen > myGen) log('cloud changed on another device since last sync — overwriting (last writer wins)', cloudGen, myGen);
       const gen = Math.max(cloudGen, myGen) + 1, slot = cloudSlot === 'a' ? 'b' : 'a';
       const n = Math.ceil(s.length / CHUNK), ts = Date.now();
@@ -297,6 +324,7 @@
   // Берём облачную копию, если её версия новее нашей и у нас нет своих невыгруженных изменений.
   // Если изменения есть с обеих сторон — побеждает более поздняя по времени.
   async function decide(meta, atStart) {
+    if (blockedGen && (meta.gen || 0) >= blockedGen) return true;   // прошлое чтение не удалось — пробуем снова
     const myGen = +lsGet(LS_GEN) || 0;
     const sync = atStart ? startSync : (+lsGet(LS_SYNC) || 0);
     const dirty = atStart ? startDirty : (+lsGet(LS_DIRTY) || 0);
@@ -307,15 +335,37 @@
     }
     return meta.ts > Math.max(sync, dirty);   // копии без счётчика (первая версия) — по времени
   }
+  const userLang = (() => { try { return (tg.initDataUnsafe.user.language_code || '').toLowerCase(); } catch (e) { return ''; } })();
+  const RU = !userLang || userLang.indexOf('ru') === 0 || ['uk', 'be', 'kk'].includes(userLang.slice(0, 2));
+  // Окно Telegram «не удалось загрузить сохранение». Ответ: 'retry' или null (закрыли).
+  function askRetry() {
+    return new Promise((ok) => {
+      try {
+        if (!tg.showPopup || !tg.isVersionAtLeast('6.2')) return ok(null);
+        tg.showPopup({
+          title: RU ? 'Сохранение не загрузилось' : 'Save not loaded',
+          message: RU ? 'Не получилось загрузить сохранение из облака Telegram. Проверьте интернет и нажмите «Повторить». Пока сохранение не загрузится, прогресс на этом устройстве в облако не отправляется — облачная копия не пострадает.'
+            : 'Could not load your save from Telegram cloud. Check your connection and tap Retry. Until it loads, progress on this device is not uploaded, so your cloud save stays safe.',
+          buttons: [{ id: 'retry', type: 'default', text: RU ? 'Повторить' : 'Retry' }, { id: 'later', type: 'cancel' }],
+        }, (id) => { window.__nl2Asking = false; ok(id === 'retry' ? 'retry' : null); });
+        window.__nl2Asking = Date.now();   // index.html (не дольше 40 с) не запускает игру по 20-секундному тайм-ауту, пока окно открыто
+      } catch (e) { ok(null); }
+    });
+  }
   function check(reason) {
     if (checking || restoring) return checking;
-    const atStart = reason === 'start';
+    // после неудачного чтения повторяем не чаще раза в минуту (кроме явного повтора и разворачивания окна)
+    if (blockedGen && reason === 'poll' && Date.now() - failedAt < 60000) return null;
+    const atStart = reason === 'start' || reason === 'retry_start';
+    let failed = null, seenMeta = null;
     checking = (async () => {
       try {
         const raw = await cget('nl2_meta');
         if (!raw) { if (atStart) { log('no cloud copy yet'); diag('cloud_check', { reason, result: 'empty' }); } return; }
-        const meta = JSON.parse(raw);
-        const take = await decide(meta, atStart);
+        const meta = JSON.parse(raw); seenMeta = meta;
+        let take = await decide(meta, atStart);
+        // Базы игры пустые (их очистил Telegram/браузер), а отметки синхронизации остались — облачная копия всё равно нужна.
+        if (!take && atStart && !Object.keys(await dumpDb(DBS[0])).length && !Object.keys(await dumpDb(DBS[1])).length) { take = true; reason = 'start_empty_local'; }
         if (atStart || take) diag('cloud_check', { reason, result: take ? 'restore' : 'keep_local', cloud_gen: meta.gen || 0, cloud_slot: meta.slot || 'c', my_gen: +lsGet(LS_GEN) || 0,
           cloud_age_s: Math.round((Date.now() - meta.ts) / 1000), local_sync_age_s: Math.round((Date.now() - (atStart ? startSync : +lsGet(LS_SYNC) || 0)) / 1000),
           local_dirty_age_s: Math.round((Date.now() - (atStart ? startDirty : +lsGet(LS_DIRTY) || 0)) / 1000) });
@@ -325,7 +375,10 @@
         restoring = true; window.__nl2Restoring = true; clearTimeout(timer); timer = null;
         await loadDb(DBS[0], data.ls || {});
         if (sg && Object.keys(sg).length) await loadDb(DBS[1], sg);
-        lsSet(LS_SYNC, meta.ts); lsSet(LS_DIRTY, meta.ts); lsSet(LS_HASH, ''); lsSet(LS_GEN, meta.gen || 0);
+        // время — местное: часы другого устройства могут спешить, и тогда свои изменения не считались бы невыгруженными
+        const now = Date.now(); lsSet(LS_SYNC, now); lsSet(LS_DIRTY, now); lsSet(LS_HASH, ''); lsSet(LS_GEN, meta.gen || 0);
+        if (blockedGen) diag('cloud_restore_recovered', { reason, cloud_gen: meta.gen || 0 });
+        blockedGen = 0; blockedLogged = false;
         log('restored from cloud', reason, 'gen', meta.gen, new Date(meta.ts).toISOString());
         window.NL2Analytics && window.NL2Analytics.capture('cloud_restore', { reason, cloud_gen: meta.gen || 0, cloud_ts: meta.ts });
         // Игра уже прочитала старые данные — перезапускаем страницу, чтобы она взяла восстановленные.
@@ -337,8 +390,22 @@
       } catch (e) {
         restoring = false; window.__nl2Restoring = false;
         console.warn('[NL2Cloud] restore failed', e);
-        diag('cloud_restore_failed', { reason, error: String((e && e.message) || e).slice(0, 200) });
+        // Запоминаем версию облачной копии: пока её не прочитаем, выгрузка заблокирована (см. push).
+        // версия — из уже прочитанной меты (повторный запрос при зависшем облаке снова ждал бы тайм-аут)
+        const cloudGen = (seenMeta && seenMeta.gen) || 0;
+        const first = !blockedGen;
+        if (cloudGen) blockedGen = Math.max(blockedGen, cloudGen);
+        // при запуске облако не ответило совсем — считаем, что там может быть копия новее нашей
+        else if (atStart && !seenMeta) blockedGen = Math.max(blockedGen, (+lsGet(LS_GEN) || 0) + 1);
+        failedAt = Date.now();
+        if (first || reason !== 'poll') diag('cloud_restore_failed', { reason, cloud_gen: cloudGen, blocked: !!blockedGen, error: String((e && e.message) || e).slice(0, 200) });
+        failed = e;
       } finally { checking = null; }
+      // При запуске игрок решает сам: повторить сейчас или играть, пока сохранение не загрузится (повтор будет в фоне).
+      if (failed && (atStart || reason === 'retry') && blockedGen && popups < 3) {
+        popups++;
+        if (await askRetry() === 'retry') { diag('cloud_retry', { from: reason }); await check(reason === 'retry' ? 'retry' : 'retry_start'); }
+      }
     })();
     return checking;
   }

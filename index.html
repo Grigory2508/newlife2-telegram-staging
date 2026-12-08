@@ -15,7 +15,7 @@
 
 	<link rel="stylesheet" href="style.css">
 	<script src="env.js"></script>
-	<script src="https://telegram.org/js/telegram-web-app.js"></script>
+	<script src="vendor/telegram-web-app.js"></script>
 	<!-- AdsGram нужен только к моменту показа рекламы: грузится, не задерживая старт игры -->
 	<script src="https://sad.adsgram.ai/js/sad.min.js" async></script>
 	<script src="telegram.js"></script>
@@ -55,7 +55,7 @@
 		}
 		var p = window.NL2CloudReady;
 		if (!p || !p.then || navigator.onLine === false) go();
-		else { p.then(go, go); setTimeout(go, 20000); }
+		else { p.then(go, go); setTimeout(function t() { if (window.__nl2Asking && Date.now() - window.__nl2Asking < 40000) setTimeout(t, 1000); else go(); }, 20000); }   // пока открыто окно «Повторить» — ждём ответа
 	})();
 	</script>
 

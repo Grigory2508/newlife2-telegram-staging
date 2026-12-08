@@ -7,7 +7,8 @@
   const APP_VERSION = '1.7.3.0-tg';
   const tg = window.Telegram && window.Telegram.WebApp;
   const inTelegram = !!(tg && tg.initData);
-  const enabled = inTelegram || !!window.NL2_ANALYTICS_FORCE;
+  const hinted = !!(window.NL2Telegram && window.NL2Telegram.hinted);   // открыто из Telegram, даже если SDK не поднялся
+  const enabled = inTelegram || hinted || !!window.NL2_ANALYTICS_FORCE;
   const t0 = Date.now();
   const queue = [];
   let distinctId = null, flushTimer = null;
@@ -63,6 +64,8 @@
     first_open: firstOpen,
     start_param: tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param,
   });
+  // Открыто из Telegram, но SDK не поднялся: облако и реклама в этой сессии не работают.
+  if (hinted && !inTelegram) capture('tg_sdk_missing', { has_tg_object: !!tg });
 
   // События игры видны по записям в её хранилище (см. cloudsave.js: window.NL2Storage).
   if (window.NL2Storage) {

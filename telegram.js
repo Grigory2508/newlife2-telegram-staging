@@ -3,7 +3,12 @@
 (function () {
   const tg = window.Telegram && window.Telegram.WebApp;
   const inTelegram = !!(tg && tg.initData);   // initData пуст, если открыто не из Telegram
-  window.NL2Telegram = { tg, inTelegram };
+  // Второй признак — параметры, которые Telegram передаёт в адресе страницы: он есть, даже если SDK не загрузился.
+  let hinted = false;
+  try { hinted = /tgWebAppData=|tgWebAppPlatform=/.test(location.hash + location.search) || /tgWebAppData/.test(sessionStorage.getItem('__telegram__initParams') || ''); } catch (e) {}   // после перезагрузки страницы SDK хранит параметры здесь
+  // Тестовая среда: localhost или страница-имитация Telegram. Только здесь реклама может давать награду без показа.
+  const devHost = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || /test_tg\.html$/.test(location.pathname);
+  window.NL2Telegram = { tg, inTelegram, hinted: hinted || inTelegram, devHost };
 
   // Ссылки из игры (кнопки "Дневники разработки", документ и т.п.).
   // Рантайм вызывает это вместо перехода на URL, чтобы Mini App не уходил со страницы игры.
