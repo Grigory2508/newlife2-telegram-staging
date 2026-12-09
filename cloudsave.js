@@ -390,6 +390,7 @@
             : 'A newer save from another device is available. Load it? If not, progress from this device will replace it.');
           if (!yes) {
             declinedGen = meta.gen || 1; blockedGen = 0; blockedLogged = false;
+            lsSet(LS_HASH, '');   // иначе выгрузка увидит прежний хэш и не запишет облако
             diag('cloud_restore_declined', { reason, cloud_gen: meta.gen || 0 });
             lsSet(LS_DIRTY, Date.now()); schedule(1000);   // свой прогресс — в облако
             return;

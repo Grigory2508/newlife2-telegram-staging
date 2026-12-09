@@ -37,6 +37,7 @@
   function findBack() {
     const g = window.NL2Game, rt = g && g.runtime; const c = getCanvas();
     if (!rt || !c) return null;
+    if (g.v('Message_Active')) return null;   // открыто окно игры: её кнопки «Назад» в это время не принимают нажатия
     let best = null;
     try {
       for (const ot of rt.GetAllObjectClasses()) {
@@ -70,19 +71,23 @@
   // Esc на компьютере — тоже «Назад».
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && goBack()) e.preventDefault(); });
 
-  // Колесо мыши → короткое перетаскивание (списки вакансий, курсов, городов). Тики за 100 мс складываются.
-  let acc = 0, at = null, wheelTimer = null;
+  // Колесо мыши → перетаскивание списка (вакансии, курсы, города). Мелкие порции (тачпад) копятся, пока не наберётся
+  // 60 px: короткое перетаскивание Construct принимает за нажатие кнопки под курсором.
+  const WHEEL_MIN = 60;
+  let acc = 0, at = null, wheelTimer = null, idleTimer = null;
   window.addEventListener('wheel', (e) => {
     const c = getCanvas(); if (!c) return;
     const rr = c.getBoundingClientRect();
     if (e.clientX < rr.left || e.clientX > rr.right || e.clientY < rr.top || e.clientY > rr.bottom) return;
     e.preventDefault();
     acc += e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY; at = { x: e.clientX, y: e.clientY };
-    if (wheelTimer) return;
+    clearTimeout(idleTimer); idleTimer = setTimeout(() => { acc = 0; }, 500);   // остаток без продолжения забываем
+    if (wheelTimer || synthetic) return;
     wheelTimer = setTimeout(() => {
-      wheelTimer = null; const r = c.getBoundingClientRect();
+      wheelTimer = null; if (Math.abs(acc) < WHEEL_MIN) return;
+      const r = c.getBoundingClientRect();
       const dy = Math.max(-r.height * 0.35, Math.min(r.height * 0.35, -acc)); acc = 0;
-      if (Math.abs(dy) >= 8) drag(at.x, Math.max(r.top + 4, Math.min(r.bottom - 4, at.y)), dy);
+      drag(at.x, Math.max(r.top + 4, Math.min(r.bottom - 4, at.y)), dy);
     }, 100);
   }, { passive: false });
 
