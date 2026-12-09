@@ -13,15 +13,22 @@
 
 	<link rel="icon" type="image/png" href="icons/icon-512.png">
 
-	<link rel="stylesheet" href="style.css">
-	<script src="env.js"></script>
-	<script src="vendor/telegram-web-app.js"></script>
+	<link rel="stylesheet" href="style.css?v=20261209">
+	<script src="env.js?v=20261209"></script>
+	<script src="vendor/telegram-web-app.js?v=20261209"></script>
 	<!-- AdsGram нужен только к моменту показа рекламы: грузится, не задерживая старт игры -->
 	<script src="https://sad.adsgram.ai/js/sad.min.js" async></script>
-	<script src="telegram.js"></script>
-	<script src="cloudsave.js"></script>
-	<script src="analytics.js"></script>
-	<script src="gamehooks.js"></script>
+	<script src="telegram.js?v=20261209"></script>
+	<script src="cloudsave.js?v=20261209"></script>
+	<script src="analytics.js?v=20261209"></script>
+	<script src="gamehooks.js?v=20261209"></script>
+	<script src="tgui.js?v=20261209"></script>
+	<!-- пока ждём облако, браузер уже качает движок и данные игры (аудит CODE-06) -->
+	<link rel="modulepreload" href="scripts/main.js">
+	<link rel="modulepreload" href="scripts/c3main.js">
+	<link rel="modulepreload" href="scripts/c3runtime.js">
+	<link rel="modulepreload" href="scripts/objRefTable.js">
+	<link rel="preload" href="data.json" as="fetch" crossorigin="anonymous">
 
 
 
@@ -41,16 +48,28 @@
 	<script src="scripts/supportcheck.js"></script>
 	<!-- Игра стартует только после загрузки облачного сохранения (cloudsave.js): иначе можно начать играть
 	     на старой копии. Без сети — сразу; если облако не ответило за 20 с — запускаемся с тем, что есть. -->
-	<div id="nl2Wait" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:600 18px/1.4 system-ui,sans-serif;color:#fff;background:#709ea9;z-index:10"></div>
+	<!-- Заставка в цветах меню: держится, пока ждём облако и пока Construct грузит игру (аудит UI-16, CODE-06). -->
+	<style>
+	#nl2Wait{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:10;
+		background:linear-gradient(#58bdd4,#b4ffff);font:600 18px/1.4 system-ui,sans-serif;color:#0b4b5a;transition:opacity .25s}
+	#nl2Wait img{width:min(46vw,220px);height:auto}
+	#nl2Wait i{width:34px;height:34px;border-radius:50%;border:4px solid rgba(11,75,90,.25);border-top-color:#0b4b5a;animation:nl2spin .9s linear infinite}
+	@keyframes nl2spin{to{transform:rotate(360deg)}}
+	</style>
+	<div id="nl2Wait"><img src="icons/loading-logo.png" alt=""><i></i><span id="nl2WaitText"></span></div>
 	<script>
 	(function () {
 		var started = false, wait = document.getElementById("nl2Wait");
 		var tg = window.Telegram && window.Telegram.WebApp, lang = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code;
-		if (wait) wait.textContent = lang && lang.indexOf("ru") !== 0 ? "Loading your save…" : "Загрузка сохранения…";
+		var txt = document.getElementById("nl2WaitText"); if (txt) txt.textContent = lang && lang.indexOf("ru") !== 0 ? "Loading…" : "Загрузка…";
+		function hide() { if (!wait) return; var w = wait; wait = null; w.style.opacity = "0"; setTimeout(function () { w.remove(); }, 300); }
 		function go() {
 			if (started) return; started = true; window.__nl2GameStarted = true;
-			if (wait) wait.remove();
-			["scripts/main.js", "adbridge.js"].forEach(function (src) {
+			// заставка уходит, когда игра показала первый настоящий экран (или через 60 с)
+			var g = window.NL2Game;
+			if (g && g.onLayout) g.onLayout(function (cur) { if (cur && cur !== "PreLoad") hide(); });
+			setTimeout(hide, 60000);
+			["scripts/main.js", "adbridge.js?v=20261209"].forEach(function (src) {
 				var s = document.createElement("script"); s.type = "module"; s.async = false; s.src = src; document.body.appendChild(s);
 			});
 		}

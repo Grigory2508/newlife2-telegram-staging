@@ -63,7 +63,8 @@
     if (exists === false && !create) return null;
     return new Promise((ok, no) => {
       // Существующую базу открываем в её текущей версии; новую создаём версии 1.
-      const r = exists ? indexedDB.open(name) : indexedDB.open(name, 1);
+      // indexedDB.databases() нет (старые WebView) — открываем без номера версии, иначе VersionError (аудит CODE-20).
+      const r = exists === false ? indexedDB.open(name, 1) : indexedDB.open(name);
       // Та же схема, что у localforage в Construct: одна таблица keyvaluepairs, версия 1.
       r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE); };
       r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
@@ -242,7 +243,7 @@
   let checking = null;   // промис проверки облака: пока идёт, не выгружаем (иначе старая копия затрёт новую)
   // Облачная копия этой версии новее нашей, но прочитать её не удалось. Пока она не загружена,
   // в облако ничего не пишем: иначе пустая или новая игра затрёт настоящее сохранение.
-  let blockedGen = 0, blockedLogged = false, failedAt = 0, popups = 0;   // popups — окон «повторить» за сессию не больше 3
+  let blockedGen = 0, blockedLogged = false, failedAt = 0, popups = 0, declinedGen = 0;   // popups — окон «повторить» за сессию не больше 3
   async function push(reason) {
     if (checking) { try { await checking; } catch (e) {} }
     if (restoring) return;
@@ -264,7 +265,7 @@
         ({ enc, s } = await encode({ ls: raw.ls, sg: {} }));
       }
       const h = await hash(s);
-      if (h === lsGet(LS_HASH)) { lsSet(LS_SYNC, dirtyAtDump); try { localStorage.removeItem(LS_PUSHING); } catch (e) {} return; }
+      if (h === lsGet(LS_HASH)) { lsSet(LS_SYNC, dirtyAtDump); try { localStorage.removeItem(LS_PUSHING); } catch (e) {} if (!unsynced()) guard(false); return; }
       let cloudGen = 0, cloudSlot = 'c';
       stage = 'meta_read';   // не прочитали мету — не знаем, что в облаке: не пишем вслепую
       { const m = JSON.parse((await cget('nl2_meta')) || 'null'); if (m) { cloudGen = m.gen || 0; cloudSlot = m.slot || 'c'; } }
@@ -296,6 +297,7 @@
       await cdel(stale);
       lsSet(LS_SYNC, dirtyAtDump); lsSet(LS_HASH, h); lsSet(LS_GEN, gen);
       try { localStorage.removeItem(LS_PUSHING); } catch (e) {}
+      if (!unsynced()) guard(false);
       log('pushed', reason, 'gen', gen, n, 'chunks', s.length, 'chars');
       diag('cloud_push', { reason, gen, cloud_gen_before: cloudGen, my_gen_before: myGen, chunks: n, ms: Date.now() - t0, upload_ms: Date.now() - tUp });
     } catch (e) {
@@ -312,7 +314,13 @@
   window.NL2Cloud = { supported, push: () => push('manual'), readCloud: supported ? readCloud : null };
   if (!supported) { window.NL2CloudReady = Promise.resolve(); log('disabled', inTelegram ? '(CloudStorage < 6.9)' : '(not in Telegram)'); return; }
 
-  window.NL2Storage.onWrite(() => { lsSet(LS_DIRTY, Date.now()); schedule(DEBOUNCE_MS); });
+  // Подтверждение закрытия — только пока есть невыгруженный прогресс (аудит UI-20, CODE-12).
+  let guardOn = false;
+  function guard(on) {
+    if (on === guardOn) return; guardOn = on;
+    try { if (tg.isVersionAtLeast('6.2')) on ? tg.enableClosingConfirmation() : tg.disableClosingConfirmation(); } catch (e) {}
+  }
+  window.NL2Storage.onWrite(() => { lsSet(LS_DIRTY, Date.now()); guard(true); schedule(DEBOUNCE_MS); });
 
   // ---- выгрузка при закрытии/сворачивании ---------------------------------------------------
   // visibilitychange срабатывает не везде (Telegram Desktop при закрытии окна, сворачивание на телефоне),
@@ -373,6 +381,20 @@
           cloud_age_s: ageS(meta.ts), local_sync_age_s: ageS(atStart ? startSync : +lsGet(LS_SYNC) || 0),
           local_dirty_age_s: ageS(atStart ? startDirty : +lsGet(LS_DIRTY) || 0) });
         if (!take) { if (atStart) log('local copy is current'); return; }
+        // Игра уже идёт: не перезагружаем посреди рекламы и спрашиваем игрока (аудит CODE-13).
+        if (!atStart && window.__nl2GameStarted) {
+          if (window.NL2Ads && window.NL2Ads.showing) return;
+          if (declinedGen && (meta.gen || 0) <= declinedGen) return;
+          // После сбоя загрузки (blockedGen) не спрашиваем: настоящее сохранение важнее игры, начатой из-за ошибки.
+          const yes = blockedGen ? true : await confirmBox(RU ? 'На другом устройстве есть более новое сохранение. Загрузить его? Если нет, прогресс с этого устройства заменит его.'
+            : 'A newer save from another device is available. Load it? If not, progress from this device will replace it.');
+          if (!yes) {
+            declinedGen = meta.gen || 1; blockedGen = 0; blockedLogged = false;
+            diag('cloud_restore_declined', { reason, cloud_gen: meta.gen || 0 });
+            lsSet(LS_DIRTY, Date.now()); schedule(1000);   // свой прогресс — в облако
+            return;
+          }
+        }
         const { data } = await readCloud();
         const sg = data.sgp ? await unpackSg(data.sgp) : data.sg;   // sgp — сжатая копия (нужны JSON-файлы сборки); до записи в базы
         restoring = true; window.__nl2Restoring = true; clearTimeout(timer); timer = null;
@@ -440,9 +462,18 @@
     } catch (e) { console.warn('[NL2Cloud] delete failed', e); try { tg.showAlert(RU ? 'Не удалось удалить данные. Попробуйте ещё раз.' : 'Could not delete data. Please try again.'); } catch (e2) {} return false; }
   }
   // index.html ждёт этот промис и только потом запускает игру: нужная копия загружается сразу.
-  window.NL2CloudReady = startParam === 'delete_cloud'
+  // Тёмная тема Telegram у нового игрока — включаем второй (тёмный) дизайн игры: UIStyle = 1 (аудит UI-08).
+  async function themeDefault() {
+    try {
+      if (tg.colorScheme !== 'dark') return;
+      if (Object.keys(await dumpDb(DBS[0])).length) return;   // не новый игрок (или копия из облака) — его выбор не трогаем
+      window.__nl2Restoring = true; try { await loadDb(DBS[0], { UIStyle: 1 }); } finally { window.__nl2Restoring = false; }
+      log('dark theme: UIStyle = 1');
+    } catch (e) {}
+  }
+  window.NL2CloudReady = (startParam === 'delete_cloud'
     ? deleteAll().then((deleted) => (deleted ? undefined : check('start')))
-    : (check('start') || Promise.resolve());
+    : (check('start') || Promise.resolve())).then(themeDefault, themeDefault);
   // Не успели выгрузить в прошлый раз — выгружаем сразу после старта.
   window.NL2CloudReady.then(() => { if (!restoring && unsynced()) schedule(2000); });
   // Пока игра открыта: проверка облака каждые POLL_MS и при возвращении в окно (окно Telegram Desktop не сворачивается).

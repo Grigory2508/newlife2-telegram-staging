@@ -122,15 +122,17 @@ function patch() {
   // suspendRuntime/resumeRuntime подкладывает в api сам плагин Mobile Advert.
   const withPause = async (fn) => {
     const pause = ads.pauseGame;
+    ads.showing = true;   // cloudsave.js не перезагружает страницу посреди показа (аудит CODE-13)
     if (pause && api.suspendRuntime) api.suspendRuntime();
     try { return await fn(); }
-    finally { if (pause && api.resumeRuntime) api.resumeRuntime(); }
+    finally { ads.showing = false; if (pause && api.resumeRuntime) api.resumeRuntime(); }
   };
   const rewarded = (kind) => async (...a) => { const cb = last(a);
     let granted; const t = Date.now(); ads.lastOutcome = 'unknown'; const place = placementInfo();
     try { granted = await withPause(() => ads.showRewarded(kind)); }
     catch (e) { report(kind, false, 'exception', t, place); return fail(cb, String(e)); }
     report(kind, granted, ads.lastOutcome, t, place);
+    if (!granted && window.NL2Haptic) window.NL2Haptic('error');
     // Рантайм уже снят с паузы, поэтому OnVideoComplete / OnVideoCancelled сработают сразу.
     granted ? ok(cb, JSON.stringify(['Reward', 1])) : fail(cb, 'closed with no reward');
   };

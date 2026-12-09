@@ -39,11 +39,11 @@
   try {
     tg.ready();
     tg.expand();
-    if (v('6.1')) { tg.setHeaderColor('#008ca7'); tg.setBackgroundColor('#59bed4'); }
-    if (v('7.10')) tg.setBottomBarColor('#008ca7');
+    // Один цвет с шапкой и нижней панелью игры: поля вокруг холста сливаются с Telegram (аудит UI-02).
+    if (v('6.1')) { tg.setHeaderColor('#008ea9'); tg.setBackgroundColor('#008ea9'); }
+    if (v('7.10')) tg.setBottomBarColor('#008ea9');
     if (v('7.7')) tg.disableVerticalSwipes();   // свайп по игре не сворачивает Mini App
     if (v('8.0')) tg.lockOrientation();         // портрет, как на телефоне
-    // Случайный свайп вниз или крестик не закрывают игру молча: Telegram переспросит.
-    if (v('6.2')) tg.enableClosingConfirmation();
+    // Подтверждение закрытия включает cloudsave.js, только пока есть невыгруженный прогресс (аудит UI-20, CODE-12).
   } catch (e) { console.warn('[NL2Telegram]', e); }
 })();

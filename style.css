@@ -6,7 +6,7 @@ html, body {
 }
 
 body {
-	background: #709ea9;
+	background: #008ea9;   /* цвет шапки и нижней панели игры: поля letterbox сливаются с ними (аудит UI-02) */
 	color: white;
 }
 
