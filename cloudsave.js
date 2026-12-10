@@ -223,11 +223,24 @@
   const cset = (k, v) => tmo('setItem', new Promise((ok, no) => cs.setItem(k, v, (e, r) => (e ? no(e) : ok(r)))));
   const cdel = (ks) => (ks.length ? tmo('removeItems', new Promise((ok) => cs.removeItems(ks, () => ok()))) : Promise.resolve());
   const ckeys = () => tmo('getKeys', new Promise((ok, no) => cs.getKeys((e, v) => (e ? no(e) : ok(v || [])))));
+  // Мета облачной копии. Повреждённая (не JSON или без n/len/enc) считается «копии нет»: прочитать такую копию
+  // всё равно нельзя, а если считать её сбоем чтения, выгрузка блокировалась бы навсегда (ревью кода, cloudsave).
+  // Следующая выгрузка перезапишет мету исправной.
+  let metaInvalidLogged = false;
+  function parseMeta(raw) {
+    if (!raw) return null;
+    let m = null;
+    try { m = JSON.parse(raw); } catch (e) {}
+    if (m && typeof m === 'object' && Number.isInteger(m.n) && m.n > 0 && m.n <= MAX_CHUNKS && typeof m.len === 'number' && typeof m.enc === 'string') return m;
+    if (!metaInvalidLogged) { metaInvalidLogged = true; log('cloud meta is invalid — treating as no cloud copy'); diag('cloud_meta_invalid', { sample: String(raw).slice(0, 80) }); }
+    return null;
+  }
 
   async function readCloud() {
     const raw = await cget('nl2_meta');
     if (!raw) return null;
-    const meta = JSON.parse(raw);
+    const meta = parseMeta(raw);
+    if (!meta) return null;
     const names = Array.from({ length: meta.n }, (_, i) => 'nl2_' + (meta.slot || 'c') + i);
     let s = '';
     for (let i = 0; i < names.length; i += 50) {   // getItems — пачками
@@ -268,7 +281,7 @@
       if (h === lsGet(LS_HASH)) { lsSet(LS_SYNC, dirtyAtDump); try { localStorage.removeItem(LS_PUSHING); } catch (e) {} if (!unsynced()) guard(false); return; }
       let cloudGen = 0, cloudSlot = 'c';
       stage = 'meta_read';   // не прочитали мету — не знаем, что в облаке: не пишем вслепую
-      { const m = JSON.parse((await cget('nl2_meta')) || 'null'); if (m) { cloudGen = m.gen || 0; cloudSlot = m.slot || 'c'; } }
+      { const m = parseMeta(await cget('nl2_meta')); if (m) { cloudGen = m.gen || 0; cloudSlot = m.slot || 'c'; } }
       const myGen = +lsGet(LS_GEN) || 0;
       if ((blockedGen && cloudGen >= blockedGen && myGen < blockedGen)) {
         log('push blocked: unread cloud copy is newer', cloudGen, myGen);
@@ -373,7 +386,9 @@
       try {
         const raw = await cget('nl2_meta');
         if (!raw) { if (atStart) { log('no cloud copy yet'); diag('cloud_check', { reason, result: 'empty' }); } return; }
-        const meta = JSON.parse(raw); seenMeta = meta;
+        const meta = parseMeta(raw);
+        if (!meta) { if (atStart) diag('cloud_check', { reason, result: 'invalid_meta' }); return; }
+        seenMeta = meta;
         let take = await decide(meta, atStart);
         // Базы игры пустые (их очистил Telegram/браузер), а отметки синхронизации остались — облачная копия всё равно нужна.
         if (!take && atStart && !Object.keys(await dumpDb(DBS[0])).length && !Object.keys(await dumpDb(DBS[1])).length) { take = true; reason = 'start_empty_local'; }

@@ -13,17 +13,17 @@
 
 	<link rel="icon" type="image/png" href="icons/icon-512.png">
 
-	<link rel="stylesheet" href="style.css?v=20261209c">
-	<script src="env.js?v=20261209c"></script>
-	<script src="vendor/telegram-web-app.js?v=20261209c"></script>
+	<link rel="stylesheet" href="style.css?v=20261211a">
+	<script src="env.js?v=20261211a"></script>
+	<script src="vendor/telegram-web-app.js?v=20261211a"></script>
 	<!-- AdsGram нужен только к моменту показа рекламы: грузится, не задерживая старт игры -->
 	<script src="https://sad.adsgram.ai/js/sad.min.js" async></script>
-	<script src="telegram.js?v=20261209c"></script>
-	<script src="cloudsave.js?v=20261209c"></script>
-	<script src="analytics.js?v=20261209c"></script>
-	<script src="gamehooks.js?v=20261209c"></script>
-	<script src="tgui.js?v=20261209c"></script>
-	<script src="growth.js?v=20261209c"></script>
+	<script src="telegram.js?v=20261211a"></script>
+	<script src="cloudsave.js?v=20261211a"></script>
+	<script src="analytics.js?v=20261211a"></script>
+	<script src="gamehooks.js?v=20261211a"></script>
+	<script src="tgui.js?v=20261211a"></script>
+	<script src="growth.js?v=20261211a"></script>
 	<!-- пока ждём облако, браузер уже качает движок и данные игры (аудит CODE-06) -->
 	<link rel="modulepreload" href="scripts/main.js">
 	<link rel="modulepreload" href="scripts/c3main.js">
@@ -71,7 +71,7 @@
 			var g = window.NL2Game;
 			if (g && g.onLayout) g.onLayout(function (cur) { if (cur && cur !== "PreLoad") hide(); });
 			setTimeout(hide, 60000);
-			["scripts/main.js", "adbridge.js?v=20261209c"].forEach(function (src) {
+			["scripts/main.js", "adbridge.js?v=20261211a"].forEach(function (src) {
 				var s = document.createElement("script"); s.type = "module"; s.async = false; s.src = src; document.body.appendChild(s);
 			});
 		}

@@ -26,15 +26,39 @@
   const cs = inTelegram && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9') ? tg.CloudStorage : null;
 
   const newId = () => 'u_' + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+  // id из облака: 'ok' + значение (может быть пустым — id ещё нет) или 'unknown' (тайм-аут, ошибка).
+  const readAid = (ms) => new Promise((ok) => {
+    const t = setTimeout(() => ok({ st: 'unknown' }), ms);
+    try { cs.getItem('nl2_aid', (e, v) => { clearTimeout(t); ok(e ? { st: 'unknown' } : { st: 'ok', v: v || '' }); }); } catch (e) { clearTimeout(t); ok({ st: 'unknown' }); }
+  });
+  const writeAid = (id) => { try { cs.setItem('nl2_aid', id, () => {}); } catch (e) {} };
+  // Облако не ответило: работаем под временным id и НЕ пишем его в облако (иначе затрём настоящий id
+  // игрока с другого устройства — ревью кода, analytics). Позже перечитываем облако: если там есть свой id —
+  // переходим на него и склеиваем временный через $create_alias; если пусто — записываем временный.
+  function reconcile(tmpId, attempt) {
+    setTimeout(async () => {
+      const r = await readAid(8000);
+      if (r.st === 'unknown') { if (attempt < 3) reconcile(tmpId, attempt + 1); return; }
+      try { localStorage.removeItem('nl2_uid_tmp'); } catch (e) {}
+      if (!r.v) { writeAid(tmpId); return; }
+      if (r.v === tmpId) return;
+      distinctId = r.v; lsSet('nl2_uid', r.v);
+      if (!enabled) return;
+      queue.push({ event: '$create_alias', distinct_id: r.v, timestamp: new Date().toISOString(), properties: Object.assign(base(), { alias: tmpId }) });
+      if (!flushTimer) flushTimer = setTimeout(() => flush(false), 3000);
+    }, attempt === 1 ? 30000 : 60000);
+  }
   const ready = (async () => {
     let id = lsGet('nl2_uid');
+    const tmp = !!lsGet('nl2_uid_tmp');
+    if (id && tmp && cs) reconcile(id, 1);   // прошлый запуск не дождался облака — сверяем сейчас
     if (!id && cs) {
-      id = await new Promise((ok) => {
-        const t = setTimeout(() => ok(null), 4000);
-        try { cs.getItem('nl2_aid', (e, v) => { clearTimeout(t); ok(!e && v ? v : null); }); } catch (e) { clearTimeout(t); ok(null); }
-      });
+      const r = await readAid(4000);
+      if (r.st === 'ok' && r.v) id = r.v;
+      else if (r.st === 'ok') { id = newId(); writeAid(id); }
+      else { id = newId(); lsSet('nl2_uid_tmp', '1'); reconcile(id, 1); }
     }
-    if (!id) { id = newId(); if (cs) { try { cs.setItem('nl2_aid', id, () => {}); } catch (e) {} } }
+    if (!id) id = newId();
     lsSet('nl2_uid', id); distinctId = id;
   })();
 
