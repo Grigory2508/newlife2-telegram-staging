@@ -74,7 +74,7 @@
   }
 
   // ---------- события ----------
-  // id: { when(s) → bool, chain (продолжение без жребия), repeat (можно снова), text, options: [{ text, if(s), go(s) → {eff, res} }] }
+  // id: { when(s) → bool, chain (продолжение без жребия), repeat (можно снова), text, options: [{ text, if(s), cost, go(s) → {eff, res} }] }
   const R = (ru, en) => ({ ru, en });
   const EV = {
     bully: {
@@ -124,7 +124,7 @@
         : R('Тест показал две полоски. Отец — тот, с вечеринки, и вы почти ничего о нём не знаете.', 'The test shows two lines. The father is the one from the party, and you barely know him.')),
       options: [
         { text: R('Признать ребёнка', 'Accept the child'), if: (s) => s.male, go: (s) => ({ eff: { feel: 5, flags: { alimony: s.age + 18, childOut: s.age } }, res: R('Ребёнок будет жить с матерью. Вы платите алименты: 1 000$ в год до его совершеннолетия.', 'The child will live with the mother. You pay child support: $1,000 a year until they turn 18.') }) },
-        { text: R('Уговорить на аборт', 'Talk her into an abortion'), if: (s) => s.male, go: () => ({ eff: { money: -500, feel: -10 }, res: R('Вы оплатили клинику. Больше вы не созванивались.', 'You paid for the clinic. You never spoke again.') }) },
+        { text: R('Уговорить на аборт', 'Talk her into an abortion'), cost: 500, if: (s) => s.male, go: () => ({ eff: { money: -500, feel: -10 }, res: R('Вы оплатили клинику. Больше вы не созванивались.', 'You paid for the clinic. You never spoke again.') }) },
         { text: R('Исчезнуть', 'Disappear'), if: (s) => s.male, go: (s) => ({ eff: { flags: { runaway: s.age } }, res: R('Вы сменили номер. Кажется, пронесло.', 'You changed your number. Looks like you got away with it.') }) },
         { text: R('Сделать аборт', 'Have an abortion'), if: (s) => !s.male, go: () => ({ eff: { health: -10, feel: -15 }, res: R('Вы решили, что сейчас не время. Это решение далось тяжело.', 'You decided now was not the time. It was a hard decision.') }) },
         { text: R('Родить и отдать в детдом', 'Give birth and give the baby up'), if: (s) => !s.male, go: () => ({ eff: { feel: -25 }, res: R('Вы подписали бумаги и ушли, не оглядываясь. Иногда вы думаете, как он там.', 'You signed the papers and left without looking back. Sometimes you wonder how the child is doing.') }) },
@@ -136,7 +136,7 @@
       text: R('Вас нашли. Мать ребёнка подала в суд: алименты за все годы и дальше — до совершеннолетия.', 'They found you. The child’s mother has sued: child support for all the past years and until the child turns 18.'),
       options: [
         { text: R('Платить', 'Pay'), go: (s) => ({ eff: { money: -1000 * (s.age - S.flags.runaway), feel: -5, unflag: ['runaway'], flags: { alimony: S.flags.runaway + 18, childOut: S.flags.runaway } }, res: R('Долг удержали сразу. Дальше — 1 000$ в год.', 'The debt was taken at once. From now on it is $1,000 a year.') }) },
-        { text: R('Нанять юриста', 'Hire a lawyer'), go: (s) => {
+        { text: R('Нанять юриста', 'Hire a lawyer'), cost: 1500, go: (s) => {
           const debt = 1000 * (s.age - S.flags.runaway);
           return rnd() < 0.5
             ? { eff: { money: -1500, unflag: ['runaway'], flags: { alimony: S.flags.runaway + 18, childOut: S.flags.runaway } }, res: R('Юрист добился списания долга. Платить придётся только дальше — 1 000$ в год.', 'The lawyer got the debt written off. You only pay from now on: $1,000 a year.') }
@@ -150,7 +150,7 @@
       repeat: true,
       text: R('Неприятный зуд и жжение. Похоже, вы что-то подхватили.', 'An unpleasant itching and burning. Looks like you caught something.'),
       options: [
-        { text: R('К врачу', 'See a doctor'), go: () => ({ eff: { money: -300 }, res: R('Неделя таблеток — и всё прошло. Врач посоветовал не забывать о защите.', 'A week of pills and it cleared up. The doctor reminded you about protection.') }) },
+        { text: R('К врачу', 'See a doctor'), cost: 300, go: () => ({ eff: { money: -300 }, res: R('Неделя таблеток — и всё прошло. Врач посоветовал не забывать о защите.', 'A week of pills and it cleared up. The doctor reminded you about protection.') }) },
         { text: R('Само пройдёт', 'It will pass'), go: (s) => ({ eff: { health: -10, flags: { infected: s.age } }, res: R('Через месяц стало тише. Но, кажется, не прошло.', 'A month later it eased off. But it does not seem to be gone.') }) },
       ],
     },
@@ -159,7 +159,7 @@
       when: (s) => S.flags.infected !== undefined && s.age === S.flags.infected + 1,
       text: R('Инфекция вернулась, теперь с осложнениями.', 'The infection is back, now with complications.'),
       options: [
-        { text: R('Лечиться', 'Get treatment'), go: () => ({ eff: { money: -600, unflag: ['infected'] }, res: R('Лечение дороже и дольше, но врачи справились.', 'Treatment took longer and cost more, but the doctors managed.') }) },
+        { text: R('Лечиться', 'Get treatment'), cost: 600, go: () => ({ eff: { money: -600, unflag: ['infected'] }, res: R('Лечение дороже и дольше, но врачи справились.', 'Treatment took longer and cost more, but the doctors managed.') }) },
         { text: R('Терпеть', 'Tough it out'), go: () => ({ eff: { health: -10, unflag: ['infected'] }, res: R('Со временем стало легче. Здоровье уже не то.', 'In time it got easier. Your health is not what it was.') }) },
       ],
     },
@@ -179,8 +179,8 @@
       when: (s) => s.rel === 2 && s.spouse && (s.years >= 7 || s.spouseRel < 30),
       text: R('Вы с супругом живёте как соседи: разговоры только о счетах, вечера — в разных комнатах.', 'You and your spouse live like flatmates: you only talk about bills and spend evenings in different rooms.'),
       options: [
-        { text: R('Семейный психолог', 'Couples therapy'), go: () => ({ eff: { money: -1500, rel: 10 }, res: R('Было неловко, но вы впервые за годы поговорили по-настоящему.', 'It was awkward, but for the first time in years you really talked.') }) },
-        { text: R('Отпуск вдвоём', 'A holiday together'), go: () => ({ eff: { money: -3000, rel: 15, feel: 10 }, res: R('Две недели у моря напомнили, почему вы когда-то поженились.', 'Two weeks by the sea reminded you why you got married.') }) },
+        { text: R('Семейный психолог', 'Couples therapy'), cost: 1500, go: () => ({ eff: { money: -1500, rel: 10 }, res: R('Было неловко, но вы впервые за годы поговорили по-настоящему.', 'It was awkward, but for the first time in years you really talked.') }) },
+        { text: R('Отпуск вдвоём', 'A holiday together'), cost: 3000, go: () => ({ eff: { money: -3000, rel: 15, feel: 10 }, res: R('Две недели у моря напомнили, почему вы когда-то поженились.', 'Two weeks by the sea reminded you why you got married.') }) },
         { text: R('Пусть идёт как идёт', 'Let it be'), go: () => ({ eff: { rel: -10 }, res: R('Ничего не изменилось. Холод между вами стал привычным.', 'Nothing changed. The chill between you became the norm.') }) },
       ],
     },
@@ -196,7 +196,7 @@
       when: (s) => s.age >= 45 && s.age <= 65,
       text: R('Поликлиника зовёт на диспансеризацию: анализы, кардиограмма, УЗИ.', 'The clinic invites you for a full check-up: blood tests, ECG, ultrasound.'),
       options: [
-        { text: R('Пройти обследование', 'Get checked'), go: (s) => ({ eff: s.disease ? { money: -800 } : { money: -800, feel: 5 },
+        { text: R('Пройти обследование', 'Get checked'), cost: 800, go: (s) => ({ eff: s.disease ? { money: -800 } : { money: -800, feel: 5 },
           res: s.disease ? R('Врачи нашли болезнь. Нажмите на сердце на главном экране, чтобы лечиться.', 'The doctors found an illness. Tap the heart on the main screen to get treatment.')
             : R('Всё в норме. Врач даже похвалил ваше давление.', 'All clear. The doctor even praised your blood pressure.') }) },
         { text: R('Не ходить по врачам', 'Skip the doctors'), go: () => ({ eff: {}, res: R('«Меньше знаешь — крепче спишь», — решили вы.', '“What you don’t know can’t hurt you,” you decided.') }) },
@@ -222,6 +222,8 @@
   const ORDER = Object.keys(EV);
 
   // ---------- выбор события ----------
+  // Вариант доступен: его условие выполнено и на платный хватает денег (бесплатный вариант есть в каждом событии).
+  const avail = (o, s) => (!o.if || o.if(s)) && (!o.cost || s.money >= o.cost);
   const txt = (r, s) => { const o = typeof r === 'function' ? r(s) : r; return o[lang()] || o.ru; };
   function canShow(id, s) {
     const e = EV[id];
@@ -230,7 +232,7 @@
       if (typeof e.repeat === 'number' && s.age - S.shown[id] < e.repeat) return false;
     }
     try { if (!e.when(s)) return false; } catch (x) { return false; }
-    return e.options.some((o) => !o.if || o.if(s));
+    return e.options.some((o) => avail(o, s));
   }
   function pick(s) {
     // продолжения цепочек — в свой год, без общего жребия и паузы
@@ -292,7 +294,7 @@
   function show(id) {
     const e = EV[id], s = snap();
     showing = true; S.shown[id] = s.age; S.last = s.age;
-    const opts = e.options.filter((o) => !o.if || o.if(s));
+    const opts = e.options.filter((o) => avail(o, s));
     cap('nl2_event_shown', { event: id, age: s.age });
     render(txt(e.text, s), opts.map((o, i) => ({ text: txt(o.text, s), on: () => {
       const r = o.go(s); const out = apply(r.eff || {});
@@ -323,6 +325,7 @@
     if (!calmSince) { calmSince = Date.now(); return; }
     if (Date.now() - calmSince < CALM_MS) return;
     pending = false;
+    if (!api.debug.auto) return;                         // тесты выключают автопоказ, чтобы проверять события по одному
     const id = pick(snap());
     if (id) show(id);
   }
@@ -352,6 +355,6 @@
   const api = window.NL2Events = {
     events: EV,
     get state() { return S; },
-    debug: { chance: CHANCE, force: (id) => show(id), pick: () => pick(snap()), snap, reset: newLife, get showing() { return showing; } },
+    debug: { chance: CHANCE, auto: true, force: (id) => show(id), pick: () => pick(snap()), snap, reset: newLife, get showing() { return showing; } },
   };
 })();
