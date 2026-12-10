@@ -13,17 +13,19 @@
 
 	<link rel="icon" type="image/png" href="icons/icon-512.png">
 
-	<link rel="stylesheet" href="style.css?v=20261211a">
-	<script src="env.js?v=20261211a"></script>
-	<script src="vendor/telegram-web-app.js?v=20261211a"></script>
+	<link rel="stylesheet" href="style.css?v=20261211b">
+	<script src="env.js?v=20261211b"></script>
+	<script src="vendor/telegram-web-app.js?v=20261211b"></script>
 	<!-- AdsGram нужен только к моменту показа рекламы: грузится, не задерживая старт игры -->
 	<script src="https://sad.adsgram.ai/js/sad.min.js" async></script>
-	<script src="telegram.js?v=20261211a"></script>
-	<script src="cloudsave.js?v=20261211a"></script>
-	<script src="analytics.js?v=20261211a"></script>
-	<script src="gamehooks.js?v=20261211a"></script>
-	<script src="tgui.js?v=20261211a"></script>
-	<script src="growth.js?v=20261211a"></script>
+	<script src="game-contract.js?v=20261211b"></script>
+	<script src="i18n.js?v=20261211b"></script>
+	<script src="telegram.js?v=20261211b"></script>
+	<script src="cloudsave.js?v=20261211b"></script>
+	<script src="analytics.js?v=20261211b"></script>
+	<script src="gamehooks.js?v=20261211b"></script>
+	<script src="tgui.js?v=20261211b"></script>
+	<script src="growth.js?v=20261211b"></script>
 	<!-- пока ждём облако, браузер уже качает движок и данные игры (аудит CODE-06) -->
 	<link rel="modulepreload" href="scripts/main.js">
 	<link rel="modulepreload" href="scripts/c3main.js">
@@ -62,8 +64,7 @@
 	<script>
 	(function () {
 		var started = false, wait = document.getElementById("nl2Wait");
-		var tg = window.Telegram && window.Telegram.WebApp, lang = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code;
-		var txt = document.getElementById("nl2WaitText"); if (txt) txt.textContent = lang && lang.indexOf("ru") !== 0 ? "Loading…" : "Загрузка…";
+		var txt = document.getElementById("nl2WaitText"); if (txt) txt.textContent = window.NL2I18n ? window.NL2I18n.t("loading") : "Загрузка…";
 		function hide() { if (!wait) return; var w = wait; wait = null; w.style.opacity = "0"; setTimeout(function () { w.remove(); }, 300); }
 		function go() {
 			if (started) return; started = true; window.__nl2GameStarted = true;
@@ -71,7 +72,7 @@
 			var g = window.NL2Game;
 			if (g && g.onLayout) g.onLayout(function (cur) { if (cur && cur !== "PreLoad") hide(); });
 			setTimeout(hide, 60000);
-			["scripts/main.js", "adbridge.js?v=20261211a"].forEach(function (src) {
+			["scripts/main.js", "adbridge.js?v=20261211b"].forEach(function (src) {
 				var s = document.createElement("script"); s.type = "module"; s.async = false; s.src = src; document.body.appendChild(s);
 			});
 		}

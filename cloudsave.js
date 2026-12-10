@@ -80,6 +80,13 @@
       });
     });
   }
+  // Значение ключа из хранилища игры (LocalStorage Construct) — для i18n.js: выбранный в игре язык. Базы нет — undefined.
+  window.NL2Storage.get = async (key) => {
+    const db = await openDb(DBS[0], false);
+    if (!db) return undefined;
+    try { return db.objectStoreNames.contains(STORE) ? await req(db.transaction(STORE).objectStore(STORE).get(key)) : undefined; }
+    finally { db.close(); }
+  };
   async function dumpDb(name) {
     const db = await openDb(name, false);
     if (!db) return {};
@@ -359,18 +366,18 @@
     }
     return meta.ts > Math.max(sync, dirty);   // копии без счётчика (первая версия) — по времени
   }
-  const userLang = (() => { try { return (tg.initDataUnsafe.user.language_code || '').toLowerCase(); } catch (e) { return ''; } })();
-  const RU = !userLang || userLang.indexOf('ru') === 0 || ['uk', 'be', 'kk'].includes(userLang.slice(0, 2));
+  const T = (k) => window.NL2I18n.t(k);   // язык — по правилу i18n.js (выбор в игре, иначе Telegram)
+  const langReady = () => (window.NL2I18n && window.NL2I18n.ready) || Promise.resolve();   // окна при запуске ждут чтения выбора
   // Окно Telegram «не удалось загрузить сохранение». Ответ: 'retry' или null (закрыли).
-  function askRetry() {
+  async function askRetry() {
+    await langReady();
     return new Promise((ok) => {
       try {
         if (!tg.showPopup || !tg.isVersionAtLeast('6.2')) return ok(null);
         tg.showPopup({
-          title: RU ? 'Сохранение не загрузилось' : 'Save not loaded',
-          message: RU ? 'Не получилось загрузить сохранение из облака Telegram. Проверьте интернет и нажмите «Повторить». Пока сохранение не загрузится, прогресс на этом устройстве в облако не отправляется — облачная копия не пострадает.'
-            : 'Could not load your save from Telegram cloud. Check your connection and tap Retry. Until it loads, progress on this device is not uploaded, so your cloud save stays safe.',
-          buttons: [{ id: 'retry', type: 'default', text: RU ? 'Повторить' : 'Retry' }, { id: 'later', type: 'cancel' }],
+          title: T('save_retry_title'),
+          message: T('save_retry_text'),
+          buttons: [{ id: 'retry', type: 'default', text: T('save_retry_btn') }, { id: 'later', type: 'cancel' }],
         }, (id) => { window.__nl2Asking = false; ok(id === 'retry' ? 'retry' : null); });
         window.__nl2Asking = Date.now();   // index.html (не дольше 40 с) не запускает игру по 20-секундному тайм-ауту, пока окно открыто
       } catch (e) { ok(null); }
@@ -401,8 +408,7 @@
           if (window.NL2Ads && window.NL2Ads.showing) return;
           if (declinedGen && (meta.gen || 0) <= declinedGen) return;
           // После сбоя загрузки (blockedGen) не спрашиваем: настоящее сохранение важнее игры, начатой из-за ошибки.
-          const yes = blockedGen ? true : await confirmBox(RU ? 'На другом устройстве есть более новое сохранение. Загрузить его? Если нет, прогресс с этого устройства заменит его.'
-            : 'A newer save from another device is available. Load it? If not, progress from this device will replace it.');
+          const yes = blockedGen ? true : await confirmBox(T('save_newer'));
           if (!yes) {
             declinedGen = meta.gen || 1; blockedGen = 0; blockedLogged = false;
             lsSet(LS_HASH, '');   // иначе выгрузка увидит прежний хэш и не запишет облако
@@ -464,8 +470,8 @@
     let done = false; try { done = !!sessionStorage.getItem('nl2_deleted'); } catch (e) {}
     if (done) return false;
     try { sessionStorage.setItem('nl2_deleted', '1'); } catch (e) {}
-    const yes = await confirmBox(RU ? 'Удалить весь прогресс New Life 2 — в облаке Telegram и на этом устройстве? Это нельзя отменить.'
-      : 'Delete all New Life 2 progress — in Telegram cloud and on this device? This cannot be undone.');
+    await langReady();
+    const yes = await confirmBox(T('delete_confirm'));
     if (!yes) return false;
     try {
       const keys = (await ckeys()).filter((k) => /^nl2_/.test(k));
@@ -473,9 +479,9 @@
       for (const name of DBS) await new Promise((ok) => { const r = indexedDB.deleteDatabase(name); r.onsuccess = r.onerror = r.onblocked = () => ok(); });
       for (const k of Object.keys(localStorage)) if (/^nl2_/.test(k)) localStorage.removeItem(k);
       log('all data deleted', keys.length, 'cloud keys');
-      try { tg.showAlert(RU ? 'Данные игры удалены.' : 'Game data deleted.'); } catch (e) {}
+      try { tg.showAlert(T('delete_done')); } catch (e) {}
       return true;
-    } catch (e) { console.warn('[NL2Cloud] delete failed', e); try { tg.showAlert(RU ? 'Не удалось удалить данные. Попробуйте ещё раз.' : 'Could not delete data. Please try again.'); } catch (e2) {} return false; }
+    } catch (e) { console.warn('[NL2Cloud] delete failed', e); try { tg.showAlert(T('delete_failed')); } catch (e2) {} return false; }
   }
   // index.html ждёт этот промис и только потом запускает игру: нужная копия загружается сразу.
   // Тёмная тема Telegram у нового игрока — включаем второй (тёмный) дизайн игры: UIStyle = 1 (аудит UI-08).

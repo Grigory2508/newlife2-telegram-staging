@@ -21,7 +21,7 @@
       getKeys(cb) { const out = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(P)) out.push(k.slice(P.length)); } setTimeout(() => cb(null, out), window.__mockDelay || 0); },
     };
     window.Telegram = { WebApp: {
-      initData: 'mock', initDataUnsafe: { user: { id: 12345, language_code: 'ru' }, start_param: window.__startParam || 'test' },
+      initData: 'mock', initDataUnsafe: { user: { id: 12345, language_code: window.__tgLang === undefined ? 'ru' : window.__tgLang }, start_param: window.__startParam || 'test' },
       platform: 'mock', version: '8.0', isVersionAtLeast: () => true, CloudStorage: CS,
       ready() {}, expand() {}, setHeaderColor() {}, setBackgroundColor() {}, setBottomBarColor() {},
       disableVerticalSwipes() {}, lockOrientation() {}, enableClosingConfirmation() { window.__closingConfirm = true; }, disableClosingConfirmation() { window.__closingConfirm = false; }, colorScheme: window.__colorScheme || 'light',
@@ -37,6 +37,8 @@
     } };
   })();
 </script>
+<script src="game-contract.js"></script>
+<script src="i18n.js"></script>
 <script src="telegram.js"></script>
 <script src="cloudsave.js"></script>
 <script src="analytics.js"></script>
@@ -62,8 +64,7 @@
 	<script>
 	(function () {
 		var started = false, wait = document.getElementById("nl2Wait");
-		var tg = window.Telegram && window.Telegram.WebApp, lang = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code;
-		var txt = document.getElementById("nl2WaitText"); if (txt) txt.textContent = lang && lang.indexOf("ru") !== 0 ? "Loading…" : "Загрузка…";
+		var txt = document.getElementById("nl2WaitText"); if (txt) txt.textContent = window.NL2I18n ? window.NL2I18n.t("loading") : "Загрузка…";
 		function hide() { if (!wait) return; var w = wait; wait = null; w.style.opacity = "0"; setTimeout(function () { w.remove(); }, 300); }
 		function go() {
 			if (started) return; started = true; window.__nl2GameStarted = true;

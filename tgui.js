@@ -4,7 +4,6 @@
   const tg = window.NL2Telegram && window.NL2Telegram.tg;
   const inTelegram = !!(window.NL2Telegram && window.NL2Telegram.inTelegram);
   const v = (min) => !!(tg && tg.isVersionAtLeast && tg.isVersionAtLeast(min));
-  const BACK_WORDS = ['назад', 'back'];
   let canvas = null;
   const getCanvas = () => (canvas && canvas.isConnected ? canvas : (canvas = document.querySelector('canvas')));
   let synthetic = false;   // наши события не вызывают вибро и не считаются колесом
@@ -33,28 +32,17 @@
     } catch (e) { synthetic = false; }
   }
 
-  // Видимая надпись «Назад»/«Back» на текущем экране (самая нижняя) → её центр в координатах окна.
+  // Кнопка «Назад» текущего экрана: видимый спрайт Button_Back (game-contract.js) → её центр в координатах окна.
+  // Тип, а не надпись: правка текста в таблицах или новый язык кнопку не ломают. На экранах из backExclude
+  // (итоги жизни: там это «На кладбище») кнопки «Назад» нет.
+  const C = window.NL2Contract || { backExclude: [] };
   function findBack() {
-    const g = window.NL2Game, rt = g && g.runtime; const c = getCanvas();
-    if (!rt || !c) return null;
+    const g = window.NL2Game;
+    if (!g || !g.runtime) return null;
     if (g.v('Message_Active')) return null;   // открыто окно игры: её кнопки «Назад» в это время не принимают нажатия
+    if (C.backExclude.includes(g.layout())) return null;
     let best = null;
-    try {
-      for (const ot of rt.GetAllObjectClasses()) {
-        for (const inst of ot.GetInstances()) {
-          const s = inst.GetSdkInstance && inst.GetSdkInstance();
-          const t = s && (s._text !== undefined ? s._text : null);
-          if (typeof t !== 'string' || !BACK_WORDS.includes(t.trim().toLowerCase())) continue;
-          const wi = inst.GetWorldInfo(); if (!wi || !wi.IsVisible() || !wi.GetLayer().IsVisible()) continue;
-          const bb = wi.GetBoundingBox(); const cx = (bb.getLeft() + bb.getRight()) / 2, cy = (bb.getTop() + bb.getBottom()) / 2;
-          const [px, py] = wi.GetLayer().LayerToCanvasCss(cx, cy);
-          const r = c.getBoundingClientRect();
-          const x = r.left + px, y = r.top + py;
-          if (x < r.left || x > r.right || y < r.top || y > r.bottom) continue;
-          if (!best || y > best.y) best = { x, y };
-        }
-      }
-    } catch (e) { return null; }
+    for (const b of g.visible('back')) if (!best || b.y > best.y) best = { x: b.x, y: b.y };
     return best;
   }
   const goBack = () => { const b = findBack(); if (b) { tap(b.x, b.y); haptic('impact'); return true; } return false; };

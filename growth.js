@@ -9,43 +9,21 @@
   const lsSet = (k, val) => { try { localStorage.setItem(k, val); } catch (e) {} };
   const APP_LINK = window.NL2_ENV === 'staging' ? 'https://t.me/NewLife2TestBot/test' : 'https://t.me/NewLife2GameBot/newlife2';
 
-  // Видимые надписи текущего экрана: [{t, x, y, w, h}] в координатах окна.
-  function texts() {
-    const g = window.NL2Game, rt = g && g.runtime, c = document.querySelector('canvas');
-    const out = [];
-    if (!rt || !c) return out;
-    const r = c.getBoundingClientRect();
-    try {
-      for (const ot of rt.GetAllObjectClasses()) {
-        for (const inst of ot.GetInstances()) {
-          const s = inst.GetSdkInstance && inst.GetSdkInstance();
-          const t = s && s._text;
-          if (typeof t !== 'string' || !t.trim()) continue;
-          const wi = inst.GetWorldInfo(); if (!wi || !wi.IsVisible() || !wi.GetLayer().IsVisible()) continue;
-          const bb = wi.GetBoundingBox(); const L = wi.GetLayer();
-          const [x1, y1] = L.LayerToCanvasCss(bb.getLeft(), bb.getTop());
-          const [x2, y2] = L.LayerToCanvasCss(bb.getRight(), bb.getBottom());
-          out.push({ t, x: r.left + x1, y: r.top + y1, w: x2 - x1, h: y2 - y1 });
-        }
-      }
-    } catch (e) {}
-    return out;
-  }
-
   // ---------- «Поделиться жизнью» ----------
-  const EPI = /^\s*(Прожито лет|Years lived)\s*:/i;
-  const STATS = /^\s*(Статистика|Stats)\s*$/i;
+  const L = (window.NL2Contract && window.NL2Contract.layouts) || { result: 'Result', menu: 'MainMenu' };
+  // Экран итогов (game-contract.js): эпитафия — Result_text, кнопка «Статистика» — Menu_Button_2.
   let btn = null, timer = null;
+  const G = () => window.NL2Game;
+  const epiObj = () => { const g = G(); return (g && g.visible('epitaph').find((o) => o.text && o.text.trim())) || null; };
 
   function epitaph() {
-    const e = texts().find((o) => EPI.test(o.t));
-    return e ? e.t.replace(/\s+/g, ' ').trim() : '';
+    const e = epiObj();
+    return e ? e.text.replace(/\s+/g, ' ').trim() : '';
   }
   function shareUrl(epi) {
-    const ru = /[А-Яа-яЁё]/.test(epi);
     const max = 700;
     const body = epi.length > max ? epi.slice(0, max - 1).replace(/\s+\S*$/, '') + '…' : epi;
-    const text = (ru ? 'Вот какой получилась моя жизнь в New Life 2:\n\n«' + body + '»' : 'Here is how my life turned out in New Life 2:\n\n"' + body + '"');
+    const text = window.NL2I18n.t('share_life_text', { epi: body });
     return 'https://t.me/share/url?url=' + encodeURIComponent(APP_LINK + '?startapp=share_life') + '&text=' + encodeURIComponent(text);
   }
   function makeBtn() {
@@ -58,7 +36,7 @@
     b.addEventListener('click', () => {
       const epi = epitaph(); if (!epi) return;
       const url = shareUrl(epi);
-      cap('share_open', { source: 'life_result', age: window.NL2Game && window.NL2Game.v('PlayerAge') });
+      cap('share_open', { source: 'life_result', age: G() && G().v('PlayerAge') });
       try { window.NL2Haptic && window.NL2Haptic('impact'); } catch (e) {}
       if (inTelegram) tg.openTelegramLink(url); else window.open(url, '_blank');
     });
@@ -66,18 +44,16 @@
     return b;
   }
   function place() {
-    const g = window.NL2Game;
-    if (!g || g.layout() !== 'Result') return hide();
-    const all = texts();
-    const epi = all.find((o) => EPI.test(o.t)), stats = all.find((o) => STATS.test(o.t));
+    const g = G();
+    if (!g || g.layout() !== L.result) return hide();
+    const epi = epiObj(), stats = g.visible('statsButton')[0];
     // Пока открыто окно бонуса или окно игры — кнопку не показываем, чтобы она не лежала поверх окна.
     if (!epi || !stats || g.v('Message_Active') || window.__nl2Asking) return hide();
     const c = document.querySelector('canvas'); const r = c.getBoundingClientRect();
     const w = Math.round(r.width * 0.78), h = Math.max(36, Math.round(r.width * 0.095));
-    const statsTop = stats.y + stats.h / 2 - r.width * 0.055;   // верх кнопки «Статистика» (сама надпись — по её центру)
-    const top = Math.round(statsTop - h - r.width * 0.03);
+    const top = Math.round(stats.top - h - r.width * 0.03);   // над кнопкой «Статистика»
     btn = btn || makeBtn();
-    btn.textContent = /[А-Яа-яЁё]/.test(epi.t) ? 'Поделиться жизнью' : 'Share my life';
+    btn.textContent = window.NL2I18n.t('share_life_btn');
     btn.style.fontSize = Math.max(14, Math.round(h * 0.42)) + 'px';
     Object.assign(btn.style, { left: Math.round(r.left + (r.width - w) / 2) + 'px', top: top + 'px', width: w + 'px', height: h + 'px', display: 'block' });
   }
@@ -94,7 +70,7 @@
     if (st.added || asked >= 2) return;
     const g = window.NL2Game;
     setTimeout(() => {
-      if (g.layout() !== 'MainMenu') return;
+      if (g.layout() !== L.menu) return;
       const lives = +g.v('Deathes') || 0;
       if (!lives && (tries || 0) < 3) return maybeHome((tries || 0) + 1);
       if (!((asked === 0 && lives >= 2) || (asked === 1 && lives >= 5))) return;
@@ -126,8 +102,8 @@
     g.ready.then(() => {
       g.onLayout((cur, was) => {
         clearInterval(timer); timer = null; hide();
-        if (cur === 'Result') { timer = setInterval(place, 300); place(); }
-        if (cur === 'MainMenu' && was) maybeHome();
+        if (cur === L.result) { timer = setInterval(place, 300); place(); }
+        if (cur === L.menu && was) maybeHome();
       });
       window.addEventListener('resize', () => { if (timer) place(); });
     });

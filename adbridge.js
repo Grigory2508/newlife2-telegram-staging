@@ -48,9 +48,7 @@ function makeAdsgramRewarded() {
   let desktopFailed = false, desktopTold = false;
   const tellDesktop = () => new Promise((ok) => {
     if (desktopTold) return ok(); desktopTold = true;
-    const ru = !/^en/.test(((tgInfo.tg && tgInfo.tg.initDataUnsafe && tgInfo.tg.initDataUnsafe.user && tgInfo.tg.initDataUnsafe.user.language_code) || 'ru').toLowerCase());
-    const text = ru ? 'Видео за награду пока работают только в мобильном Telegram. На компьютере этот бонус недоступен.'
-      : 'Rewarded videos currently work only in the Telegram mobile app. This bonus is not available on desktop.';
+    const text = window.NL2I18n.t('ads_desktop');
     try { tgInfo.tg.showAlert(text, () => ok()); } catch (e) { ok(); }
   });
   return async (kind) => {

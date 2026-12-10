@@ -15,8 +15,7 @@
   // «Оцените в Google Play» (адрес зашит в рантайме) → «Поделиться игрой» в Telegram (аудит GD-10, MON-04).
   const APP_LINK = window.NL2_ENV === 'staging' ? 'https://t.me/NewLife2TestBot/test' : 'https://t.me/NewLife2GameBot/newlife2';
   function shareLink(src) {
-    const ru = !((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || 'ru').toLowerCase().startsWith('en');
-    const text = ru ? 'Проживи свою жизнь заново в New Life 2 — симулятор жизни прямо в Telegram' : 'Live a whole new life in New Life 2 — a life simulator right inside Telegram';
+    const text = window.NL2I18n.t('share_game');
     return 'https://t.me/share/url?url=' + encodeURIComponent(APP_LINK + '?startapp=' + src) + '&text=' + encodeURIComponent(text);
   }
   window.NL2ShareLink = shareLink;
