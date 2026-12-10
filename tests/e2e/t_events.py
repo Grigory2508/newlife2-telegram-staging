@@ -9,6 +9,7 @@ import sys; sys.path.insert(0, HERE)
 from common import *
 
 RES = []
+EV_ON = 'window.__events = true;'   # tests/test_tg.html выключает события, если не попросить
 def check(name, ok, info=''):
     RES.append(bool(ok)); print(('OK   ' if ok else 'FAIL ') + name, info)
 
@@ -60,7 +61,7 @@ async def run_event(g, eid, label, conds_js, expect):
     return before, after
 
 async def t_each():
-    g = await launch(); await to_game(g)
+    g = await launch(init=EV_ON); await to_game(g)
     d = lambda a, b, k: (b[k] or 0) - (a[k] or 0)
     await ev(g, "(NL2Events.debug.auto = false, t.set('PlayerHealth', 60), t.set('PlayerFeelLife', 60), t.set('PlayerMoney', 1000))")
     # школа
@@ -122,7 +123,7 @@ async def t_each():
     await g.br.close(); await g.pw.stop()
 
 async def t_persist():
-    g = await launch(); await to_game(g)
+    g = await launch(init=EV_ON); await to_game(g)
     await close_game_windows(g)
     await ev(g, "(NL2Events.debug.auto = false, t.set('PlayerAge', 20), NL2Events.state.age = 20)")
     await ev(g, "NL2Events.debug.force('party')"); await asyncio.sleep(0.3)
@@ -140,14 +141,14 @@ async def t_persist():
     for o in st['origins']:
         o['localStorage'] = [kv for kv in o['localStorage'] if kv['name'].startswith('mockcloud:')]
         o.pop('indexedDB', None)
-    g2 = await launch(storage=st, br=g.br, pw=g.pw); await asyncio.sleep(3); await setup(g2)
+    g2 = await launch(storage=st, br=g.br, pw=g.pw, init=EV_ON); await asyncio.sleep(3); await setup(g2)
     c = await ev(g2, "({flags: NL2Events.state.flags, shown: Object.keys(NL2Events.state.shown), sexAll: t.v('SexPeoplesAll'), layout: NL2Game.layout()})")
     check('new device: engine memory came with the cloud copy', c['flags'].get('casual') == before['flags'].get('casual') and 'party' in c['shown'] and c['layout'] == 'Game', c)
     errs = console_errors(g) + console_errors(g2); check('no console errors', not errs, errs[:3])
     await g.br.close(); await g.pw.stop()
 
 async def t_flow():
-    g = await launch(); await to_game(g)
+    g = await launch(init=EV_ON); await to_game(g)
     await ev(g, "(NL2Events.debug.chance = 1)")
     # следим: окно движка никогда не открыто одновременно с окном игры
     await g.p.evaluate("""() => { window.__overlap = 0; window.__evShown = 0; setInterval(() => { const b = window.__t.box(); if (b) { window.__evShown++; if (NL2Game.v('Message_Active')) window.__overlap++; } }, 100); }""")
@@ -179,8 +180,38 @@ async def t_flow():
     await g.shot('events_flow')
     await g.br.close(); await g.pw.stop()
 
+async def t_life():
+    """Целая жизнь с событиями: от 12 лет до итогов, окна игры и наши закрываются как игроком. Игра не должна застрять."""
+    g = await launch(init=EV_ON); await to_game(g)
+    await ev(g, "(NL2Events.debug.chance = 1, t.set('PlayerMoney', 20000))")
+    shown, stuck = [], 0
+    for i in range(70):
+        if await g.layout() != 'Game': break
+        age = await ev(g, "t.v('PlayerAge')")
+        if age >= 40: await ev(g, "t.set('PlayerHealth', Math.min(t.v('PlayerHealth'), 5))")   # дальше — к концу жизни
+        await close_game_windows(g)
+        b = await ev(g, "t.box()")
+        if b:
+            shown.append(b['text'][:30].replace('\n', ' '))
+            await ev(g, "t.press(%s)" % json.dumps(b['buttons'][-1])); await asyncio.sleep(0.3); await ev(g, "t.press('OK')"); await asyncio.sleep(0.3)
+            continue
+        await g.p.mouse.click(*YEAR); await asyncio.sleep(2.5)
+        if await g.layout() == 'Game' and await ev(g, "t.v('PlayerAge')") == age and not await g.p.evaluate("() => NL2Game.v('Message_Active')") and not await ev(g, "t.box()"):
+            stuck += 1
+        await asyncio.sleep(1.8)   # время движку показать окно после окон года
+    lay = await g.layout()
+    for _ in range(6):
+        if lay == 'Result': break
+        await close_game_windows(g); await asyncio.sleep(2); lay = await g.layout()
+    check('life with events reaches the end', lay in ('Result', 'Kladbishe'), (lay, await ev(g, "t.v('PlayerAge')")))
+    check('several events during the life', len(shown) >= 4, shown)
+    check('never stuck', stuck == 0, stuck)
+    errs = console_errors(g); check('no console errors', not errs, errs[:3])
+    await g.br.close(); await g.pw.stop()
+
 async def main():
-    which = sys.argv[1:] or ['each', 'persist', 'flow']
+    which = sys.argv[1:] or ['each', 'persist', 'flow', 'life']
+    if 'life' in which: await t_life()
     if 'each' in which: await t_each()
     if 'persist' in which: await t_persist()
     if 'flow' in which: await t_flow()

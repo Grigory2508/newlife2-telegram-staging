@@ -507,7 +507,7 @@
     if (!calmSince) { calmSince = Date.now(); return; }
     if (Date.now() - calmSince < CALM_MS) return;
     pending = false;
-    if (!api.debug.auto) return;                         // тесты выключают автопоказ, чтобы проверять события по одному
+    if (!api.debug.auto || window.NL2_EVENTS_OFF) return;   // тесты: автопоказ выключен (NL2_EVENTS_OFF ставит только tests/test_tg.html)
     const id = pick(snap());
     if (id) show(id);
   }

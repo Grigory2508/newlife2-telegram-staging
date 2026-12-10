@@ -23,7 +23,7 @@ async def choose(g, eid, label):
 STATE = "({money: t.v('PlayerMoney'), health: t.v('PlayerHealth'), feel: t.v('PlayerFeelLife'), rel: t.fam(4, 8), flags: JSON.parse(JSON.stringify(NL2Events.state.flags))})"
 
 async def start():
-    g = await launch(); await to_game(g); await close_game_windows(g)
+    g = await launch(init=EV_ON); await to_game(g); await close_game_windows(g)
     await ev(g, "(NL2Events.debug.auto = false, t.set('PlayerMoney', 20000), t.set('PlayerHealth', 80))")
     return g
 

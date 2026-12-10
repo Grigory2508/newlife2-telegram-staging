@@ -9,6 +9,8 @@
 <!-- ТЕСТОВАЯ страница: имитация Telegram WebApp (initData, CloudStorage в localStorage). В деплой не входит. -->
 <script>
   window.NL2_ANALYTICS_DRYRUN = true;
+  // Новые события (events.js) мешают старым сценариям с нажатиями по координатам — включаются только в t_events/t_drama.
+  window.NL2_EVENTS_OFF = !window.__events;
   (function () {
     const P = 'mockcloud:';
     const E = {}; window.__tgEmit = (n) => (E[n] || []).forEach((f) => f());

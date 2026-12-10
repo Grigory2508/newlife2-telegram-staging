@@ -72,7 +72,9 @@ async def main():
     print('layout', await g.layout())
     w = await write_markers(g)
     print('written', {k: (w['before'][k], w['after'][k]) for k in ('money', 'feel', 'sex', 'sexall', 'stazh')})
-    # год: игра считает год и сохраняет слот
+    # год: игра считает год и сохраняет слот (сначала закрываем случайное окно игры, иначе нажатие не пройдёт)
+    from t_events import close_game_windows
+    await close_game_windows(g)
     await g.click(*YEAR, 4)
     for _ in range(3):   # закрыть окна года, если есть
         if await g.p.evaluate("() => NL2Game.v('Message_Active')"): await g.click(*NOTHING, 2)
