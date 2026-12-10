@@ -15,14 +15,15 @@
       // для движка событий (проверено tests/e2e/spike_writes.py: запись переживает год, слот и облако)
       SexPeoples: 617246859712134, SexPeoplesAll: 195302773319855, PensionStazh: 926318053365607, Credit: 211927305419828,
       SelectDiseases: 811133328237582, RelationsStatus: 170063326674300, Childs: 763903109597155, Marrieds: 167999313714896,
-      Lucky: 731617275505880,
+      Lucky: 731617275505880, YearsMarried: 426292161976188, HomeInInvent: 530011328913440, Grandchild: 114267275867053,
+      RandomEventInThisYear: 108672714229324, Cheating: 676251153948041,
     },
     // Типы объектов.
     types: {
       back: 'Button_Back',          // спрайт кнопки внизу экрана; на 34 экранах это «Назад»
       epitaph: 'Result_text',       // экран итогов: «Прожито лет: …» и эпитафия
       statsButton: 'Menu_Button_2', // экран итогов: кнопка «Статистика»
-      family: 'Array_Family', sexList: 'Array_SexList', peoples: 'Array_Peoples', stat: 'Array_Stat',
+      family: 'Array_Family', sexList: 'Array_SexList', peoples: 'Array_Peoples', stat: 'Array_Stat', names: 'Array_Names',
     },
     // Экраны.
     layouts: { menu: 'MainMenu', game: 'Game', result: 'Result', language: 'SelectLenguage', start: 'Start', childhood: 'Detstvo' },   // start/childhood — воронка в analytics.js

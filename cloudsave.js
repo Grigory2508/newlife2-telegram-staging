@@ -15,7 +15,7 @@
 (function () {
   const PROJECT_ID = '4bild1ewg3i';
   const DBS = ['c3-localstorage-' + PROJECT_ID, 'c3-savegames-' + PROJECT_ID];
-  const STORE = 'keyvaluepairs';
+  const STORE = 'keyvaluepairs', C3_DB_VERSION = 2;
   const CHUNK = 4000, MAX_CHUNKS = 450, PARALLEL = 4, POLL_MS = 15000, DEBOUNCE_MS = 3000;
   const LS_PUSHING = 'nl2_push_started', LS_SYNC = 'nl2_sync_ts', LS_DIRTY = 'nl2_dirty_ts', LS_HASH = 'nl2_sync_hash', LS_GEN = 'nl2_sync_gen';
 
@@ -62,10 +62,12 @@
     const exists = names ? names.includes(name) : null;
     if (exists === false && !create) return null;
     return new Promise((ok, no) => {
-      // Существующую базу открываем в её текущей версии; новую создаём версии 1.
+      // Существующую базу открываем в её текущей версии; новую создаём версии 2 — как хранилище Construct
+      // (c3runtime.js открывает базы версии 2; с версией 1 он на старте пытается создать таблицу ещё раз и пишет
+      // в консоль «Failed to create objectstore … already exists»).
       // indexedDB.databases() нет (старые WebView) — открываем без номера версии, иначе VersionError (аудит CODE-20).
-      const r = exists === false ? indexedDB.open(name, 1) : indexedDB.open(name);
-      // Та же схема, что у localforage в Construct: одна таблица keyvaluepairs, версия 1.
+      const r = exists === false ? indexedDB.open(name, C3_DB_VERSION) : indexedDB.open(name);
+      // Та же схема, что у хранилища Construct: одна таблица keyvaluepairs.
       r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE); };
       r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
     }).then((db) => {
@@ -332,7 +334,24 @@
   function schedule(ms) { clearTimeout(timer); timer = setTimeout(() => push('debounce'), ms); }
 
   window.NL2Cloud = { supported, push: () => push('manual'), readCloud: supported ? readCloud : null };
-  if (!supported) { window.NL2CloudReady = Promise.resolve(); log('disabled', inTelegram ? '(CloudStorage < 6.9)' : '(not in Telegram)'); return; }
+  // Защита от вечной блокировки: LifeON1=1 («жизнь идёт»), а слота mysave1 нет. Тогда игра при каждом запуске
+  // грузит несуществующий слот и показывает пустой экран детства без текстов. Так бывает, если «Прожить 12 лет»
+  // нажали быстрее одного кадра (слот пишется, пока палец на кнопке) или копия пришла без слота. Сбрасываем
+  // LifeON1 — игра стартует с меню, монеты и прожитые жизни сохраняются. Вызывается до запуска игры.
+  async function repairOrphanLife() {
+    try {
+      const ls = await dumpDb(DBS[0]);
+      if (+ls.LifeON1 !== 1) return;
+      const sg = await dumpDb(DBS[1]);
+      if (sg && sg.mysave1) return;
+      const db = await openDb(DBS[0], false); if (!db) return;
+      try {
+        await new Promise((ok, no) => { const tx = db.transaction(STORE, 'readwrite'); tx.objectStore(STORE).put(0, 'LifeON1'); tx.oncomplete = ok; tx.onerror = () => no(tx.error); });
+      } finally { db.close(); }
+      log('LifeON1 without save slot — reset'); diag('save_orphan_life_fixed', {});
+    } catch (e) { console.warn('[NL2Cloud] repair failed', e); }
+  }
+  if (!supported) { window.NL2CloudReady = repairOrphanLife(); log('disabled', inTelegram ? '(CloudStorage < 6.9)' : '(not in Telegram)'); return; }
 
   // Подтверждение закрытия — только пока есть невыгруженный прогресс (аудит UI-20, CODE-12).
   let guardOn = false;
@@ -495,7 +514,7 @@
   }
   window.NL2CloudReady = (startParam === 'delete_cloud'
     ? deleteAll().then((deleted) => (deleted ? undefined : check('start')))
-    : (check('start') || Promise.resolve())).then(themeDefault, themeDefault);
+    : (check('start') || Promise.resolve())).then(repairOrphanLife, repairOrphanLife).then(themeDefault, themeDefault);
   // Не успели выгрузить в прошлый раз — выгружаем сразу после старта.
   window.NL2CloudReady.then(() => { if (!restoring && unsynced()) schedule(2000); });
   // Пока игра открыта: проверка облака каждые POLL_MS и при возвращении в окно (окно Telegram Desktop не сворачивается).
