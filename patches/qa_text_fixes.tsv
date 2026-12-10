@@ -1,0 +1,305 @@
+файл	строка	колонка	было	стало	комментарий
+AllText_New_RU.json	280	0	Открытие режима ускорено на 1 час	Открытие режима ускорено на 3 часа	QA-03: эффект −3 ч (1.5), текст говорил 1 ч
+AllText_New_EN.json	280	0	Opening of mode speeded up for 1 hour	Mode unlock sped up by 3 hours	QA-03
+AllText_New_EN.json	209	0	 at least 	' at least 	QA-10: нет закрывающей кавычки: «skill 'Police at least 0»
+ForTravels_EN.json	2	3	Hotel accommodation:	Hotel accommodation	двоеточие добавляет логика → «Hotel accommodation::»
+NotRandomEvents_RU.json	38	2	 попал в беду. Ему срочно нужны деньги.	 в беде: срочно нужны деньги.	событие для друга любого пола («Adeline… He urgently needs money»)
+NotRandom_Events_EN.json	38	2	 is in trouble. He urgently needs money.	 is in trouble and urgently needs money.	там же
+NotRandom_Events_EN.json	27	5	It's is his life. He can do what he wants	It's his life. He can do what he wants	опечатка «It's is»
+AllText_New_EN.json	141	0	Okey	Okay	
+AllText_New_EN.json	119	0	Good	Okay	кнопка под сообщением о неудаче («You failed to start dating… → Good»)
+AllText_New_EN.json	126	0	Good	Okay	
+AllText_New_EN.json	150	0	You failed to start dating with 	You failed to start dating 	
+AllText_New_EN.json	159	0	Choose name	Choose a name	
+AllText_New_EN.json	170	0	For this life, you are earning:  	For this life you receive: 	
+AllText_New_EN.json	174	0	Receive a bonus	Get a bonus	
+AllText_New_EN.json	176	0	Past years: 	Years lived: 	
+AllText_New_EN.json	210	0	To the interview	Go to interview	
+AllText_New_EN.json	220	0	Socium	Social	
+AllText_New_EN.json	224	0	Events for year	Events of the year	
+AllText_New_EN.json	245	0	Bussiness	Business	
+AllText_New_EN.json	246	0	Go to travel	Go on a trip	
+AllText_New_EN.json	250	0	Acquainteds	Acquaintances	
+AllText_New_EN.json	259	0	At the cemetery	To the cemetery	
+AllText_New_EN.json	25	0	The video isn’t available right now. We've credited you 2 coins for waiting.	The video isn’t available right now. We’ve credited you 2 coins for waiting.	единые апострофы
+AllText_New_EN.json	47	0	Until 25, you'll live with your parents and they'll feed you. After that, you’ll need to provide for yourself. Get ready for adulthood!	Until 25, you’ll live with your parents and they’ll feed you. After that, you’ll need to provide for yourself. Get ready for adulthood!	
+AllText_New_EN.json	54	0	At 65, you'll retire and won’t be able to get a new job. Try to make it to retirement!	At 65, you’ll retire and won’t be able to get a new job. Try to make it to retirement!	
+AllText_New_EN.json	272	0	This is 'Feeling of life'. If it drops to 0, your character will die.	This is 'Feeling of Life'. If it drops to 0, your character will die.	единый термин Feeling of Life
+Skills_EN.json	16	0	Feeling of life	Feeling of Life	
+Human_EN.json	21	2	Feeling of life	Feeling of Life	
+Human_EN.json	30	2	Feeling of life bonus	Feeling of Life bonus	
+SpecialShop_New_EN.json	1	1	A work of fiction. Adds a sense of life when read.	A work of fiction. Adds Feeling of Life when read.	термин
+SpecialShop_New_EN.json	2	1	A work of fiction. Adds a sense of life when read.	A work of fiction. Adds Feeling of Life when read.	термин
+SpecialShop_New_EN.json	3	1	A work of fiction. Adds a sense of life when read.	A work of fiction. Adds Feeling of Life when read.	термин
+SpecialShop_New_EN.json	4	1	A work of fiction. Adds a sense of life when read.	A work of fiction. Adds Feeling of Life when read.	термин
+SpecialShop_New_EN.json	5	1	A work of fiction. Adds a sense of life when read.	A work of fiction. Adds Feeling of Life when read.	термин
+SpecialShop_New_EN.json	6	1	A work of fiction. Adds a sense of life when read.	A work of fiction. Adds Feeling of Life when read.	термин
+SpecialShop_New_EN.json	7	1	A work of fiction. Adds a sense of life when read.	A work of fiction. Adds Feeling of Life when read.	термин
+SpecialShop_New_EN.json	8	1	A work of fiction. Adds a sense of life when read.	A work of fiction. Adds Feeling of Life when read.	термин
+SpecialShop_New_EN.json	9	1	A work of fiction. Adds a sense of life when read.	A work of fiction. Adds Feeling of Life when read.	термин
+SpecialShop_New_EN.json	54	1	Drink this elixir, and for the next 30 years, your Health and Life Energy will not decrease.	Drink this elixir, and for the next 30 years your Health and Feeling of Life will not decrease.	термин (было Life Energy)
+SpecialShop_EN.json	1	7	After the use of the elixir of life, the hero won't loss the Health and a Feeling of life during 30 years.	After drinking the elixir of life, your Health and Feeling of Life will not decrease for 30 years.	грамматика «won't loss … during»
+Skills_EN.json	12	0	Soc.Status	Soc. Status	
+Localize_EN.json	81	0	No, Let Die in Peace	No, let me die in peace	
+Localize_EN.json	92	0	It is Good	Okay	
+Localize_EN.json	11	0	 understood	 explored	«Life is 2.16% understood» → «Life is 2.16% explored»
+Statistica_EN.json	13	0	Total Lifetime Earnings	Total money over life	значение может быть отрицательным (−7393$) — это не «Earnings»
+Statistica_EN.json	16	0	Friends & Acquaintances	Friends & loved ones	
+Statistica_EN.json	8	0	Friends & Acquaintances (time)	Friends & acquaintances (time)	
+Statistica_EN.json	22	0	Mistress	Lovers	
+Statistica_EN.json	38	0	Liters of blood drank (vampirism)	Liters of blood drunk (vampirism)	
+Rooms_EN.json	6	0	Cabinets	Studies	
+Home_EN.json	3	1	in factory area	in the industrial district	
+Family_EN.json	5	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	6	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	7	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	8	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	9	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	10	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	11	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	12	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	13	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	14	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	15	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	16	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	17	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	18	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	19	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	20	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	21	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	22	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Family_EN.json	23	0	Chind	Child	опечатка, видна в «Family»: «Chind (adopted) Eden H.»
+Job_EN.json	115	0	Phisical Asisstant	Physician Assistant	
+Job_EN.json	122	0	Phisical Asisstant	Physician Assistant	
+Job_EN.json	129	0	Phisical Asisstant	Physician Assistant	
+Job_EN.json	194	0	Detective 3ed grade	Detective 3rd grade	
+Job_EN.json	211	0	Detective 3ed grade	Detective 3rd grade	
+Job_EN.json	228	0	Detective 3ed grade	Detective 3rd grade	
+Job_EN.json	243	0	Driver 1 categories	Driver, category 1	
+Job_EN.json	250	0	Driver 1 categories	Driver, category 1	
+Job_EN.json	257	0	Driver 1 categories	Driver, category 1	
+Job_EN.json	244	0	Driver 2 categories	Driver, category 2	
+Job_EN.json	251	0	Driver 2 categories	Driver, category 2	
+Job_EN.json	258	0	Driver 2 categories	Driver, category 2	
+Job_EN.json	245	0	Driver 3 categories	Driver, category 3	
+Job_EN.json	252	0	Driver 3 categories	Driver, category 3	
+Job_EN.json	259	0	Driver 3 categories	Driver, category 3	
+Job_EN.json	246	0	Driver 4 categories	Driver, category 4	
+Job_EN.json	253	0	Driver 4 categories	Driver, category 4	
+Job_EN.json	260	0	Driver 4 categories	Driver, category 4	
+Job_EN.json	247	0	Driver 5 categories	Driver, category 5	
+Job_EN.json	254	0	Driver 5 categories	Driver, category 5	
+Job_EN.json	261	0	Driver 5 categories	Driver, category 5	
+Job_EN.json	273	0	Cook 2 categories	Cook, category 2	
+Job_EN.json	280	0	Cook 2 categories	Cook, category 2	
+Job_EN.json	287	0	Cook 2 categories	Cook, category 2	
+Job_EN.json	274	0	Cook 3 categories	Cook, category 3	
+Job_EN.json	281	0	Cook 3 categories	Cook, category 3	
+Job_EN.json	288	0	Cook 3 categories	Cook, category 3	
+Job_EN.json	275	0	Cook 4 categories	Cook, category 4	
+Job_EN.json	282	0	Cook 4 categories	Cook, category 4	
+Job_EN.json	289	0	Cook 4 categories	Cook, category 4	
+Job_EN.json	272	0	Cook 1 category	Cook, category 1	
+Job_EN.json	279	0	Cook 1 category	Cook, category 1	
+Job_EN.json	286	0	Cook 1 category	Cook, category 1	
+Job_EN.json	115	1	City Hospital №1	City Hospital No. 1	
+Job_EN.json	116	1	City Hospital №1	City Hospital No. 1	
+Job_EN.json	117	1	City Hospital №1	City Hospital No. 1	
+Job_EN.json	118	1	City Hospital №1	City Hospital No. 1	
+Job_EN.json	119	1	City Hospital №1	City Hospital No. 1	
+Job_EN.json	120	1	City Hospital №1	City Hospital No. 1	
+Job_EN.json	122	1	City Hospital №5	City Hospital No. 5	
+Job_EN.json	123	1	City Hospital №5	City Hospital No. 5	
+Job_EN.json	124	1	City Hospital №5	City Hospital No. 5	
+Job_EN.json	125	1	City Hospital №5	City Hospital No. 5	
+Job_EN.json	126	1	City Hospital №5	City Hospital No. 5	
+Job_EN.json	127	1	City Hospital №5	City Hospital No. 5	
+Pets_EN.json	1	0	Sphinx (cat)	Sphynx (cat)	
+Pets_EN.json	9	0	Sphinx (cat)	Sphynx (cat)	
+Pets_EN.json	8	0	A nameless cat	Stray cat	в семье: «A nameless cat Kona»
+Pets_EN.json	16	0	A nameless cat	Stray cat	в семье: «A nameless cat Kona»
+TravelActions_New_EN.json	295	1	Criket G	Melbourne Cricket Ground	
+Skills_RU.json	16	0	Ощущение жизни	Чувство жизни	единый термин (экран итогов детства «Ощущение жизни + 3»)
+Human_RU.json	21	2	Ощущение жизни	Чувство жизни	экран мамы/партнёра
+SpecialShopNew_RU.json	1	1	Художественное произведение. Добавляет ощущение жизни при прочтении.	Художественное произведение. Добавляет чувство жизни при прочтении.	термин
+SpecialShopNew_RU.json	2	1	Художественное произведение. Добавляет ощущение жизни при прочтении.	Художественное произведение. Добавляет чувство жизни при прочтении.	термин
+SpecialShopNew_RU.json	3	1	Художественное произведение. Добавляет ощущение жизни при прочтении.	Художественное произведение. Добавляет чувство жизни при прочтении.	термин
+SpecialShopNew_RU.json	4	1	Художественное произведение. Добавляет ощущение жизни при прочтении.	Художественное произведение. Добавляет чувство жизни при прочтении.	термин
+SpecialShopNew_RU.json	5	1	Художественное произведение. Добавляет ощущение жизни при прочтении.	Художественное произведение. Добавляет чувство жизни при прочтении.	термин
+SpecialShopNew_RU.json	6	1	Художественное произведение. Добавляет ощущение жизни при прочтении.	Художественное произведение. Добавляет чувство жизни при прочтении.	термин
+SpecialShopNew_RU.json	7	1	Художественное произведение. Добавляет ощущение жизни при прочтении.	Художественное произведение. Добавляет чувство жизни при прочтении.	термин
+SpecialShopNew_RU.json	8	1	Художественное произведение. Добавляет ощущение жизни при прочтении.	Художественное произведение. Добавляет чувство жизни при прочтении.	термин
+SpecialShopNew_RU.json	9	1	Художественное произведение. Добавляет ощущение жизни при прочтении.	Художественное произведение. Добавляет чувство жизни при прочтении.	термин
+SpecialShopNew_RU.json	54	1	После употребления этого эликсира, у героя не будет отниматься Здоровье и Чувство жизни в течении 30 лет.	После употребления этого эликсира, у героя не будет отниматься Здоровье и Чувство жизни в течение 30 лет.	
+SpecialShop_RU.json	1	7	После употребления этого эликсира, у героя не будет отниматься Здоровье и Чувство жизни в течении 30 лет.	После употребления этого эликсира, у героя не будет отниматься Здоровье и Чувство жизни в течение 30 лет.	
+SpecialShopNew_RU.json	10	1	Научная книга, улучшающая навык Медицина, при прочтении.	Научная книга, улучшающая навык Медицина при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	11	1	Научная книга, улучшающая навык Косметология, при прочтении.	Научная книга, улучшающая навык Косметология при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	12	1	Научная книга, улучшающая навык Экономика, при прочтении.	Научная книга, улучшающая навык Экономика при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	13	1	Научная книга, улучшающая навык Полиция, при прочтении.	Научная книга, улучшающая навык Полиция при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	14	1	Научная книга, улучшающая навык Музыка, при прочтении.	Научная книга, улучшающая навык Музыка при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	15	1	Научная книга, улучшающая навык Актёрское искусство, при прочтении.	Научная книга, улучшающая навык Актёрское искусство при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	16	1	Научная книга, улучшающая навык Вождение автомобиля, при прочтении.	Научная книга, улучшающая навык Вождение автомобиля при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	17	1	Научная книга, улучшающая навык Журналистика, при прочтении.	Научная книга, улучшающая навык Журналистика при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	18	1	Научная книга, улучшающая навык Программирование, при прочтении.	Научная книга, улучшающая навык Программирование при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	19	1	Научная книга, улучшающая навык Дизайн, при прочтении.	Научная книга, улучшающая навык Дизайн при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	20	1	Научная книга, улучшающая навык Общепит, при прочтении.	Научная книга, улучшающая навык Общепит при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	21	1	Научная книга, улучшающая навык Ритейл, при прочтении.	Научная книга, улучшающая навык Ритейл при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	22	1	Научная книга, улучшающая навык Продажи, при прочтении.	Научная книга, улучшающая навык Продажи при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	23	1	Научная книга, улучшающая навык Английский, при прочтении.	Научная книга, улучшающая навык Английский при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	24	1	Научная книга, улучшающая навык Фотография, при прочтении.	Научная книга, улучшающая навык Фотография при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	25	1	Научная книга, улучшающая навык Блоггинг, при прочтении.	Научная книга, улучшающая навык Блоггинг при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	26	1	Научная книга, улучшающая навык Кулинария, при прочтении.	Научная книга, улучшающая навык Кулинария при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	27	1	Научная книга, улучшающая навык Финансовая грамотность, при прочтении.	Научная книга, улучшающая навык Финансовая грамотность при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	64	1	Научная книга, улучшающая навык Видеомонтаж, при прочтении.	Научная книга, улучшающая навык Видеомонтаж при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+SpecialShopNew_RU.json	65	1	Научная книга, улучшающая навык 3D-моделирование, при прочтении.	Научная книга, улучшающая навык 3D-моделирование при прочтении.	лишняя запятая; «Научная книга, улучшающая навык X при прочтении.»
+Skills_RU.json	12	0	Соц.Статус	Соц. статус	
+Skills_RU.json	8	0	Блоггинг	Блогинг	в курсах и самообучении — «Блогинг»
+AllText_New_RU.json	170	0	За эту жизнь, вы получаете: 	За эту жизнь вы получаете: 	
+AllText_New_RU.json	81	0	Вот всё, наступила смерть.	Вот и всё, наступила смерть.	
+AllText_New_RU.json	82	0	Но это ещё не конец - давайте посмотрим, какую жизнь вы прожили.	Но это ещё не конец — давайте посмотрим, какую жизнь вы прожили.	
+AllText_New_RU.json	143	0	Завести ребёнка - это очень ответственный шаг. Вы уверены, что готовы?	Завести ребёнка — это очень ответственный шаг. Вы уверены, что готовы?	
+AllText_New_RU.json	190	0	5 звезд 	5 звёзд 	
+AllText_New_RU.json	47	0	До 25 лет вы будете жить у родителей и они будут вас кормить. Потом вам нужно будет обеспечивать себя самим. Успейте подготовиться к взрослой жизни!	До 25 лет вы будете жить у родителей, и они будут вас кормить. Потом вам нужно будет обеспечивать себя самим. Успейте подготовиться к взрослой жизни!	
+Localize_RU.json	1	0	Посмотреть видео и получить 5 DeadCoins? Точно? Вы уверены?	Посмотреть видео и получить 5 DeadCoins?	
+Localize_RU.json	40	0	[i]шопотом:[/i] Псс... Бесплатная могила на выбор...	[i]шёпотом:[/i] Псс... Бесплатная могила на выбор...	
+Results_RU.json	36	0	Вы были не богатым человеком.	Вы были небогатым человеком.	
+Food_RU.json	2	0	Фастфуды	Фастфуд	
+Transport_RU.json	5	1	Горные велосипед	Горный велосипед	
+TravelActions_New_RU.json	1717	1	Концернтый зал Дарпа	Концертный зал Харпа	
+TravelActions_New_RU.json	1733	1	Морской Музей	Морской музей	
+TravelActions_New_RU.json	529	1	Скульптура  Родина-Мать	Скульптура Родина-Мать	
+TravelActions_New_RU.json	869	1	Памятник  Уста Истины	Памятник Уста Истины	
+AdoptedMembers_RU.json	3	0	Резервация беженцев	Лагерь беженцев	
+Job_RU.json	154	0	Помошник бухгалтера	Помощник бухгалтера	
+Job_RU.json	160	0	Помошник бухгалтера	Помощник бухгалтера	
+Job_RU.json	166	0	Помошник бухгалтера	Помощник бухгалтера	
+Job_RU.json	172	0	Помошник бухгалтера	Помощник бухгалтера	
+Job_RU.json	178	0	Помошник бухгалтера	Помощник бухгалтера	
+Job_RU.json	184	0	Помошник бухгалтера	Помощник бухгалтера	
+Job_RU.json	157	0	Помошник финансового директора	Помощник финансового директора	
+Job_RU.json	163	0	Помошник финансового директора	Помощник финансового директора	
+Job_RU.json	169	0	Помошник финансового директора	Помощник финансового директора	
+Job_RU.json	175	0	Помошник финансового директора	Помощник финансового директора	
+Job_RU.json	181	0	Помошник финансового директора	Помощник финансового директора	
+Job_RU.json	187	0	Помошник финансового директора	Помощник финансового директора	
+Job_RU.json	296	0	Помошник редактора	Помощник редактора	
+Job_RU.json	304	0	Помошник редактора	Помощник редактора	
+Job_RU.json	312	0	Помошник редактора	Помощник редактора	
+Job_RU.json	336	0	Помошник звукорижессёра	Помощник звукорижессёра	
+Job_RU.json	341	0	Помошник звукорижессёра	Помощник звукорижессёра	
+Buisness_RU.json	75	0	Охранное агенство	Охранное агентство	
+Buisness_RU.json	76	0	Охранное агенство	Охранное агентство	
+Buisness_RU.json	77	0	Охранное агенство	Охранное агентство	
+Buisness_RU.json	78	0	Охранное агенство	Охранное агентство	
+Buisness_RU.json	79	0	Охранное агенство	Охранное агентство	
+Buisness_RU.json	80	0	Охранное агенство	Охранное агентство	
+Buisness_RU.json	81	0	Охранное агенство	Охранное агентство	
+Buisness_RU.json	82	0	Охранное агенство	Охранное агентство	
+Buisness_RU.json	83	0	Охранное агенство	Охранное агентство	
+Buisness_RU.json	84	0	Охранное агенство	Охранное агентство	
+ComplexEvents_RU.json	1	37	Вы пришли в Кофевар, попали на чемпионат по нардам и даже выиграли пару раз!. У вас появились новые знакомые и друзья!	Вы пришли в Кофевар, попали на чемпионат по нардам и даже выиграли пару раз! У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	1	38	Вы пришли в Кофевар, попали на чемпионат по нардам и даже выиграли пару раз!. У вас появились новые знакомые и друзья!	Вы пришли в Кофевар, попали на чемпионат по нардам и даже выиграли пару раз! У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	2	37	Вы попробовали лучший сырный суп в своей жизни и , теперь, совершенно не хотите уезжать из Тбилиси!. У вас появились новые знакомые!	Вы попробовали лучший сырный суп в своей жизни и теперь совершенно не хотите уезжать из Тбилиси! У вас появились новые знакомые!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	2	38	Вы попробовали лучший сырный суп в своей жизни и , теперь, совершенно не хотите уезжать из Тбилиси!. У вас появились новые знакомые!	Вы попробовали лучший сырный суп в своей жизни и теперь совершенно не хотите уезжать из Тбилиси! У вас появились новые знакомые!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	4	37	Вы провели всю ночь в Кофеваре, а на утро задумались, не развестись ли вам.... У вас появились новые знакомые!	Вы провели всю ночь в Кофеваре, а наутро задумались, не развестись ли вам... У вас появились новые знакомые!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	4	38	Вы провели всю ночь в Кофеваре, а на утро задумались, не развестись ли вам.... У вас появились новые знакомые!	Вы провели всю ночь в Кофеваре, а наутро задумались, не развестись ли вам... У вас появились новые знакомые!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	6	37	Вы пришли в Кофевар и попали на вечеринку в розовом! . У вас появились новые знакомые!	Вы пришли в Кофевар и попали на вечеринку в розовом! У вас появились новые знакомые!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	6	38	Вы пришли в Кофевар и попали на вечеринку в розовом! . У вас появились новые знакомые!	Вы пришли в Кофевар и попали на вечеринку в розовом! У вас появились новые знакомые!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	7	37	Вы пришли в Кофевар и попали на Halloween-party!. У вас появились новые знакомые!	Вы пришли в Кофевар и попали на Halloween-party! У вас появились новые знакомые!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	7	38	Вы пришли в Кофевар и попали на Halloween-party!. У вас появились новые знакомые!	Вы пришли в Кофевар и попали на Halloween-party! У вас появились новые знакомые!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	8	37	Вы пришли в Кофевар и попали на новогоднюю вечеринку!. У вас появились новые знакомые и друзья!	Вы пришли в Кофевар и попали на новогоднюю вечеринку! У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	8	38	Вы пришли в Кофевар и попали на новогоднюю вечеринку!. У вас появились новые знакомые и друзья!	Вы пришли в Кофевар и попали на новогоднюю вечеринку! У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	9	37	Вы пришли в Кофевар и попали на дегустацию кексов!. У вас появились новые знакомые!	Вы пришли в Кофевар и попали на дегустацию кексов! У вас появились новые знакомые!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	9	38	Вы пришли в Кофевар и попали на дегустацию кексов!. У вас появились новые знакомые!	Вы пришли в Кофевар и попали на дегустацию кексов! У вас появились новые знакомые!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	12	37	Тебе удалось предотвратить драку с другой компанией и, в итоге, все затусили вместе!. У вас появились новые знакомые и друзья!	Тебе удалось предотвратить драку с другой компанией и, в итоге, все затусили вместе! У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	12	38	Тебе удалось предотвратить драку с другой компанией и, в итоге, все затусили вместе!. У вас появились новые знакомые и друзья!	Тебе удалось предотвратить драку с другой компанией и, в итоге, все затусили вместе! У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	13	37	Вы так впечатлились Тбилиси, что решили остаться здесь ещё на неделю.. У вас появились новые знакомые!	Вы так впечатлились Тбилиси, что решили остаться здесь ещё на неделю. У вас появились новые знакомые!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	13	38	Вы так впечатлились Тбилиси, что решили остаться здесь ещё на неделю.. У вас появились новые знакомые!	Вы так впечатлились Тбилиси, что решили остаться здесь ещё на неделю. У вас появились новые знакомые!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	15	37	Вы проснулись в другом городе - в Батуми. У вас появились новые знакомые и друзья!	Вы проснулись в другом городе — в Батуми. У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	15	38	Вы проснулись в другом городе - в Батуми. У вас появились новые знакомые и друзья!	Вы проснулись в другом городе — в Батуми. У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	16	37	Вы всю ночь тусили по барам, а на утро задумались, не развестись ли вам.... У вас появились новые знакомые и друзья!	Вы всю ночь тусили по барам, а наутро задумались, не развестись ли вам... У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	16	38	Вы всю ночь тусили по барам, а на утро задумались, не развестись ли вам.... У вас появились новые знакомые и друзья!	Вы всю ночь тусили по барам, а наутро задумались, не развестись ли вам... У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	21	37	Вы познакомились с интересными людьми и вам предложили вложиться в их бизнес в Грузии!. У вас появились новые знакомые и друзья!	Вы познакомились с интересными людьми и вам предложили вложиться в их бизнес в Грузии! У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	21	38	Вы познакомились с интересными людьми и вам предложили вложиться в их бизнес в Грузии!. У вас появились новые знакомые и друзья!	Вы познакомились с интересными людьми и вам предложили вложиться в их бизнес в Грузии! У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	35	37	После игры, президент клуба Лео, позвал всех к себе в гости, жарить шашлыки и пить вино!. У вас появились новые знакомые и друзья!	После игры, президент клуба Лео, позвал всех к себе в гости, жарить шашлыки и пить вино! У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	35	38	После игры, президент клуба Лео, позвал всех к себе в гости, жарить шашлыки и пить вино!. У вас появились новые знакомые и друзья!	После игры, президент клуба Лео, позвал всех к себе в гости, жарить шашлыки и пить вино! У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	46	37	Вы пришли в Колибринг и попали на конкурс безумных костюмов!. У вас появились новые знакомые!	Вы пришли в Колибринг и попали на конкурс безумных костюмов! У вас появились новые знакомые!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	46	38	Вы пришли в Колибринг и попали на конкурс безумных костюмов!. У вас появились новые знакомые!	Вы пришли в Колибринг и попали на конкурс безумных костюмов! У вас появились новые знакомые!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	47	37	Вы пришли в Колибринг и попали на празднование Масленицы!. У вас появились новые знакомые!	Вы пришли в Колибринг и попали на празднование Масленицы! У вас появились новые знакомые!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	47	38	Вы пришли в Колибринг и попали на празднование Масленицы!. У вас появились новые знакомые!	Вы пришли в Колибринг и попали на празднование Масленицы! У вас появились новые знакомые!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	51	37	Вы стойко держались против полиции с другими митингующими. В итоге, вам удалось избежать ареста и у вас появились классные друзья!. У вас появились новые знакомые и друзья!	Вы стойко держались против полиции с другими митингующими. В итоге, вам удалось избежать ареста и у вас появились классные друзья! У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	51	38	Вы стойко держались против полиции с другими митингующими. В итоге, вам удалось избежать ареста и у вас появились классные друзья!. У вас появились новые знакомые и друзья!	Вы стойко держались против полиции с другими митингующими. В итоге, вам удалось избежать ареста и у вас появились классные друзья! У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	52	37	Полиция начала силовой разгон митинга. Вам удалось избежать ареста, но вам изрядно досталось от полиции.. У вас появились новые знакомые и друзья!	Полиция начала силовой разгон митинга. Вам удалось избежать ареста, но вам изрядно досталось от полиции. У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	52	38	Полиция начала силовой разгон митинга. Вам удалось избежать ареста, но вам изрядно досталось от полиции.. У вас появились новые знакомые и друзья!	Полиция начала силовой разгон митинга. Вам удалось избежать ареста, но вам изрядно досталось от полиции. У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	53	37	Полиция начала задержания и аресты митингующих. Вам не удалось сбежать - вас схватили и выгнали из страны!. У вас появились новые знакомые и друзья!	Полиция начала задержания и аресты митингующих. Вам не удалось сбежать — вас схватили и выгнали из страны! У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_RU.json	53	38	Полиция начала задержания и аресты митингующих. Вам не удалось сбежать - вас схватили и выгнали из страны!. У вас появились новые знакомые и друзья!	Полиция начала задержания и аресты митингующих. Вам не удалось сбежать — вас схватили и выгнали из страны! У вас появились новые знакомые и друзья!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	1	37	You came to Kofevar, stumbled into a backgammon championship, and even won a couple of times!. You’ve made new acquaintances and friends!	You came to Kofevar, stumbled into a backgammon championship, and even won a couple of times! You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	1	38	You came to Kofevar, stumbled into a backgammon championship, and even won a couple of times!. You’ve made new acquaintances and friends!	You came to Kofevar, stumbled into a backgammon championship, and even won a couple of times! You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	2	37	You tried the best cheese soup of your life, and now you absolutely don’t want to leave Tbilisi!. You’ve made new acquaintances!	You tried the best cheese soup of your life, and now you absolutely don’t want to leave Tbilisi! You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	2	38	You tried the best cheese soup of your life, and now you absolutely don’t want to leave Tbilisi!. You’ve made new acquaintances!	You tried the best cheese soup of your life, and now you absolutely don’t want to leave Tbilisi! You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	3	37	You went to Kofevar, met amazing people, partied with them... and in the morning woke up at a winery.. You’ve made new acquaintances and friends!	You went to Kofevar, met amazing people, partied with them... and in the morning woke up at a winery. You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	3	38	You went to Kofevar, met amazing people, partied with them... and in the morning woke up at a winery.. You’ve made new acquaintances and friends!	You went to Kofevar, met amazing people, partied with them... and in the morning woke up at a winery. You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	4	37	You spent the whole night at Kofevar, and in the morning started wondering if you should get divorced.... You’ve made new acquaintances!	You spent the whole night at Kofevar, and in the morning started wondering if you should get divorced... You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	4	38	You spent the whole night at Kofevar, and in the morning started wondering if you should get divorced.... You’ve made new acquaintances!	You spent the whole night at Kofevar, and in the morning started wondering if you should get divorced... You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	5	37	You came to Kofevar and tried the best cheese soup of your life.. You’ve made new acquaintances!	You came to Kofevar and tried the best cheese soup of your life. You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	5	38	You came to Kofevar and tried the best cheese soup of your life.. You’ve made new acquaintances!	You came to Kofevar and tried the best cheese soup of your life. You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	6	37	You came to Kofevar and ended up at a Pink Party!. You’ve made new acquaintances!	You came to Kofevar and ended up at a Pink Party! You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	6	38	You came to Kofevar and ended up at a Pink Party!. You’ve made new acquaintances!	You came to Kofevar and ended up at a Pink Party! You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	7	37	You came to Kofevar and joined a Halloween party!. You’ve made new acquaintances!	You came to Kofevar and joined a Halloween party! You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	7	38	You came to Kofevar and joined a Halloween party!. You’ve made new acquaintances!	You came to Kofevar and joined a Halloween party! You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	8	37	You came to Kofevar and joined a New Year’s Eve party!. You’ve made new acquaintances and friends!	You came to Kofevar and joined a New Year’s Eve party! You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	8	38	You came to Kofevar and joined a New Year’s Eve party!. You’ve made new acquaintances and friends!	You came to Kofevar and joined a New Year’s Eve party! You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	9	37	You came to Kofevar and joined a cupcake tasting!. You’ve made new acquaintances!	You came to Kofevar and joined a cupcake tasting! You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	9	38	You came to Kofevar and joined a cupcake tasting!. You’ve made new acquaintances!	You came to Kofevar and joined a cupcake tasting! You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	10	37	You met some cool guys and they taught you awesome card tricks.. You’ve made new acquaintances!	You met some cool guys and they taught you awesome card tricks. You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	10	38	You met some cool guys and they taught you awesome card tricks.. You’ve made new acquaintances!	You met some cool guys and they taught you awesome card tricks. You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	11	37	With a big group, you partied all night in Tbilisi bars. In the morning, the toughest ones ended up having breakfast at a new friend’s place.. You’ve made new acquaintances and friends!	With a big group, you partied all night in Tbilisi bars. In the morning, the toughest ones ended up having breakfast at a new friend’s place. You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	11	38	With a big group, you partied all night in Tbilisi bars. In the morning, the toughest ones ended up having breakfast at a new friend’s place.. You’ve made new acquaintances and friends!	With a big group, you partied all night in Tbilisi bars. In the morning, the toughest ones ended up having breakfast at a new friend’s place. You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	12	37	You managed to prevent a fight with another group, and in the end, everyone partied together!. You’ve made new acquaintances and friends!	You managed to prevent a fight with another group, and in the end, everyone partied together! You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	12	38	You managed to prevent a fight with another group, and in the end, everyone partied together!. You’ve made new acquaintances and friends!	You managed to prevent a fight with another group, and in the end, everyone partied together! You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	13	37	You were so impressed by Tbilisi that you decided to stay another week.. You’ve made new acquaintances!	You were so impressed by Tbilisi that you decided to stay another week. You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	13	38	You were so impressed by Tbilisi that you decided to stay another week.. You’ve made new acquaintances!	You were so impressed by Tbilisi that you decided to stay another week. You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	14	37	You spent all your money in bars, but made a bunch of new friends.. You’ve made new acquaintances and friends!	You spent all your money in bars, but made a bunch of new friends. You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	14	38	You spent all your money in bars, but made a bunch of new friends.. You’ve made new acquaintances and friends!	You spent all your money in bars, but made a bunch of new friends. You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	15	37	You woke up in another city – Batumi.. You’ve made new acquaintances and friends!	You woke up in another city – Batumi. You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	15	38	You woke up in another city – Batumi.. You’ve made new acquaintances and friends!	You woke up in another city – Batumi. You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	16	37	You partied in bars all night, and in the morning started wondering if you should get divorced.... You’ve made new acquaintances and friends!	You partied in bars all night, and in the morning started wondering if you should get divorced... You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	16	38	You partied in bars all night, and in the morning started wondering if you should get divorced.... You’ve made new acquaintances and friends!	You partied in bars all night, and in the morning started wondering if you should get divorced... You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	17	37	At the party, you met a cool girl. Later, she suggested continuing your conversation in private, at her place.. You’ve made new friends!	At the party, you met a cool girl. Later, she suggested continuing your conversation in private, at her place. You’ve made new friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	17	38	At the party, you met a cool guy. Later, he suggested continuing the conversation privately at his place.. You’ve made new friends!	At the party, you met a cool guy. Later, he suggested continuing the conversation privately at his place. You’ve made new friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	21	37	You met some interesting people who offered you to invest in their business in Georgia!. You’ve made new acquaintances and friends!	You met some interesting people who offered you to invest in their business in Georgia! You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	21	38	You met some interesting people who offered you to invest in their business in Georgia!. You’ve made new acquaintances and friends!	You met some interesting people who offered you to invest in their business in Georgia! You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	22	37	At the party, you met a cool girl. Later, she suggested continuing your conversation in private, at her place.. You’ve made new acquaintances and friends!	At the party, you met a cool girl. Later, she suggested continuing your conversation in private, at her place. You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	22	38	At the party, you met a cool guy. Later, he suggested continuing the conversation privately at his place.. You’ve made new acquaintances and friends!	At the party, you met a cool guy. Later, he suggested continuing the conversation privately at his place. You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	31	37	You played an amazing game and learned how to lie with a poker face. You made new friends.. You’ve made new acquaintances!	You played an amazing game and learned how to lie with a poker face. You made new friends. You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	31	38	You played an amazing game and learned how to lie with a poker face. You made new friends.. You’ve made new acquaintances!	You played an amazing game and learned how to lie with a poker face. You made new friends. You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	32	37	You played Mafia, and in the decisive moment, you sacrificed yourself to help your team win. You made new friends.. You’ve made new acquaintances and friends!	You played Mafia, and in the decisive moment, you sacrificed yourself to help your team win. You made new friends. You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	32	38	You played Mafia, and in the decisive moment, you sacrificed yourself to help your team win. You made new friends.. You’ve made new acquaintances and friends!	You played Mafia, and in the decisive moment, you sacrificed yourself to help your team win. You made new friends. You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	33	37	You had a blast and outsmarted everyone! The players were shocked at how you managed to pull it off.. You’ve made new acquaintances and friends!	You had a blast and outsmarted everyone! The players were shocked at how you managed to pull it off. You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	33	38	You had a blast and outsmarted everyone! The players were shocked at how you managed to pull it off.. You’ve made new acquaintances and friends!	You had a blast and outsmarted everyone! The players were shocked at how you managed to pull it off. You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	34	37	You enjoyed Mafia so much that you decided to stay another week in this wonderful city.. You’ve made new acquaintances!	You enjoyed Mafia so much that you decided to stay another week in this wonderful city. You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	34	38	You enjoyed Mafia so much that you decided to stay another week in this wonderful city.. You’ve made new acquaintances!	You enjoyed Mafia so much that you decided to stay another week in this wonderful city. You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	35	37	After the game, Leo, the club president, invited everyone to his place for barbecue and wine!. You’ve made new acquaintances and friends!	After the game, Leo, the club president, invited everyone to his place for barbecue and wine! You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	35	38	After the game, Leo, the club president, invited everyone to his place for barbecue and wine!. You’ve made new acquaintances and friends!	After the game, Leo, the club president, invited everyone to his place for barbecue and wine! You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	36	37	After the game, you went to a bar. Later, one of the players suggested continuing your conversation in private, at her place.. You’ve made new friends!	After the game, you went to a bar. Later, one of the players suggested continuing your conversation in private, at her place. You’ve made new friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	36	38	After the game, you went to a bar. Later, one of the players suggested continuing the conversation privately at his place.. You’ve made new friends!	After the game, you went to a bar. Later, one of the players suggested continuing the conversation privately at his place. You’ve made new friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	41	37	You came to Kolibring and joined a rooftop yoga session.. You’ve made new acquaintances!	You came to Kolibring and joined a rooftop yoga session. You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	41	38	You came to Kolibring and joined a rooftop yoga session.. You’ve made new acquaintances!	You came to Kolibring and joined a rooftop yoga session. You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	42	37	You came to Kolibring and joined an English club.. You’ve made new acquaintances!	You came to Kolibring and joined an English club. You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	42	38	You came to Kolibring and joined an English club.. You’ve made new acquaintances!	You came to Kolibring and joined an English club. You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	43	37	You drank coffee with Misha all night and talked about technology.. You’ve made new friends!	You drank coffee with Misha all night and talked about technology. You’ve made new friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	43	38	You drank coffee with Misha all night and talked about technology.. You’ve made new friends!	You drank coffee with Misha all night and talked about technology. You’ve made new friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	44	37	You drank coffee with Ignat all night and talked about technology.. You’ve made new friends!	You drank coffee with Ignat all night and talked about technology. You’ve made new friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	44	38	You drank coffee with Ignat all night and talked about technology.. You’ve made new friends!	You drank coffee with Ignat all night and talked about technology. You’ve made new friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	45	37	You came to Kolibring and joined a tea tasting.. You’ve made new acquaintances!	You came to Kolibring and joined a tea tasting. You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	45	38	You came to Kolibring and joined a tea tasting.. You’ve made new acquaintances!	You came to Kolibring and joined a tea tasting. You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	46	37	You came to Kolibring and joined a crazy costume contest!. You’ve made new acquaintances!	You came to Kolibring and joined a crazy costume contest! You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	46	38	You came to Kolibring and joined a crazy costume contest!. You’ve made new acquaintances!	You came to Kolibring and joined a crazy costume contest! You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	47	37	You came to Kolibring and joined the Maslenitsa celebration!. You’ve made new acquaintances!	You came to Kolibring and joined the Maslenitsa celebration! You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	47	38	You came to Kolibring and joined the Maslenitsa celebration!. You’ve made new acquaintances!	You came to Kolibring and joined the Maslenitsa celebration! You’ve made new acquaintances!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	51	37	You bravely stood your ground with other protesters against the police. In the end, you managed to avoid arrest and made some great friends!. You’ve made new acquaintances and friends!	You bravely stood your ground with other protesters against the police. In the end, you managed to avoid arrest and made some great friends! You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	51	38	You bravely stood your ground with other protesters against the police. In the end, you managed to avoid arrest and made some great friends!. You’ve made new acquaintances and friends!	You bravely stood your ground with other protesters against the police. In the end, you managed to avoid arrest and made some great friends! You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	52	37	The police began dispersing the protest by force. You managed to avoid arrest, but you took quite a beating.. You’ve made new acquaintances and friends!	The police began dispersing the protest by force. You managed to avoid arrest, but you took quite a beating. You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	52	38	The police began dispersing the protest by force. You managed to avoid arrest, but you took quite a beating.. You’ve made new acquaintances and friends!	The police began dispersing the protest by force. You managed to avoid arrest, but you took quite a beating. You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	53	37	The police started detaining protesters. You didn’t escape – they caught you and deported you!. You’ve made new acquaintances and friends!	The police started detaining protesters. You didn’t escape – they caught you and deported you! You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»
+ComplexEvents_EN.json	53	38	The police started detaining protesters. You didn’t escape – they caught you and deported you!. You’ve made new acquaintances and friends!	The police started detaining protesters. You didn’t escape – they caught you and deported you! You’ve made new acquaintances and friends!	пунктуация на стыке текста и «У вас появились…»

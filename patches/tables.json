@@ -1,0 +1,8029 @@
+{
+"base": "4132b0b",
+"minify": [
+"Achievements_EN.json",
+"Achievements_RU.json",
+"AdoptedMembers_RU.json",
+"AllText_New_EN.json",
+"AllText_New_RU.json",
+"Buisness_EN.json",
+"Buisness_RU.json",
+"ComplexEvents_EN.json",
+"ComplexEvents_RU.json",
+"Distribution_EN.json",
+"Divorce_EN.json",
+"Divorce_RU.json",
+"Family_EN.json",
+"Food_RU.json",
+"ForTravel.json",
+"ForTravels_EN.json",
+"FreeTime_RU.json",
+"Freelance_EN.json",
+"Freelance_RU.json",
+"GameType.json",
+"Home_EN.json",
+"Human_EN.json",
+"Human_RU.json",
+"Inventory_New.json",
+"Job_EN.json",
+"Job_RU.json",
+"KladbishePlaces_RU.json",
+"Localize_EN.json",
+"Localize_RU.json",
+"NotRandomEvents_RU.json",
+"NotRandom_Events_EN.json",
+"Pets_EN.json",
+"Results_RU.json",
+"Rooms_EN.json",
+"Skills_EN.json",
+"Skills_RU.json",
+"SpecialActions_EN.json",
+"SpecialActions_RU.json",
+"SpecialShopNew_RU.json",
+"SpecialShop_EN.json",
+"SpecialShop_New_EN.json",
+"SpecialShop_RU.json",
+"Statistica_EN.json",
+"Statistica_RU.json",
+"Transport_RU.json",
+"TravelActions_New_EN.json",
+"TravelActions_New_RU.json",
+"Vacations.json"
+],
+"cells": [
+{
+"file": "AdoptedMembers_RU.json",
+"path": [
+"data",
+3,
+0,
+0
+],
+"old": "Резервация беженцев",
+"new": "Лагерь беженцев"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+25,
+0,
+0
+],
+"old": "The video isn’t available right now. We've credited you 2 coins for waiting.",
+"new": "The video isn’t available right now. Please try again a bit later."
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+47,
+0,
+0
+],
+"old": "Until 25, you'll live with your parents and they'll feed you. After that, you’ll need to provide for yourself. Get ready for adulthood!",
+"new": "Until 25, you’ll live with your parents and they’ll feed you. After that, you’ll need to provide for yourself. Get ready for adulthood!"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+54,
+0,
+0
+],
+"old": "At 65, you'll retire and won’t be able to get a new job. Try to make it to retirement!",
+"new": "At 65, you’ll retire and won’t be able to get a new job. Try to make it to retirement!"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+84,
+0,
+0
+],
+"old": "There are problems with intimacy in your relationship. This could lead to divorce.",
+"new": "There are problems with sex in your relationship. This could lead to divorce."
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+98,
+0,
+0
+],
+"old": "You were intimate with ",
+"new": "You had sex with "
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+114,
+0,
+0
+],
+"old": " left you because she was dissatisfied with your intimate life",
+"new": " left you because she was dissatisfied with your sex life"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+119,
+0,
+0
+],
+"old": "Good",
+"new": "Okay"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+120,
+0,
+0
+],
+"old": "Oh, we hope you enjoyed our game! Ready to rate it?",
+"new": "Oh, we hope you enjoyed our game! Share it with friends?"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+121,
+0,
+0
+],
+"old": "Loved it! I’m ready to rate the game",
+"new": "Loved it! Share the game"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+126,
+0,
+0
+],
+"old": "Good",
+"new": "Okay"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+141,
+0,
+0
+],
+"old": "Okey",
+"new": "Okay"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+146,
+0,
+0
+],
+"old": "You had a romantic date with ",
+"new": "You had a date and sex with "
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+150,
+0,
+0
+],
+"old": "You failed to start dating with ",
+"new": "You failed to start dating "
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+159,
+0,
+0
+],
+"old": "Choose name",
+"new": "Choose a name"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+170,
+0,
+0
+],
+"old": "For this life, you are earning:  ",
+"new": "For this life you receive: "
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+174,
+0,
+0
+],
+"old": "Receive a bonus",
+"new": "Get a bonus"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+176,
+0,
+0
+],
+"old": "Past years: ",
+"new": "Years lived: "
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+209,
+0,
+0
+],
+"old": " at least ",
+"new": "' at least "
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+210,
+0,
+0
+],
+"old": "To the interview",
+"new": "Go to interview"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+220,
+0,
+0
+],
+"old": "Socium",
+"new": "Social"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+224,
+0,
+0
+],
+"old": "Events for year",
+"new": "Events of the year"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+245,
+0,
+0
+],
+"old": "Bussiness",
+"new": "Business"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+246,
+0,
+0
+],
+"old": "Go to travel",
+"new": "Go on a trip"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+250,
+0,
+0
+],
+"old": "Acquainteds",
+"new": "Acquaintances"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+259,
+0,
+0
+],
+"old": "At the cemetery",
+"new": "To the cemetery"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+272,
+0,
+0
+],
+"old": "This is 'Feeling of life'. If it drops to 0, your character will die.",
+"new": "This is 'Feeling of Life'. If it drops to 0, your character will die."
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+280,
+0,
+0
+],
+"old": "Opening of mode speeded up for 1 hour",
+"new": "Mode unlock sped up by 3 hours"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+417,
+0,
+0
+],
+"old": "You were intimate",
+"new": "You had sex"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+428,
+0,
+0
+],
+"old": "Intimacy",
+"new": "Sex"
+},
+{
+"file": "AllText_New_EN.json",
+"path": [
+"data",
+440,
+0,
+0
+],
+"old": "Intimacy",
+"new": "Sex"
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+17,
+0,
+0
+],
+"old": "Выбери, с кем хочешь провести время",
+"new": "Выберите, с кем хотите провести время"
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+25,
+0,
+0
+],
+"old": "Видео сейчас недоступно. За ожидание мы вам начислили 2 монеты.",
+"new": "Видео сейчас недоступно. Попробуйте чуть позже."
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+37,
+0,
+0
+],
+"old": "Выбери подарок на день рождения и заверши настройку детства!",
+"new": "Выберите подарок на день рождения и завершите настройку детства!"
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+47,
+0,
+0
+],
+"old": "До 25 лет вы будете жить у родителей и они будут вас кормить. Потом вам нужно будет обеспечивать себя самим. Успейте подготовиться к взрослой жизни!",
+"new": "До 25 лет вы будете жить у родителей, и они будут вас кормить. Потом вам нужно будет обеспечивать себя самим. Успейте подготовиться к взрослой жизни!"
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+53,
+0,
+0
+],
+"old": "С днём рождения! Какой подарок ты себе выберешь?",
+"new": "С днём рождения! Какой подарок вы себе выберете?"
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+81,
+0,
+0
+],
+"old": "Вот всё, наступила смерть.",
+"new": "Вот и всё, наступила смерть."
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+82,
+0,
+0
+],
+"old": "Но это ещё не конец - давайте посмотрим, какую жизнь вы прожили.",
+"new": "Но это ещё не конец — давайте посмотрим, какую жизнь вы прожили."
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+84,
+0,
+0
+],
+"old": "В ваших отношениях возникли проблемы с близостью. Это может привести к разводу.",
+"new": "В ваших отношениях возникли проблемы с сексом. Это может привести к разводу."
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+98,
+0,
+0
+],
+"old": "У вас была близость с ",
+"new": "У вас был секс с "
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+114,
+0,
+0
+],
+"old": " из-за неудовлетворённости вашей близостью",
+"new": " из-за неудовлетворённости вашей сексуальной жизнью"
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+120,
+0,
+0
+],
+"old": "Ох, мы надеемся, вам понравилась наша игра:) Готовы оценить?",
+"new": "Ох, мы надеемся, вам понравилась наша игра :) Поделитесь ею с друзьями?"
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+121,
+0,
+0
+],
+"old": "Понравилась! Я готов оценить игру :)",
+"new": "Понравилась! Поделиться игрой :)"
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+143,
+0,
+0
+],
+"old": "Завести ребёнка - это очень ответственный шаг. Вы уверены, что готовы?",
+"new": "Завести ребёнка — это очень ответственный шаг. Вы уверены, что готовы?"
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+146,
+0,
+0
+],
+"old": "У вас было романтическое свидание с ",
+"new": "У вас было свидание и секс с "
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+148,
+0,
+0
+],
+"old": "У вас не получилось пойти на свидание с ",
+"new": "Свидание не состоялось: "
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+170,
+0,
+0
+],
+"old": "За эту жизнь, вы получаете: ",
+"new": "За эту жизнь вы получаете: "
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+190,
+0,
+0
+],
+"old": "5 звезд ",
+"new": "5 звёзд "
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+270,
+0,
+0
+],
+"old": "Тут описано, куда тратится твоё время",
+"new": "Тут описано, куда тратится ваше время"
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+280,
+0,
+0
+],
+"old": "Открытие режима ускорено на 1 час",
+"new": "Открытие режима ускорено на 3 часа"
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+294,
+0,
+0
+],
+"old": "Родители ждут, когда же ты заведёшь семью.",
+"new": "Родители ждут, когда же вы заведёте семью."
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+295,
+0,
+0
+],
+"old": "Для этого, тебе надо:",
+"new": "Для этого вам надо:"
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+417,
+0,
+0
+],
+"old": "У вас была близость",
+"new": "У вас был секс"
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+428,
+0,
+0
+],
+"old": "Близость",
+"new": "Секс"
+},
+{
+"file": "AllText_New_RU.json",
+"path": [
+"data",
+440,
+0,
+0
+],
+"old": "Близость",
+"new": "Секс"
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+30,
+5,
+0
+],
+"old": 625,
+"new": 1000
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+30,
+6
+],
+"old": [
+937,
+5
+],
+"new": [
+1500
+]
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+30,
+9,
+0
+],
+"old": 2344,
+"new": 3750
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+31,
+5
+],
+"old": [
+937,
+5
+],
+"new": [
+1500
+]
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+31,
+6,
+0
+],
+"old": 1406,
+"new": 2250
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+31,
+9,
+0
+],
+"old": 3515,
+"new": 5625
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+32,
+5,
+0
+],
+"old": 1250,
+"new": 2000
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+32,
+6,
+0
+],
+"old": 1875,
+"new": 3000
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+32,
+9,
+0
+],
+"old": 4688,
+"new": 7500
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+33,
+5,
+0
+],
+"old": 1875,
+"new": 3000
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+33,
+6
+],
+"old": [
+2812,
+5
+],
+"new": [
+4500
+]
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+33,
+9,
+0
+],
+"old": 7031,
+"new": 11250
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+34,
+5,
+0
+],
+"old": 3125,
+"new": 5000
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+34,
+6
+],
+"old": [
+4687,
+5
+],
+"new": [
+7500
+]
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+34,
+9,
+0
+],
+"old": 11719,
+"new": 18750
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+35,
+5
+],
+"old": [
+4687,
+5
+],
+"new": [
+7500
+]
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+35,
+6,
+0
+],
+"old": 6250,
+"new": 10000
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+35,
+9,
+0
+],
+"old": 16406,
+"new": 26250
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+36,
+5,
+0
+],
+"old": 6250,
+"new": 10000
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+36,
+6
+],
+"old": [
+7812,
+5
+],
+"new": [
+12500
+]
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+36,
+9,
+0
+],
+"old": 21094,
+"new": 33750
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+37,
+5
+],
+"old": [
+7812,
+5
+],
+"new": [
+12500
+]
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+37,
+6
+],
+"old": [
+10937,
+5
+],
+"new": [
+17500
+]
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+37,
+9,
+0
+],
+"old": 28125,
+"new": 45000
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+38,
+5,
+0
+],
+"old": 12500,
+"new": 20000
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+38,
+6,
+0
+],
+"old": 15625,
+"new": 25000
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+38,
+9,
+0
+],
+"old": 42188,
+"new": 67500
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+39,
+5,
+0
+],
+"old": 18750,
+"new": 30000
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+39,
+6,
+0
+],
+"old": 21875,
+"new": 35000
+},
+{
+"file": "Buisness_EN.json",
+"path": [
+"data",
+39,
+9,
+0
+],
+"old": 60938,
+"new": 97500
+},
+{
+"file": "Buisness_RU.json",
+"path": [
+"data",
+75,
+0,
+0
+],
+"old": "Охранное агенство",
+"new": "Охранное агентство"
+},
+{
+"file": "Buisness_RU.json",
+"path": [
+"data",
+76,
+0,
+0
+],
+"old": "Охранное агенство",
+"new": "Охранное агентство"
+},
+{
+"file": "Buisness_RU.json",
+"path": [
+"data",
+77,
+0,
+0
+],
+"old": "Охранное агенство",
+"new": "Охранное агентство"
+},
+{
+"file": "Buisness_RU.json",
+"path": [
+"data",
+78,
+0,
+0
+],
+"old": "Охранное агенство",
+"new": "Охранное агентство"
+},
+{
+"file": "Buisness_RU.json",
+"path": [
+"data",
+79,
+0,
+0
+],
+"old": "Охранное агенство",
+"new": "Охранное агентство"
+},
+{
+"file": "Buisness_RU.json",
+"path": [
+"data",
+80,
+0,
+0
+],
+"old": "Охранное агенство",
+"new": "Охранное агентство"
+},
+{
+"file": "Buisness_RU.json",
+"path": [
+"data",
+81,
+0,
+0
+],
+"old": "Охранное агенство",
+"new": "Охранное агентство"
+},
+{
+"file": "Buisness_RU.json",
+"path": [
+"data",
+82,
+0,
+0
+],
+"old": "Охранное агенство",
+"new": "Охранное агентство"
+},
+{
+"file": "Buisness_RU.json",
+"path": [
+"data",
+83,
+0,
+0
+],
+"old": "Охранное агенство",
+"new": "Охранное агентство"
+},
+{
+"file": "Buisness_RU.json",
+"path": [
+"data",
+84,
+0,
+0
+],
+"old": "Охранное агенство",
+"new": "Охранное агентство"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+1,
+37,
+0
+],
+"old": "You came to Kofevar, stumbled into a backgammon championship, and even won a couple of times!. You’ve made new acquaintances and friends!",
+"new": "You came to Kofevar, stumbled into a backgammon championship, and even won a couple of times! You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+1,
+38,
+0
+],
+"old": "You came to Kofevar, stumbled into a backgammon championship, and even won a couple of times!. You’ve made new acquaintances and friends!",
+"new": "You came to Kofevar, stumbled into a backgammon championship, and even won a couple of times! You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+2,
+37,
+0
+],
+"old": "You tried the best cheese soup of your life, and now you absolutely don’t want to leave Tbilisi!. You’ve made new acquaintances!",
+"new": "You tried the best cheese soup of your life, and now you absolutely don’t want to leave Tbilisi! You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+2,
+38,
+0
+],
+"old": "You tried the best cheese soup of your life, and now you absolutely don’t want to leave Tbilisi!. You’ve made new acquaintances!",
+"new": "You tried the best cheese soup of your life, and now you absolutely don’t want to leave Tbilisi! You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+3,
+37,
+0
+],
+"old": "You went to Kofevar, met amazing people, partied with them... and in the morning woke up at a winery.. You’ve made new acquaintances and friends!",
+"new": "You went to Kofevar, met amazing people, partied with them... and in the morning woke up at a winery. You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+3,
+38,
+0
+],
+"old": "You went to Kofevar, met amazing people, partied with them... and in the morning woke up at a winery.. You’ve made new acquaintances and friends!",
+"new": "You went to Kofevar, met amazing people, partied with them... and in the morning woke up at a winery. You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+4,
+37,
+0
+],
+"old": "You spent the whole night at Kofevar, and in the morning started wondering if you should get divorced.... You’ve made new acquaintances!",
+"new": "You spent the whole night at Kofevar, and in the morning started wondering if you should get divorced... You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+4,
+38,
+0
+],
+"old": "You spent the whole night at Kofevar, and in the morning started wondering if you should get divorced.... You’ve made new acquaintances!",
+"new": "You spent the whole night at Kofevar, and in the morning started wondering if you should get divorced... You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+5,
+37,
+0
+],
+"old": "You came to Kofevar and tried the best cheese soup of your life.. You’ve made new acquaintances!",
+"new": "You came to Kofevar and tried the best cheese soup of your life. You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+5,
+38,
+0
+],
+"old": "You came to Kofevar and tried the best cheese soup of your life.. You’ve made new acquaintances!",
+"new": "You came to Kofevar and tried the best cheese soup of your life. You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+6,
+37,
+0
+],
+"old": "You came to Kofevar and ended up at a Pink Party!. You’ve made new acquaintances!",
+"new": "You came to Kofevar and ended up at a Pink Party! You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+6,
+38,
+0
+],
+"old": "You came to Kofevar and ended up at a Pink Party!. You’ve made new acquaintances!",
+"new": "You came to Kofevar and ended up at a Pink Party! You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+7,
+37,
+0
+],
+"old": "You came to Kofevar and joined a Halloween party!. You’ve made new acquaintances!",
+"new": "You came to Kofevar and joined a Halloween party! You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+7,
+38,
+0
+],
+"old": "You came to Kofevar and joined a Halloween party!. You’ve made new acquaintances!",
+"new": "You came to Kofevar and joined a Halloween party! You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+8,
+37,
+0
+],
+"old": "You came to Kofevar and joined a New Year’s Eve party!. You’ve made new acquaintances and friends!",
+"new": "You came to Kofevar and joined a New Year’s Eve party! You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+8,
+38,
+0
+],
+"old": "You came to Kofevar and joined a New Year’s Eve party!. You’ve made new acquaintances and friends!",
+"new": "You came to Kofevar and joined a New Year’s Eve party! You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+9,
+37,
+0
+],
+"old": "You came to Kofevar and joined a cupcake tasting!. You’ve made new acquaintances!",
+"new": "You came to Kofevar and joined a cupcake tasting! You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+9,
+38,
+0
+],
+"old": "You came to Kofevar and joined a cupcake tasting!. You’ve made new acquaintances!",
+"new": "You came to Kofevar and joined a cupcake tasting! You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+10,
+37,
+0
+],
+"old": "You met some cool guys and they taught you awesome card tricks.. You’ve made new acquaintances!",
+"new": "You met some cool guys and they taught you awesome card tricks. You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+10,
+38,
+0
+],
+"old": "You met some cool guys and they taught you awesome card tricks.. You’ve made new acquaintances!",
+"new": "You met some cool guys and they taught you awesome card tricks. You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+11,
+37,
+0
+],
+"old": "With a big group, you partied all night in Tbilisi bars. In the morning, the toughest ones ended up having breakfast at a new friend’s place.. You’ve made new acquaintances and friends!",
+"new": "With a big group, you partied all night in Tbilisi bars. In the morning, the toughest ones ended up having breakfast at a new friend’s place. You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+11,
+38,
+0
+],
+"old": "With a big group, you partied all night in Tbilisi bars. In the morning, the toughest ones ended up having breakfast at a new friend’s place.. You’ve made new acquaintances and friends!",
+"new": "With a big group, you partied all night in Tbilisi bars. In the morning, the toughest ones ended up having breakfast at a new friend’s place. You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+12,
+37,
+0
+],
+"old": "You managed to prevent a fight with another group, and in the end, everyone partied together!. You’ve made new acquaintances and friends!",
+"new": "You managed to prevent a fight with another group, and in the end, everyone partied together! You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+12,
+38,
+0
+],
+"old": "You managed to prevent a fight with another group, and in the end, everyone partied together!. You’ve made new acquaintances and friends!",
+"new": "You managed to prevent a fight with another group, and in the end, everyone partied together! You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+13,
+37,
+0
+],
+"old": "You were so impressed by Tbilisi that you decided to stay another week.. You’ve made new acquaintances!",
+"new": "You were so impressed by Tbilisi that you decided to stay another week. You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+13,
+38,
+0
+],
+"old": "You were so impressed by Tbilisi that you decided to stay another week.. You’ve made new acquaintances!",
+"new": "You were so impressed by Tbilisi that you decided to stay another week. You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+14,
+37,
+0
+],
+"old": "You spent all your money in bars, but made a bunch of new friends.. You’ve made new acquaintances and friends!",
+"new": "You spent all your money in bars, but made a bunch of new friends. You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+14,
+38,
+0
+],
+"old": "You spent all your money in bars, but made a bunch of new friends.. You’ve made new acquaintances and friends!",
+"new": "You spent all your money in bars, but made a bunch of new friends. You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+15,
+37,
+0
+],
+"old": "You woke up in another city – Batumi.. You’ve made new acquaintances and friends!",
+"new": "You woke up in another city – Batumi. You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+15,
+38,
+0
+],
+"old": "You woke up in another city – Batumi.. You’ve made new acquaintances and friends!",
+"new": "You woke up in another city – Batumi. You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+16,
+37,
+0
+],
+"old": "You partied in bars all night, and in the morning started wondering if you should get divorced.... You’ve made new acquaintances and friends!",
+"new": "You partied in bars all night, and in the morning started wondering if you should get divorced... You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+16,
+38,
+0
+],
+"old": "You partied in bars all night, and in the morning started wondering if you should get divorced.... You’ve made new acquaintances and friends!",
+"new": "You partied in bars all night, and in the morning started wondering if you should get divorced... You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+17,
+37,
+0
+],
+"old": "At the party, you met a cool girl. Later, she suggested continuing your conversation in private, at her place.. You’ve made new friends!",
+"new": "At the party, you met a cool girl. Later, she suggested continuing your conversation in private, at her place. You’ve made new friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+17,
+38,
+0
+],
+"old": "At the party, you met a cool guy. Later, he suggested continuing the conversation privately at his place.. You’ve made new friends!",
+"new": "At the party, you met a cool guy. Later, he suggested continuing the conversation privately at his place. You’ve made new friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+21,
+37,
+0
+],
+"old": "You met some interesting people who offered you to invest in their business in Georgia!. You’ve made new acquaintances and friends!",
+"new": "You met some interesting people who offered you to invest in their business in Georgia! You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+21,
+38,
+0
+],
+"old": "You met some interesting people who offered you to invest in their business in Georgia!. You’ve made new acquaintances and friends!",
+"new": "You met some interesting people who offered you to invest in their business in Georgia! You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+22,
+37,
+0
+],
+"old": "At the party, you met a cool girl. Later, she suggested continuing your conversation in private, at her place.. You’ve made new acquaintances and friends!",
+"new": "At the party, you met a cool girl. Later, she suggested continuing your conversation in private, at her place. You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+22,
+38,
+0
+],
+"old": "At the party, you met a cool guy. Later, he suggested continuing the conversation privately at his place.. You’ve made new acquaintances and friends!",
+"new": "At the party, you met a cool guy. Later, he suggested continuing the conversation privately at his place. You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+31,
+37,
+0
+],
+"old": "You played an amazing game and learned how to lie with a poker face. You made new friends.. You’ve made new acquaintances!",
+"new": "You played an amazing game and learned how to lie with a poker face. You made new friends. You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+31,
+38,
+0
+],
+"old": "You played an amazing game and learned how to lie with a poker face. You made new friends.. You’ve made new acquaintances!",
+"new": "You played an amazing game and learned how to lie with a poker face. You made new friends. You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+32,
+37,
+0
+],
+"old": "You played Mafia, and in the decisive moment, you sacrificed yourself to help your team win. You made new friends.. You’ve made new acquaintances and friends!",
+"new": "You played Mafia, and in the decisive moment, you sacrificed yourself to help your team win. You made new friends. You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+32,
+38,
+0
+],
+"old": "You played Mafia, and in the decisive moment, you sacrificed yourself to help your team win. You made new friends.. You’ve made new acquaintances and friends!",
+"new": "You played Mafia, and in the decisive moment, you sacrificed yourself to help your team win. You made new friends. You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+33,
+37,
+0
+],
+"old": "You had a blast and outsmarted everyone! The players were shocked at how you managed to pull it off.. You’ve made new acquaintances and friends!",
+"new": "You had a blast and outsmarted everyone! The players were shocked at how you managed to pull it off. You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+33,
+38,
+0
+],
+"old": "You had a blast and outsmarted everyone! The players were shocked at how you managed to pull it off.. You’ve made new acquaintances and friends!",
+"new": "You had a blast and outsmarted everyone! The players were shocked at how you managed to pull it off. You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+34,
+37,
+0
+],
+"old": "You enjoyed Mafia so much that you decided to stay another week in this wonderful city.. You’ve made new acquaintances!",
+"new": "You enjoyed Mafia so much that you decided to stay another week in this wonderful city. You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+34,
+38,
+0
+],
+"old": "You enjoyed Mafia so much that you decided to stay another week in this wonderful city.. You’ve made new acquaintances!",
+"new": "You enjoyed Mafia so much that you decided to stay another week in this wonderful city. You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+35,
+37,
+0
+],
+"old": "After the game, Leo, the club president, invited everyone to his place for barbecue and wine!. You’ve made new acquaintances and friends!",
+"new": "After the game, Leo, the club president, invited everyone to his place for barbecue and wine! You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+35,
+38,
+0
+],
+"old": "After the game, Leo, the club president, invited everyone to his place for barbecue and wine!. You’ve made new acquaintances and friends!",
+"new": "After the game, Leo, the club president, invited everyone to his place for barbecue and wine! You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+36,
+37,
+0
+],
+"old": "After the game, you went to a bar. Later, one of the players suggested continuing your conversation in private, at her place.. You’ve made new friends!",
+"new": "After the game, you went to a bar. Later, one of the players suggested continuing your conversation in private, at her place. You’ve made new friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+36,
+38,
+0
+],
+"old": "After the game, you went to a bar. Later, one of the players suggested continuing the conversation privately at his place.. You’ve made new friends!",
+"new": "After the game, you went to a bar. Later, one of the players suggested continuing the conversation privately at his place. You’ve made new friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+41,
+37,
+0
+],
+"old": "You came to Kolibring and joined a rooftop yoga session.. You’ve made new acquaintances!",
+"new": "You came to Kolibring and joined a rooftop yoga session. You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+41,
+38,
+0
+],
+"old": "You came to Kolibring and joined a rooftop yoga session.. You’ve made new acquaintances!",
+"new": "You came to Kolibring and joined a rooftop yoga session. You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+42,
+37,
+0
+],
+"old": "You came to Kolibring and joined an English club.. You’ve made new acquaintances!",
+"new": "You came to Kolibring and joined an English club. You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+42,
+38,
+0
+],
+"old": "You came to Kolibring and joined an English club.. You’ve made new acquaintances!",
+"new": "You came to Kolibring and joined an English club. You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+43,
+37,
+0
+],
+"old": "You drank coffee with Misha all night and talked about technology.. You’ve made new friends!",
+"new": "You drank coffee with Misha all night and talked about technology. You’ve made new friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+43,
+38,
+0
+],
+"old": "You drank coffee with Misha all night and talked about technology.. You’ve made new friends!",
+"new": "You drank coffee with Misha all night and talked about technology. You’ve made new friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+44,
+37,
+0
+],
+"old": "You drank coffee with Ignat all night and talked about technology.. You’ve made new friends!",
+"new": "You drank coffee with Ignat all night and talked about technology. You’ve made new friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+44,
+38,
+0
+],
+"old": "You drank coffee with Ignat all night and talked about technology.. You’ve made new friends!",
+"new": "You drank coffee with Ignat all night and talked about technology. You’ve made new friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+45,
+37,
+0
+],
+"old": "You came to Kolibring and joined a tea tasting.. You’ve made new acquaintances!",
+"new": "You came to Kolibring and joined a tea tasting. You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+45,
+38,
+0
+],
+"old": "You came to Kolibring and joined a tea tasting.. You’ve made new acquaintances!",
+"new": "You came to Kolibring and joined a tea tasting. You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+46,
+37,
+0
+],
+"old": "You came to Kolibring and joined a crazy costume contest!. You’ve made new acquaintances!",
+"new": "You came to Kolibring and joined a crazy costume contest! You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+46,
+38,
+0
+],
+"old": "You came to Kolibring and joined a crazy costume contest!. You’ve made new acquaintances!",
+"new": "You came to Kolibring and joined a crazy costume contest! You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+47,
+37,
+0
+],
+"old": "You came to Kolibring and joined the Maslenitsa celebration!. You’ve made new acquaintances!",
+"new": "You came to Kolibring and joined the Maslenitsa celebration! You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+47,
+38,
+0
+],
+"old": "You came to Kolibring and joined the Maslenitsa celebration!. You’ve made new acquaintances!",
+"new": "You came to Kolibring and joined the Maslenitsa celebration! You’ve made new acquaintances!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+51,
+37,
+0
+],
+"old": "You bravely stood your ground with other protesters against the police. In the end, you managed to avoid arrest and made some great friends!. You’ve made new acquaintances and friends!",
+"new": "You bravely stood your ground with other protesters against the police. In the end, you managed to avoid arrest and made some great friends! You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+51,
+38,
+0
+],
+"old": "You bravely stood your ground with other protesters against the police. In the end, you managed to avoid arrest and made some great friends!. You’ve made new acquaintances and friends!",
+"new": "You bravely stood your ground with other protesters against the police. In the end, you managed to avoid arrest and made some great friends! You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+52,
+37,
+0
+],
+"old": "The police began dispersing the protest by force. You managed to avoid arrest, but you took quite a beating.. You’ve made new acquaintances and friends!",
+"new": "The police began dispersing the protest by force. You managed to avoid arrest, but you took quite a beating. You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+52,
+38,
+0
+],
+"old": "The police began dispersing the protest by force. You managed to avoid arrest, but you took quite a beating.. You’ve made new acquaintances and friends!",
+"new": "The police began dispersing the protest by force. You managed to avoid arrest, but you took quite a beating. You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+53,
+37,
+0
+],
+"old": "The police started detaining protesters. You didn’t escape – they caught you and deported you!. You’ve made new acquaintances and friends!",
+"new": "The police started detaining protesters. You didn’t escape – they caught you and deported you! You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_EN.json",
+"path": [
+"data",
+53,
+38,
+0
+],
+"old": "The police started detaining protesters. You didn’t escape – they caught you and deported you!. You’ve made new acquaintances and friends!",
+"new": "The police started detaining protesters. You didn’t escape – they caught you and deported you! You’ve made new acquaintances and friends!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+1,
+37,
+0
+],
+"old": "Вы пришли в Кофевар, попали на чемпионат по нардам и даже выиграли пару раз!. У вас появились новые знакомые и друзья!",
+"new": "Вы пришли в Кофевар, попали на чемпионат по нардам и даже выиграли пару раз! У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+1,
+38,
+0
+],
+"old": "Вы пришли в Кофевар, попали на чемпионат по нардам и даже выиграли пару раз!. У вас появились новые знакомые и друзья!",
+"new": "Вы пришли в Кофевар, попали на чемпионат по нардам и даже выиграли пару раз! У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+2,
+37,
+0
+],
+"old": "Вы попробовали лучший сырный суп в своей жизни и , теперь, совершенно не хотите уезжать из Тбилиси!. У вас появились новые знакомые!",
+"new": "Вы попробовали лучший сырный суп в своей жизни и теперь совершенно не хотите уезжать из Тбилиси! У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+2,
+38,
+0
+],
+"old": "Вы попробовали лучший сырный суп в своей жизни и , теперь, совершенно не хотите уезжать из Тбилиси!. У вас появились новые знакомые!",
+"new": "Вы попробовали лучший сырный суп в своей жизни и теперь совершенно не хотите уезжать из Тбилиси! У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+4,
+37,
+0
+],
+"old": "Вы провели всю ночь в Кофеваре, а на утро задумались, не развестись ли вам.... У вас появились новые знакомые!",
+"new": "Вы провели всю ночь в Кофеваре, а наутро задумались, не развестись ли вам... У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+4,
+38,
+0
+],
+"old": "Вы провели всю ночь в Кофеваре, а на утро задумались, не развестись ли вам.... У вас появились новые знакомые!",
+"new": "Вы провели всю ночь в Кофеваре, а наутро задумались, не развестись ли вам... У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+6,
+37,
+0
+],
+"old": "Вы пришли в Кофевар и попали на вечеринку в розовом! . У вас появились новые знакомые!",
+"new": "Вы пришли в Кофевар и попали на вечеринку в розовом! У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+6,
+38,
+0
+],
+"old": "Вы пришли в Кофевар и попали на вечеринку в розовом! . У вас появились новые знакомые!",
+"new": "Вы пришли в Кофевар и попали на вечеринку в розовом! У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+7,
+37,
+0
+],
+"old": "Вы пришли в Кофевар и попали на Halloween-party!. У вас появились новые знакомые!",
+"new": "Вы пришли в Кофевар и попали на Halloween-party! У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+7,
+38,
+0
+],
+"old": "Вы пришли в Кофевар и попали на Halloween-party!. У вас появились новые знакомые!",
+"new": "Вы пришли в Кофевар и попали на Halloween-party! У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+8,
+37,
+0
+],
+"old": "Вы пришли в Кофевар и попали на новогоднюю вечеринку!. У вас появились новые знакомые и друзья!",
+"new": "Вы пришли в Кофевар и попали на новогоднюю вечеринку! У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+8,
+38,
+0
+],
+"old": "Вы пришли в Кофевар и попали на новогоднюю вечеринку!. У вас появились новые знакомые и друзья!",
+"new": "Вы пришли в Кофевар и попали на новогоднюю вечеринку! У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+9,
+37,
+0
+],
+"old": "Вы пришли в Кофевар и попали на дегустацию кексов!. У вас появились новые знакомые!",
+"new": "Вы пришли в Кофевар и попали на дегустацию кексов! У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+9,
+38,
+0
+],
+"old": "Вы пришли в Кофевар и попали на дегустацию кексов!. У вас появились новые знакомые!",
+"new": "Вы пришли в Кофевар и попали на дегустацию кексов! У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+10,
+37,
+0
+],
+"old": "Ты познакомился с интересными ребятами и они научили тебя классным карточным фокусам. У вас появились новые знакомые!",
+"new": "Вы познакомились с интересными ребятами, и они научили вас классным карточным фокусам. У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+10,
+38,
+0
+],
+"old": "Ты познакомилась с интересными ребятами и они научили тебя классным карточным фокусам. У вас появились новые знакомые!",
+"new": "Вы познакомились с интересными ребятами, и они научили вас классным карточным фокусам. У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+12,
+37,
+0
+],
+"old": "Тебе удалось предотвратить драку с другой компанией и, в итоге, все затусили вместе!. У вас появились новые знакомые и друзья!",
+"new": "Вам удалось предотвратить драку с другой компанией и, в итоге, все затусили вместе! У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+12,
+38,
+0
+],
+"old": "Тебе удалось предотвратить драку с другой компанией и, в итоге, все затусили вместе!. У вас появились новые знакомые и друзья!",
+"new": "Вам удалось предотвратить драку с другой компанией и, в итоге, все затусили вместе! У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+13,
+37,
+0
+],
+"old": "Вы так впечатлились Тбилиси, что решили остаться здесь ещё на неделю.. У вас появились новые знакомые!",
+"new": "Вы так впечатлились Тбилиси, что решили остаться здесь ещё на неделю. У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+13,
+38,
+0
+],
+"old": "Вы так впечатлились Тбилиси, что решили остаться здесь ещё на неделю.. У вас появились новые знакомые!",
+"new": "Вы так впечатлились Тбилиси, что решили остаться здесь ещё на неделю. У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+15,
+37,
+0
+],
+"old": "Вы проснулись в другом городе - в Батуми. У вас появились новые знакомые и друзья!",
+"new": "Вы проснулись в другом городе — в Батуми. У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+15,
+38,
+0
+],
+"old": "Вы проснулись в другом городе - в Батуми. У вас появились новые знакомые и друзья!",
+"new": "Вы проснулись в другом городе — в Батуми. У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+16,
+37,
+0
+],
+"old": "Вы всю ночь тусили по барам, а на утро задумались, не развестись ли вам.... У вас появились новые знакомые и друзья!",
+"new": "Вы всю ночь тусили по барам, а наутро задумались, не развестись ли вам... У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+16,
+38,
+0
+],
+"old": "Вы всю ночь тусили по барам, а на утро задумались, не развестись ли вам.... У вас появились новые знакомые и друзья!",
+"new": "Вы всю ночь тусили по барам, а наутро задумались, не развестись ли вам... У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+21,
+37,
+0
+],
+"old": "Вы познакомились с интересными людьми и вам предложили вложиться в их бизнес в Грузии!. У вас появились новые знакомые и друзья!",
+"new": "Вы познакомились с интересными людьми и вам предложили вложиться в их бизнес в Грузии! У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+21,
+38,
+0
+],
+"old": "Вы познакомились с интересными людьми и вам предложили вложиться в их бизнес в Грузии!. У вас появились новые знакомые и друзья!",
+"new": "Вы познакомились с интересными людьми и вам предложили вложиться в их бизнес в Грузии! У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+35,
+37,
+0
+],
+"old": "После игры, президент клуба Лео, позвал всех к себе в гости, жарить шашлыки и пить вино!. У вас появились новые знакомые и друзья!",
+"new": "После игры, президент клуба Лео, позвал всех к себе в гости, жарить шашлыки и пить вино! У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+35,
+38,
+0
+],
+"old": "После игры, президент клуба Лео, позвал всех к себе в гости, жарить шашлыки и пить вино!. У вас появились новые знакомые и друзья!",
+"new": "После игры, президент клуба Лео, позвал всех к себе в гости, жарить шашлыки и пить вино! У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+46,
+37,
+0
+],
+"old": "Вы пришли в Колибринг и попали на конкурс безумных костюмов!. У вас появились новые знакомые!",
+"new": "Вы пришли в Колибринг и попали на конкурс безумных костюмов! У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+46,
+38,
+0
+],
+"old": "Вы пришли в Колибринг и попали на конкурс безумных костюмов!. У вас появились новые знакомые!",
+"new": "Вы пришли в Колибринг и попали на конкурс безумных костюмов! У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+47,
+37,
+0
+],
+"old": "Вы пришли в Колибринг и попали на празднование Масленицы!. У вас появились новые знакомые!",
+"new": "Вы пришли в Колибринг и попали на празднование Масленицы! У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+47,
+38,
+0
+],
+"old": "Вы пришли в Колибринг и попали на празднование Масленицы!. У вас появились новые знакомые!",
+"new": "Вы пришли в Колибринг и попали на празднование Масленицы! У вас появились новые знакомые!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+51,
+37,
+0
+],
+"old": "Вы стойко держались против полиции с другими митингующими. В итоге, вам удалось избежать ареста и у вас появились классные друзья!. У вас появились новые знакомые и друзья!",
+"new": "Вы стойко держались против полиции с другими митингующими. В итоге, вам удалось избежать ареста и у вас появились классные друзья! У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+51,
+38,
+0
+],
+"old": "Вы стойко держались против полиции с другими митингующими. В итоге, вам удалось избежать ареста и у вас появились классные друзья!. У вас появились новые знакомые и друзья!",
+"new": "Вы стойко держались против полиции с другими митингующими. В итоге, вам удалось избежать ареста и у вас появились классные друзья! У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+52,
+37,
+0
+],
+"old": "Полиция начала силовой разгон митинга. Вам удалось избежать ареста, но вам изрядно досталось от полиции.. У вас появились новые знакомые и друзья!",
+"new": "Полиция начала силовой разгон митинга. Вам удалось избежать ареста, но вам изрядно досталось от полиции. У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+52,
+38,
+0
+],
+"old": "Полиция начала силовой разгон митинга. Вам удалось избежать ареста, но вам изрядно досталось от полиции.. У вас появились новые знакомые и друзья!",
+"new": "Полиция начала силовой разгон митинга. Вам удалось избежать ареста, но вам изрядно досталось от полиции. У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+53,
+37,
+0
+],
+"old": "Полиция начала задержания и аресты митингующих. Вам не удалось сбежать - вас схватили и выгнали из страны!. У вас появились новые знакомые и друзья!",
+"new": "Полиция начала задержания и аресты митингующих. Вам не удалось сбежать — вас схватили и выгнали из страны! У вас появились новые знакомые и друзья!"
+},
+{
+"file": "ComplexEvents_RU.json",
+"path": [
+"data",
+53,
+38,
+0
+],
+"old": "Полиция начала задержания и аресты митингующих. Вам не удалось сбежать - вас схватили и выгнали из страны!. У вас появились новые знакомые и друзья!",
+"new": "Полиция начала задержания и аресты митингующих. Вам не удалось сбежать — вас схватили и выгнали из страны! У вас появились новые знакомые и друзья!"
+},
+{
+"file": "Distribution_EN.json",
+"path": [
+"data",
+4,
+1,
+0
+],
+"old": 0,
+"new": 1
+},
+{
+"file": "Divorce_EN.json",
+"path": [
+"data",
+23,
+1,
+0
+],
+"old": "He refuses to talk about our intimate life.",
+"new": "He refuses to talk about our sex life."
+},
+{
+"file": "Divorce_EN.json",
+"path": [
+"data",
+23,
+2,
+0
+],
+"old": "She refuses to talk about our intimate life.",
+"new": "She refuses to talk about our sex life."
+},
+{
+"file": "Divorce_EN.json",
+"path": [
+"data",
+23,
+3,
+0
+],
+"old": "She refuses to talk about our intimate life.",
+"new": "She refuses to talk about our sex life."
+},
+{
+"file": "Divorce_EN.json",
+"path": [
+"data",
+23,
+4,
+0
+],
+"old": "He refuses to talk about our intimate life.",
+"new": "He refuses to talk about our sex life."
+},
+{
+"file": "Divorce_EN.json",
+"path": [
+"data",
+35,
+1,
+0
+],
+"old": "He doesn’t respect my “no” when it comes to intimacy.",
+"new": "He doesn’t respect my “no” when it comes to sex."
+},
+{
+"file": "Divorce_EN.json",
+"path": [
+"data",
+35,
+2,
+0
+],
+"old": "She constantly blackmails me by withholding intimacy.",
+"new": "She constantly blackmails me by withholding sex."
+},
+{
+"file": "Divorce_EN.json",
+"path": [
+"data",
+35,
+3,
+0
+],
+"old": "She doesn’t respect my “no” when it comes to intimacy.",
+"new": "She doesn’t respect my “no” when it comes to sex."
+},
+{
+"file": "Divorce_EN.json",
+"path": [
+"data",
+35,
+4,
+0
+],
+"old": "He manipulates me by withholding intimacy when he’s mad.",
+"new": "He manipulates me by withholding sex when he’s mad."
+},
+{
+"file": "Divorce_EN.json",
+"path": [
+"data",
+39,
+1,
+0
+],
+"old": "He wants intimacy way too rarely.",
+"new": "He wants sex way too rarely."
+},
+{
+"file": "Divorce_EN.json",
+"path": [
+"data",
+39,
+2,
+0
+],
+"old": "She wants intimacy way too rarely.",
+"new": "She wants sex way too rarely."
+},
+{
+"file": "Divorce_EN.json",
+"path": [
+"data",
+39,
+3,
+0
+],
+"old": "She almost never wants intimacy.",
+"new": "She almost never wants sex."
+},
+{
+"file": "Divorce_EN.json",
+"path": [
+"data",
+39,
+4,
+0
+],
+"old": "He rarely wants intimacy.",
+"new": "He rarely wants sex."
+},
+{
+"file": "Divorce_EN.json",
+"path": [
+"data",
+40,
+1,
+0
+],
+"old": "He wants intimacy way too often.",
+"new": "He wants sex way too often."
+},
+{
+"file": "Divorce_EN.json",
+"path": [
+"data",
+40,
+2,
+0
+],
+"old": "She wants intimacy way too often.",
+"new": "She wants sex way too often."
+},
+{
+"file": "Divorce_EN.json",
+"path": [
+"data",
+40,
+3,
+0
+],
+"old": "She wants intimacy way too often.",
+"new": "She wants sex way too often."
+},
+{
+"file": "Divorce_EN.json",
+"path": [
+"data",
+40,
+4,
+0
+],
+"old": "He wants intimacy way too often.",
+"new": "He wants sex way too often."
+},
+{
+"file": "Divorce_RU.json",
+"path": [
+"data",
+23,
+1,
+0
+],
+"old": "Он отказывается обсуждать проблемы в близости",
+"new": "Он отказывается обсуждать проблемы в сексе"
+},
+{
+"file": "Divorce_RU.json",
+"path": [
+"data",
+23,
+2,
+0
+],
+"old": "Она отказывается обсуждать проблемы в близости",
+"new": "Она отказывается обсуждать проблемы в сексе"
+},
+{
+"file": "Divorce_RU.json",
+"path": [
+"data",
+23,
+3,
+0
+],
+"old": "Она отказывается обсуждать проблемы в близости",
+"new": "Она отказывается обсуждать проблемы в сексе"
+},
+{
+"file": "Divorce_RU.json",
+"path": [
+"data",
+23,
+4,
+0
+],
+"old": "Он отказывается обсуждать проблемы в близости",
+"new": "Он отказывается обсуждать проблемы в сексе"
+},
+{
+"file": "Divorce_RU.json",
+"path": [
+"data",
+35,
+1,
+0
+],
+"old": "Он не уважает моё «нет» в близости",
+"new": "Он не уважает моё «нет» в сексе"
+},
+{
+"file": "Divorce_RU.json",
+"path": [
+"data",
+35,
+2,
+0
+],
+"old": "Она постоянно шантажирует меня отказом в близости",
+"new": "Она постоянно шантажирует меня отказом в сексе"
+},
+{
+"file": "Divorce_RU.json",
+"path": [
+"data",
+35,
+3,
+0
+],
+"old": "Она не уважает моё «нет» в близости",
+"new": "Она не уважает моё «нет» в сексе"
+},
+{
+"file": "Divorce_RU.json",
+"path": [
+"data",
+35,
+4,
+0
+],
+"old": "Он постоянно шантажирует меня отказом в близости",
+"new": "Он постоянно шантажирует меня отказом в сексе"
+},
+{
+"file": "Divorce_RU.json",
+"path": [
+"data",
+39,
+1,
+0
+],
+"old": "Он слишком редко хочет близости",
+"new": "Он слишком редко хочет секса"
+},
+{
+"file": "Divorce_RU.json",
+"path": [
+"data",
+39,
+2,
+0
+],
+"old": "Она слишком редко хочет близости",
+"new": "Она слишком редко хочет секса"
+},
+{
+"file": "Divorce_RU.json",
+"path": [
+"data",
+39,
+3,
+0
+],
+"old": "Она слишком редко хочет близости",
+"new": "Она слишком редко хочет секса"
+},
+{
+"file": "Divorce_RU.json",
+"path": [
+"data",
+39,
+4,
+0
+],
+"old": "Он слишком редко хочет близости",
+"new": "Он слишком редко хочет секса"
+},
+{
+"file": "Divorce_RU.json",
+"path": [
+"data",
+40,
+1,
+0
+],
+"old": "Он слишком часто хочет близости",
+"new": "Он слишком часто хочет секса"
+},
+{
+"file": "Divorce_RU.json",
+"path": [
+"data",
+40,
+2,
+0
+],
+"old": "Она слишком часто хочет близости",
+"new": "Она слишком часто хочет секса"
+},
+{
+"file": "Divorce_RU.json",
+"path": [
+"data",
+40,
+3,
+0
+],
+"old": "Она слишком часто хочет близости",
+"new": "Она слишком часто хочет секса"
+},
+{
+"file": "Divorce_RU.json",
+"path": [
+"data",
+40,
+4,
+0
+],
+"old": "Он слишком часто хочет близости",
+"new": "Он слишком часто хочет секса"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+5,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+6,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+7,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+8,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+9,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+10,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+11,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+12,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+13,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+14,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+15,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+16,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+17,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+18,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+19,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+20,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+21,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+22,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Family_EN.json",
+"path": [
+"data",
+23,
+0,
+0
+],
+"old": "Chind",
+"new": "Child"
+},
+{
+"file": "Food_RU.json",
+"path": [
+"data",
+2,
+0,
+0
+],
+"old": "Фастфуды",
+"new": "Фастфуд"
+},
+{
+"file": "ForTravels_EN.json",
+"path": [
+"data",
+2,
+3,
+0
+],
+"old": "Hotel accommodation:",
+"new": "Hotel accommodation"
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+33,
+9,
+0
+],
+"old": 0,
+"new": 18
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+33,
+10,
+0
+],
+"old": 1,
+"new": 65
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+34,
+9,
+0
+],
+"old": 0,
+"new": 18
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+34,
+10,
+0
+],
+"old": 1,
+"new": 65
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+35,
+9,
+0
+],
+"old": 0,
+"new": 18
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+35,
+10,
+0
+],
+"old": 1,
+"new": 65
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+36,
+9,
+0
+],
+"old": 0,
+"new": 18
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+36,
+10,
+0
+],
+"old": 1,
+"new": 65
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+37,
+9,
+0
+],
+"old": 0,
+"new": 18
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+37,
+10,
+0
+],
+"old": 1,
+"new": 65
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+38,
+9,
+0
+],
+"old": 0,
+"new": 18
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+38,
+10,
+0
+],
+"old": 1,
+"new": 65
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+39,
+9,
+0
+],
+"old": 0,
+"new": 18
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+39,
+10,
+0
+],
+"old": 1,
+"new": 65
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+40,
+9,
+0
+],
+"old": 0,
+"new": 18
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+40,
+10,
+0
+],
+"old": 1,
+"new": 65
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+41,
+9,
+0
+],
+"old": 0,
+"new": 18
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+41,
+10,
+0
+],
+"old": 1,
+"new": 65
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+42,
+9,
+0
+],
+"old": 0,
+"new": 18
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+42,
+10,
+0
+],
+"old": 1,
+"new": 65
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+43,
+9,
+0
+],
+"old": 0,
+"new": 18
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+43,
+10,
+0
+],
+"old": 1,
+"new": 65
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+44,
+9,
+0
+],
+"old": 0,
+"new": 18
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+44,
+10,
+0
+],
+"old": 1,
+"new": 65
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+45,
+9,
+0
+],
+"old": 0,
+"new": 18
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+45,
+10,
+0
+],
+"old": 1,
+"new": 65
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+46,
+9,
+0
+],
+"old": 0,
+"new": 18
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+46,
+10,
+0
+],
+"old": 1,
+"new": 65
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+47,
+9,
+0
+],
+"old": 0,
+"new": 18
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+47,
+10,
+0
+],
+"old": 1,
+"new": 65
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+48,
+9,
+0
+],
+"old": 0,
+"new": 18
+},
+{
+"file": "Freelance_EN.json",
+"path": [
+"data",
+48,
+10,
+0
+],
+"old": 1,
+"new": 65
+},
+{
+"file": "Home_EN.json",
+"path": [
+"data",
+3,
+1,
+0
+],
+"old": "in factory area",
+"new": "in the industrial district"
+},
+{
+"file": "Human_EN.json",
+"path": [
+"data",
+21,
+2,
+0
+],
+"old": "Feeling of life",
+"new": "Feeling of Life"
+},
+{
+"file": "Human_EN.json",
+"path": [
+"data",
+30,
+2,
+0
+],
+"old": "Feeling of life bonus",
+"new": "Feeling of Life bonus"
+},
+{
+"file": "Human_RU.json",
+"path": [
+"data",
+21,
+2,
+0
+],
+"old": "Ощущение жизни",
+"new": "Чувство жизни"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+105,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+106,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+107,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+109,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+110,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+111,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+112,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+113,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+115,
+0,
+0
+],
+"old": "Phisical Asisstant",
+"new": "Physician Assistant"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+115,
+1,
+0
+],
+"old": "City Hospital №1",
+"new": "City Hospital No. 1"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+115,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+116,
+1,
+0
+],
+"old": "City Hospital №1",
+"new": "City Hospital No. 1"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+116,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+117,
+1,
+0
+],
+"old": "City Hospital №1",
+"new": "City Hospital No. 1"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+117,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+118,
+1,
+0
+],
+"old": "City Hospital №1",
+"new": "City Hospital No. 1"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+118,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+119,
+1,
+0
+],
+"old": "City Hospital №1",
+"new": "City Hospital No. 1"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+119,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+120,
+1,
+0
+],
+"old": "City Hospital №1",
+"new": "City Hospital No. 1"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+120,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+122,
+0,
+0
+],
+"old": "Phisical Asisstant",
+"new": "Physician Assistant"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+122,
+1,
+0
+],
+"old": "City Hospital №5",
+"new": "City Hospital No. 5"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+122,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+123,
+1,
+0
+],
+"old": "City Hospital №5",
+"new": "City Hospital No. 5"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+123,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+124,
+1,
+0
+],
+"old": "City Hospital №5",
+"new": "City Hospital No. 5"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+124,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+125,
+1,
+0
+],
+"old": "City Hospital №5",
+"new": "City Hospital No. 5"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+125,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+126,
+1,
+0
+],
+"old": "City Hospital №5",
+"new": "City Hospital No. 5"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+126,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+127,
+1,
+0
+],
+"old": "City Hospital №5",
+"new": "City Hospital No. 5"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+127,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+129,
+0,
+0
+],
+"old": "Phisical Asisstant",
+"new": "Physician Assistant"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+129,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+130,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+131,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+132,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+133,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+134,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+154,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+155,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+156,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+157,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+158,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+159,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+160,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+161,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+162,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+163,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+164,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+165,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+166,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+167,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+168,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+169,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+170,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+171,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+172,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+173,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+174,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+175,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+176,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+177,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+178,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+179,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+180,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+181,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+182,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+183,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+184,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+185,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+186,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+187,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+188,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+189,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+190,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+191,
+2,
+0
+],
+"old": 7500,
+"new": 7250
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+191,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+192,
+2,
+0
+],
+"old": 10000,
+"new": 9500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+192,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+193,
+2,
+0
+],
+"old": 15000,
+"new": 14000
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+193,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+194,
+0,
+0
+],
+"old": "Detective 3ed grade",
+"new": "Detective 3rd grade"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+194,
+2,
+0
+],
+"old": 20000,
+"new": 18500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+194,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+195,
+2,
+0
+],
+"old": 30000,
+"new": 27500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+195,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+196,
+2,
+0
+],
+"old": 40000,
+"new": 36500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+196,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+197,
+2,
+0
+],
+"old": 50000,
+"new": 45500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+197,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+198,
+2,
+0
+],
+"old": 65000,
+"new": 59000
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+198,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+199,
+2,
+0
+],
+"old": 80000,
+"new": 72500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+199,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+200,
+2,
+0
+],
+"old": 95000,
+"new": 86000
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+200,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+201,
+2,
+0
+],
+"old": 110000,
+"new": 99500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+201,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+202,
+2,
+0
+],
+"old": 125000,
+"new": 113000
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+202,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+203,
+2,
+0
+],
+"old": 140000,
+"new": 126500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+203,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+204,
+2,
+0
+],
+"old": 155000,
+"new": 140000
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+204,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+205,
+2,
+0
+],
+"old": 180000,
+"new": 162500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+205,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+206,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+207,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+208,
+2,
+0
+],
+"old": 7500,
+"new": 7250
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+208,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+209,
+2,
+0
+],
+"old": 10000,
+"new": 9500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+209,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+210,
+2,
+0
+],
+"old": 15000,
+"new": 14000
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+210,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+211,
+0,
+0
+],
+"old": "Detective 3ed grade",
+"new": "Detective 3rd grade"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+211,
+2,
+0
+],
+"old": 20000,
+"new": 18500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+211,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+212,
+2,
+0
+],
+"old": 30000,
+"new": 27500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+212,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+213,
+2,
+0
+],
+"old": 40000,
+"new": 36500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+213,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+214,
+2,
+0
+],
+"old": 50000,
+"new": 45500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+214,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+215,
+2,
+0
+],
+"old": 65000,
+"new": 59000
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+215,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+216,
+2,
+0
+],
+"old": 80000,
+"new": 72500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+216,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+217,
+2,
+0
+],
+"old": 95000,
+"new": 86000
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+217,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+218,
+2,
+0
+],
+"old": 110000,
+"new": 99500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+218,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+219,
+2,
+0
+],
+"old": 125000,
+"new": 113000
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+219,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+220,
+2,
+0
+],
+"old": 140000,
+"new": 126500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+220,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+221,
+2,
+0
+],
+"old": 155000,
+"new": 140000
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+221,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+222,
+2,
+0
+],
+"old": 180000,
+"new": 162500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+222,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+223,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+224,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+225,
+2,
+0
+],
+"old": 7500,
+"new": 7250
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+225,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+226,
+2,
+0
+],
+"old": 10000,
+"new": 9500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+226,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+227,
+2,
+0
+],
+"old": 15000,
+"new": 14000
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+227,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+228,
+0,
+0
+],
+"old": "Detective 3ed grade",
+"new": "Detective 3rd grade"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+228,
+2,
+0
+],
+"old": 20000,
+"new": 18500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+228,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+229,
+2,
+0
+],
+"old": 30000,
+"new": 27500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+229,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+230,
+2,
+0
+],
+"old": 40000,
+"new": 36500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+230,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+231,
+2,
+0
+],
+"old": 50000,
+"new": 45500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+231,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+232,
+2,
+0
+],
+"old": 65000,
+"new": 59000
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+232,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+233,
+2,
+0
+],
+"old": 80000,
+"new": 72500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+233,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+234,
+2,
+0
+],
+"old": 95000,
+"new": 86000
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+234,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+235,
+2,
+0
+],
+"old": 110000,
+"new": 99500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+235,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+236,
+2,
+0
+],
+"old": 125000,
+"new": 113000
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+236,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+237,
+2,
+0
+],
+"old": 140000,
+"new": 126500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+237,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+238,
+2,
+0
+],
+"old": 155000,
+"new": 140000
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+238,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+239,
+2,
+0
+],
+"old": 180000,
+"new": 162500
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+239,
+7,
+0
+],
+"old": 0,
+"new": 2
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+243,
+0,
+0
+],
+"old": "Driver 1 categories",
+"new": "Driver, category 1"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+244,
+0,
+0
+],
+"old": "Driver 2 categories",
+"new": "Driver, category 2"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+245,
+0,
+0
+],
+"old": "Driver 3 categories",
+"new": "Driver, category 3"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+246,
+0,
+0
+],
+"old": "Driver 4 categories",
+"new": "Driver, category 4"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+247,
+0,
+0
+],
+"old": "Driver 5 categories",
+"new": "Driver, category 5"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+250,
+0,
+0
+],
+"old": "Driver 1 categories",
+"new": "Driver, category 1"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+251,
+0,
+0
+],
+"old": "Driver 2 categories",
+"new": "Driver, category 2"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+252,
+0,
+0
+],
+"old": "Driver 3 categories",
+"new": "Driver, category 3"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+253,
+0,
+0
+],
+"old": "Driver 4 categories",
+"new": "Driver, category 4"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+254,
+0,
+0
+],
+"old": "Driver 5 categories",
+"new": "Driver, category 5"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+257,
+0,
+0
+],
+"old": "Driver 1 categories",
+"new": "Driver, category 1"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+258,
+0,
+0
+],
+"old": "Driver 2 categories",
+"new": "Driver, category 2"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+259,
+0,
+0
+],
+"old": "Driver 3 categories",
+"new": "Driver, category 3"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+260,
+0,
+0
+],
+"old": "Driver 4 categories",
+"new": "Driver, category 4"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+261,
+0,
+0
+],
+"old": "Driver 5 categories",
+"new": "Driver, category 5"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+272,
+0,
+0
+],
+"old": "Cook 1 category",
+"new": "Cook, category 1"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+273,
+0,
+0
+],
+"old": "Cook 2 categories",
+"new": "Cook, category 2"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+274,
+0,
+0
+],
+"old": "Cook 3 categories",
+"new": "Cook, category 3"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+275,
+0,
+0
+],
+"old": "Cook 4 categories",
+"new": "Cook, category 4"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+279,
+0,
+0
+],
+"old": "Cook 1 category",
+"new": "Cook, category 1"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+280,
+0,
+0
+],
+"old": "Cook 2 categories",
+"new": "Cook, category 2"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+281,
+0,
+0
+],
+"old": "Cook 3 categories",
+"new": "Cook, category 3"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+282,
+0,
+0
+],
+"old": "Cook 4 categories",
+"new": "Cook, category 4"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+286,
+0,
+0
+],
+"old": "Cook 1 category",
+"new": "Cook, category 1"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+287,
+0,
+0
+],
+"old": "Cook 2 categories",
+"new": "Cook, category 2"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+288,
+0,
+0
+],
+"old": "Cook 3 categories",
+"new": "Cook, category 3"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+289,
+0,
+0
+],
+"old": "Cook 4 categories",
+"new": "Cook, category 4"
+},
+{
+"file": "Job_EN.json",
+"path": [
+"data",
+361,
+7,
+0
+],
+"old": 0,
+"new": 1
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+154,
+0,
+0
+],
+"old": "Помошник бухгалтера",
+"new": "Помощник бухгалтера"
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+157,
+0,
+0
+],
+"old": "Помошник финансового директора",
+"new": "Помощник финансового директора"
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+160,
+0,
+0
+],
+"old": "Помошник бухгалтера",
+"new": "Помощник бухгалтера"
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+163,
+0,
+0
+],
+"old": "Помошник финансового директора",
+"new": "Помощник финансового директора"
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+166,
+0,
+0
+],
+"old": "Помошник бухгалтера",
+"new": "Помощник бухгалтера"
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+169,
+0,
+0
+],
+"old": "Помошник финансового директора",
+"new": "Помощник финансового директора"
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+172,
+0,
+0
+],
+"old": "Помошник бухгалтера",
+"new": "Помощник бухгалтера"
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+175,
+0,
+0
+],
+"old": "Помошник финансового директора",
+"new": "Помощник финансового директора"
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+178,
+0,
+0
+],
+"old": "Помошник бухгалтера",
+"new": "Помощник бухгалтера"
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+181,
+0,
+0
+],
+"old": "Помошник финансового директора",
+"new": "Помощник финансового директора"
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+184,
+0,
+0
+],
+"old": "Помошник бухгалтера",
+"new": "Помощник бухгалтера"
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+187,
+0,
+0
+],
+"old": "Помошник финансового директора",
+"new": "Помощник финансового директора"
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+296,
+0,
+0
+],
+"old": "Помошник редактора",
+"new": "Помощник редактора"
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+304,
+0,
+0
+],
+"old": "Помошник редактора",
+"new": "Помощник редактора"
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+312,
+0,
+0
+],
+"old": "Помошник редактора",
+"new": "Помощник редактора"
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+336,
+0,
+0
+],
+"old": "Помошник звукорижессёра",
+"new": "Помощник звукорижессёра"
+},
+{
+"file": "Job_RU.json",
+"path": [
+"data",
+341,
+0,
+0
+],
+"old": "Помошник звукорижессёра",
+"new": "Помощник звукорижессёра"
+},
+{
+"file": "Localize_EN.json",
+"path": [
+"data",
+11,
+0,
+0
+],
+"old": " understood",
+"new": " explored"
+},
+{
+"file": "Localize_EN.json",
+"path": [
+"data",
+27,
+0,
+0
+],
+"old": "Not ready yet... but it’s cooking!",
+"new": "Your progress is saved to Telegram cloud and available on all your devices."
+},
+{
+"file": "Localize_EN.json",
+"path": [
+"data",
+39,
+0,
+0
+],
+"old": "How about sharing your experience on our [b]App Store[/b] page? Thanks a ton!",
+"new": "Enjoying the game? Share it with a friend on [b]Telegram[/b] — it really helps us. Thanks a ton!"
+},
+{
+"file": "Localize_EN.json",
+"path": [
+"data",
+81,
+0,
+0
+],
+"old": "No, Let Die in Peace",
+"new": "No, let me die in peace"
+},
+{
+"file": "Localize_EN.json",
+"path": [
+"data",
+82,
+0,
+0
+],
+"old": "How about sharing your experience on our [b]GooglePlay[/b] page? Thanks a ton!",
+"new": "Enjoying the game? Share it with a friend on [b]Telegram[/b] — it really helps us. Thanks a ton!"
+},
+{
+"file": "Localize_EN.json",
+"path": [
+"data",
+92,
+0,
+0
+],
+"old": "It is Good",
+"new": "Okay"
+},
+{
+"file": "Localize_RU.json",
+"path": [
+"data",
+1,
+0,
+0
+],
+"old": "Посмотреть видео и получить 5 DeadCoins? Точно? Вы уверены?",
+"new": "Посмотреть видео и получить 5 DeadCoins?"
+},
+{
+"file": "Localize_RU.json",
+"path": [
+"data",
+27,
+0,
+0
+],
+"old": "Ещё не всё готово, но мы работаем над этим!",
+"new": "Прогресс сохраняется в облаке Telegram и доступен на всех ваших устройствах."
+},
+{
+"file": "Localize_RU.json",
+"path": [
+"data",
+39,
+0,
+0
+],
+"old": "Предлагаю тебе поделиться своим опытом на страничке игры в [b]AppStore[/b]. Спасибо!",
+"new": "Нравится игра? Поделитесь ею с другом в [b]Telegram[/b] — это очень нам поможет. Спасибо!"
+},
+{
+"file": "Localize_RU.json",
+"path": [
+"data",
+40,
+0,
+0
+],
+"old": "[i]шопотом:[/i] Псс... Бесплатная могила на выбор...",
+"new": "[i]шёпотом:[/i] Псс... Бесплатная могила на выбор..."
+},
+{
+"file": "Localize_RU.json",
+"path": [
+"data",
+82,
+0,
+0
+],
+"old": "Предлагаю тебе поделиться своим опытом на страничке игры в [b]GooglePlay[/b]. Спасибо!",
+"new": "Нравится игра? Поделитесь ею с другом в [b]Telegram[/b] — это очень нам поможет. Спасибо!"
+},
+{
+"file": "NotRandomEvents_RU.json",
+"path": [
+"data",
+22,
+1,
+0
+],
+"old": "Твои родители развелись. Как ты к этому отнесёшься?",
+"new": "Ваши родители развелись. Как вы к этому отнесётесь?"
+},
+{
+"file": "NotRandomEvents_RU.json",
+"path": [
+"data",
+23,
+1,
+0
+],
+"old": "Твоя мама сильно заболела. Нужна твоя помощь.",
+"new": "Ваша мама сильно заболела. Нужна ваша помощь."
+},
+{
+"file": "NotRandomEvents_RU.json",
+"path": [
+"data",
+24,
+1,
+0
+],
+"old": "Твой папа сильно заболел. Нужна твоя помощь.",
+"new": "Ваш папа сильно заболел. Нужна ваша помощь."
+},
+{
+"file": "NotRandomEvents_RU.json",
+"path": [
+"data",
+25,
+1,
+0
+],
+"old": "Твоя мама решила снова выйти замуж. Как ты к этому отнесёшься?",
+"new": "Ваша мама решила снова выйти замуж. Как вы к этому отнесётесь?"
+},
+{
+"file": "NotRandomEvents_RU.json",
+"path": [
+"data",
+26,
+1,
+0
+],
+"old": "Твоя мама сильно заболела. Нужна твоя помощь.",
+"new": "Ваша мама сильно заболела. Нужна ваша помощь."
+},
+{
+"file": "NotRandomEvents_RU.json",
+"path": [
+"data",
+27,
+1,
+0
+],
+"old": "Твой папа решил снова жениться. Как ты к этому отнесёшься?",
+"new": "Ваш папа решил снова жениться. Как вы к этому отнесётесь?"
+},
+{
+"file": "NotRandomEvents_RU.json",
+"path": [
+"data",
+28,
+1,
+0
+],
+"old": "Твой папа сильно заболел. Нужна твоя помощь.",
+"new": "Ваш папа сильно заболел. Нужна ваша помощь."
+},
+{
+"file": "NotRandomEvents_RU.json",
+"path": [
+"data",
+29,
+1,
+0
+],
+"old": "Твои родители развелись. Они спросили тебя, с кем ты хочешь остаться?",
+"new": "Ваши родители развелись. Они спросили вас, с кем вы хотите остаться."
+},
+{
+"file": "NotRandomEvents_RU.json",
+"path": [
+"data",
+30,
+1,
+0
+],
+"old": "Твоя мама решила снова выйти замуж. Как ты к этому отнесёшься?",
+"new": "Ваша мама решила снова выйти замуж. Как вы к этому отнесётесь?"
+},
+{
+"file": "NotRandomEvents_RU.json",
+"path": [
+"data",
+31,
+1,
+0
+],
+"old": "Твой папа решил снова жениться. Как ты к этому отнесёшься?",
+"new": "Ваш папа решил снова жениться. Как вы к этому отнесётесь?"
+},
+{
+"file": "NotRandomEvents_RU.json",
+"path": [
+"data",
+38,
+2,
+0
+],
+"old": " попал в беду. Ему срочно нужны деньги.",
+"new": " в беде: срочно нужны деньги."
+},
+{
+"file": "NotRandom_Events_EN.json",
+"path": [
+"data",
+27,
+5,
+0
+],
+"old": "It's is his life. He can do what he wants",
+"new": "It's his life. He can do what he wants"
+},
+{
+"file": "NotRandom_Events_EN.json",
+"path": [
+"data",
+38,
+2,
+0
+],
+"old": " is in trouble. He urgently needs money.",
+"new": " is in trouble and urgently needs money."
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+1,
+0,
+0
+],
+"old": "Sphinx (cat)",
+"new": "Sphynx (cat)"
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+1,
+4,
+0
+],
+"old": 850,
+"new": 628
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+1,
+5,
+0
+],
+"old": 1150,
+"new": 928
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+2,
+4,
+0
+],
+"old": 259,
+"new": 593
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+2,
+5,
+0
+],
+"old": 559,
+"new": 893
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+3,
+4,
+0
+],
+"old": 253,
+"new": 220
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+3,
+5,
+0
+],
+"old": 553,
+"new": 520
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+4,
+4,
+0
+],
+"old": 492,
+"new": 669
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+4,
+5,
+0
+],
+"old": 792,
+"new": 969
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+5,
+4,
+0
+],
+"old": 250,
+"new": 657
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+5,
+5,
+0
+],
+"old": 550,
+"new": 957
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+6,
+4,
+0
+],
+"old": 191,
+"new": 661
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+6,
+5,
+0
+],
+"old": 491,
+"new": 961
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+7,
+4,
+0
+],
+"old": 481,
+"new": 501
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+7,
+5,
+0
+],
+"old": 781,
+"new": 801
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+8,
+0,
+0
+],
+"old": "A nameless cat",
+"new": "Stray cat"
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+9,
+0,
+0
+],
+"old": "Sphinx (cat)",
+"new": "Sphynx (cat)"
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+9,
+4,
+0
+],
+"old": 239,
+"new": 777
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+9,
+5,
+0
+],
+"old": 539,
+"new": 1077
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+10,
+4,
+0
+],
+"old": 850,
+"new": 327
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+10,
+5,
+0
+],
+"old": 1150,
+"new": 627
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+11,
+4,
+0
+],
+"old": 235,
+"new": 628
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+11,
+5,
+0
+],
+"old": 535,
+"new": 928
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+12,
+4,
+0
+],
+"old": 786,
+"new": 156
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+12,
+5,
+0
+],
+"old": 1086,
+"new": 456
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+13,
+4,
+0
+],
+"old": 846,
+"new": 640
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+13,
+5,
+0
+],
+"old": 1146,
+"new": 940
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+14,
+4,
+0
+],
+"old": 834,
+"new": 516
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+14,
+5,
+0
+],
+"old": 1134,
+"new": 816
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+15,
+4,
+0
+],
+"old": 267,
+"new": 516
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+15,
+5,
+0
+],
+"old": 567,
+"new": 816
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+16,
+0,
+0
+],
+"old": "A nameless cat",
+"new": "Stray cat"
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+17,
+4,
+0
+],
+"old": 509,
+"new": 170
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+17,
+5,
+0
+],
+"old": 1718,
+"new": 1040
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+18,
+4,
+0
+],
+"old": 137,
+"new": 900
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+18,
+5,
+0
+],
+"old": 974,
+"new": 2500
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+19,
+4,
+0
+],
+"old": 784,
+"new": 465
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+19,
+5,
+0
+],
+"old": 2268,
+"new": 1630
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+20,
+4,
+0
+],
+"old": 580,
+"new": 318
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+20,
+5,
+0
+],
+"old": 1860,
+"new": 1336
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+21,
+4,
+0
+],
+"old": 737,
+"new": 749
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+21,
+5,
+0
+],
+"old": 2174,
+"new": 2198
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+22,
+4,
+0
+],
+"old": 538,
+"new": 708
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+22,
+5,
+0
+],
+"old": 1776,
+"new": 2116
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+23,
+4,
+0
+],
+"old": 573,
+"new": 245
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+23,
+5,
+0
+],
+"old": 1846,
+"new": 1190
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+24,
+4,
+0
+],
+"old": 248,
+"new": 197
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+24,
+5,
+0
+],
+"old": 1196,
+"new": 1094
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+25,
+4,
+0
+],
+"old": 230,
+"new": 290
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+25,
+5,
+0
+],
+"old": 1160,
+"new": 1280
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+26,
+4,
+0
+],
+"old": 513,
+"new": 841
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+26,
+5,
+0
+],
+"old": 1726,
+"new": 2382
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+27,
+4,
+0
+],
+"old": 126,
+"new": 573
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+27,
+5,
+0
+],
+"old": 952,
+"new": 1846
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+28,
+4,
+0
+],
+"old": 913,
+"new": 115
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+28,
+5,
+0
+],
+"old": 2526,
+"new": 930
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+29,
+4,
+0
+],
+"old": 955,
+"new": 930
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+29,
+5,
+0
+],
+"old": 2610,
+"new": 2560
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+30,
+4,
+0
+],
+"old": 205,
+"new": 981
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+30,
+5,
+0
+],
+"old": 1110,
+"new": 2662
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+31,
+4,
+0
+],
+"old": 681,
+"new": 342
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+31,
+5,
+0
+],
+"old": 2062,
+"new": 1384
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+32,
+4,
+0
+],
+"old": 127,
+"new": 210
+},
+{
+"file": "Pets_EN.json",
+"path": [
+"data",
+32,
+5,
+0
+],
+"old": 954,
+"new": 1120
+},
+{
+"file": "Results_RU.json",
+"path": [
+"data",
+36,
+0,
+0
+],
+"old": "Вы были не богатым человеком.",
+"new": "Вы были небогатым человеком."
+},
+{
+"file": "Rooms_EN.json",
+"path": [
+"data",
+6,
+0,
+0
+],
+"old": "Cabinets",
+"new": "Studies"
+},
+{
+"file": "Skills_EN.json",
+"path": [
+"data",
+12,
+0,
+0
+],
+"old": "Soc.Status",
+"new": "Soc. Status"
+},
+{
+"file": "Skills_EN.json",
+"path": [
+"data",
+16,
+0,
+0
+],
+"old": "Feeling of life",
+"new": "Feeling of Life"
+},
+{
+"file": "Skills_RU.json",
+"path": [
+"data",
+8,
+0,
+0
+],
+"old": "Блоггинг",
+"new": "Блогинг"
+},
+{
+"file": "Skills_RU.json",
+"path": [
+"data",
+12,
+0,
+0
+],
+"old": "Соц.Статус",
+"new": "Соц. статус"
+},
+{
+"file": "Skills_RU.json",
+"path": [
+"data",
+16,
+0,
+0
+],
+"old": "Ощущение жизни",
+"new": "Чувство жизни"
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+1,
+1,
+0
+],
+"old": "Художественное произведение. Добавляет ощущение жизни при прочтении.",
+"new": "Художественное произведение. Добавляет чувство жизни при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+2,
+1,
+0
+],
+"old": "Художественное произведение. Добавляет ощущение жизни при прочтении.",
+"new": "Художественное произведение. Добавляет чувство жизни при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+3,
+1,
+0
+],
+"old": "Художественное произведение. Добавляет ощущение жизни при прочтении.",
+"new": "Художественное произведение. Добавляет чувство жизни при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+4,
+1,
+0
+],
+"old": "Художественное произведение. Добавляет ощущение жизни при прочтении.",
+"new": "Художественное произведение. Добавляет чувство жизни при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+5,
+1,
+0
+],
+"old": "Художественное произведение. Добавляет ощущение жизни при прочтении.",
+"new": "Художественное произведение. Добавляет чувство жизни при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+6,
+1,
+0
+],
+"old": "Художественное произведение. Добавляет ощущение жизни при прочтении.",
+"new": "Художественное произведение. Добавляет чувство жизни при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+7,
+1,
+0
+],
+"old": "Художественное произведение. Добавляет ощущение жизни при прочтении.",
+"new": "Художественное произведение. Добавляет чувство жизни при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+8,
+1,
+0
+],
+"old": "Художественное произведение. Добавляет ощущение жизни при прочтении.",
+"new": "Художественное произведение. Добавляет чувство жизни при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+9,
+1,
+0
+],
+"old": "Художественное произведение. Добавляет ощущение жизни при прочтении.",
+"new": "Художественное произведение. Добавляет чувство жизни при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+10,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Медицина, при прочтении.",
+"new": "Научная книга, улучшающая навык Медицина при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+11,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Косметология, при прочтении.",
+"new": "Научная книга, улучшающая навык Косметология при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+12,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Экономика, при прочтении.",
+"new": "Научная книга, улучшающая навык Экономика при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+13,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Полиция, при прочтении.",
+"new": "Научная книга, улучшающая навык Полиция при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+14,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Музыка, при прочтении.",
+"new": "Научная книга, улучшающая навык Музыка при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+15,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Актёрское искусство, при прочтении.",
+"new": "Научная книга, улучшающая навык Актёрское искусство при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+16,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Вождение автомобиля, при прочтении.",
+"new": "Научная книга, улучшающая навык Вождение автомобиля при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+17,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Журналистика, при прочтении.",
+"new": "Научная книга, улучшающая навык Журналистика при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+18,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Программирование, при прочтении.",
+"new": "Научная книга, улучшающая навык Программирование при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+19,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Дизайн, при прочтении.",
+"new": "Научная книга, улучшающая навык Дизайн при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+20,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Общепит, при прочтении.",
+"new": "Научная книга, улучшающая навык Общепит при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+21,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Ритейл, при прочтении.",
+"new": "Научная книга, улучшающая навык Ритейл при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+22,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Продажи, при прочтении.",
+"new": "Научная книга, улучшающая навык Продажи при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+23,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Английский, при прочтении.",
+"new": "Научная книга, улучшающая навык Английский при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+24,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Фотография, при прочтении.",
+"new": "Научная книга, улучшающая навык Фотография при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+25,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Блоггинг, при прочтении.",
+"new": "Научная книга, улучшающая навык Блоггинг при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+26,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Кулинария, при прочтении.",
+"new": "Научная книга, улучшающая навык Кулинария при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+27,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Финансовая грамотность, при прочтении.",
+"new": "Научная книга, улучшающая навык Финансовая грамотность при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+54,
+1,
+0
+],
+"old": "После употребления этого эликсира, у героя не будет отниматься Здоровье и Чувство жизни в течении 30 лет.",
+"new": "После употребления этого эликсира, у героя не будет отниматься Здоровье и Чувство жизни в течение 30 лет."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+64,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык Видеомонтаж, при прочтении.",
+"new": "Научная книга, улучшающая навык Видеомонтаж при прочтении."
+},
+{
+"file": "SpecialShopNew_RU.json",
+"path": [
+"data",
+65,
+1,
+0
+],
+"old": "Научная книга, улучшающая навык 3D-моделирование, при прочтении.",
+"new": "Научная книга, улучшающая навык 3D-моделирование при прочтении."
+},
+{
+"file": "SpecialShop_EN.json",
+"path": [
+"data",
+1,
+7,
+0
+],
+"old": "After the use of the elixir of life, the hero won't loss the Health and a Feeling of life during 30 years.",
+"new": "After drinking the elixir of life, your Health and Feeling of Life will not decrease for 30 years."
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+1,
+1,
+0
+],
+"old": "A work of fiction. Adds a sense of life when read.",
+"new": "A work of fiction. Adds Feeling of Life when read."
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+1,
+2,
+0
+],
+"old": 129,
+"new": 117
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+2,
+1,
+0
+],
+"old": "A work of fiction. Adds a sense of life when read.",
+"new": "A work of fiction. Adds Feeling of Life when read."
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+2,
+2,
+0
+],
+"old": 127,
+"new": 147
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+3,
+1,
+0
+],
+"old": "A work of fiction. Adds a sense of life when read.",
+"new": "A work of fiction. Adds Feeling of Life when read."
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+3,
+2,
+0
+],
+"old": 134,
+"new": 136
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+4,
+1,
+0
+],
+"old": "A work of fiction. Adds a sense of life when read.",
+"new": "A work of fiction. Adds Feeling of Life when read."
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+4,
+2,
+0
+],
+"old": 136,
+"new": 119
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+5,
+1,
+0
+],
+"old": "A work of fiction. Adds a sense of life when read.",
+"new": "A work of fiction. Adds Feeling of Life when read."
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+5,
+2,
+0
+],
+"old": 135,
+"new": 143
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+6,
+1,
+0
+],
+"old": "A work of fiction. Adds a sense of life when read.",
+"new": "A work of fiction. Adds Feeling of Life when read."
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+6,
+2,
+0
+],
+"old": 106,
+"new": 116
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+7,
+1,
+0
+],
+"old": "A work of fiction. Adds a sense of life when read.",
+"new": "A work of fiction. Adds Feeling of Life when read."
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+7,
+2,
+0
+],
+"old": 127,
+"new": 140
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+8,
+1,
+0
+],
+"old": "A work of fiction. Adds a sense of life when read.",
+"new": "A work of fiction. Adds Feeling of Life when read."
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+8,
+2,
+0
+],
+"old": 148,
+"new": 118
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+9,
+1,
+0
+],
+"old": "A work of fiction. Adds a sense of life when read.",
+"new": "A work of fiction. Adds Feeling of Life when read."
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+9,
+2,
+0
+],
+"old": 149,
+"new": 147
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+10,
+2,
+0
+],
+"old": 550,
+"new": 409
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+11,
+2,
+0
+],
+"old": 455,
+"new": 597
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+12,
+2,
+0
+],
+"old": 441,
+"new": 588
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+13,
+2,
+0
+],
+"old": 495,
+"new": 578
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+14,
+2,
+0
+],
+"old": 400,
+"new": 599
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+14,
+8,
+0
+],
+"old": 15,
+"new": 0
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+15,
+2,
+0
+],
+"old": 467,
+"new": 551
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+16,
+2,
+0
+],
+"old": 511,
+"new": 497
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+17,
+2,
+0
+],
+"old": 507,
+"new": 435
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+18,
+2,
+0
+],
+"old": 500,
+"new": 579
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+19,
+2,
+0
+],
+"old": 493,
+"new": 575
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+20,
+2,
+0
+],
+"old": 465,
+"new": 507
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+21,
+2,
+0
+],
+"old": 552,
+"new": 507
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+22,
+2,
+0
+],
+"old": 560,
+"new": 598
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+23,
+2,
+0
+],
+"old": 580,
+"new": 574
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+24,
+2,
+0
+],
+"old": 521,
+"new": 582
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+25,
+2,
+0
+],
+"old": 546,
+"new": 507
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+26,
+2,
+0
+],
+"old": 459,
+"new": 482
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+27,
+2,
+0
+],
+"old": 565,
+"new": 450
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+28,
+2,
+0
+],
+"old": 1143,
+"new": 1130
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+29,
+2,
+0
+],
+"old": 1045,
+"new": 1052
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+30,
+2,
+0
+],
+"old": 5668,
+"new": 5222
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+31,
+2,
+0
+],
+"old": 21828,
+"new": 23558
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+32,
+2,
+0
+],
+"old": 3155,
+"new": 2394
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+33,
+2,
+0
+],
+"old": 2108,
+"new": 1676
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+34,
+2,
+0
+],
+"old": 540,
+"new": 503
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+35,
+2,
+0
+],
+"old": 1328,
+"new": 1076
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+36,
+2,
+0
+],
+"old": 595,
+"new": 511
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+37,
+2,
+0
+],
+"old": 1251,
+"new": 1372
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+38,
+2,
+0
+],
+"old": 2254,
+"new": 2203
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+39,
+2,
+0
+],
+"old": 93,
+"new": 71
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+40,
+2,
+0
+],
+"old": 585,
+"new": 589
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+41,
+2,
+0
+],
+"old": 517,
+"new": 562
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+42,
+2,
+0
+],
+"old": 956,
+"new": 902
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+43,
+2,
+0
+],
+"old": 1337,
+"new": 1931
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+44,
+2,
+0
+],
+"old": 2439,
+"new": 2106
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+45,
+2,
+0
+],
+"old": 3098,
+"new": 3807
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+46,
+2,
+0
+],
+"old": 543,
+"new": 567
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+47,
+2,
+0
+],
+"old": 1202,
+"new": 1344
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+48,
+2,
+0
+],
+"old": 1247,
+"new": 1208
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+49,
+2,
+0
+],
+"old": 1111,
+"new": 1317
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+50,
+2,
+0
+],
+"old": 1180,
+"new": 1125
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+51,
+2,
+0
+],
+"old": 1221,
+"new": 1135
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+52,
+2,
+0
+],
+"old": 1295,
+"new": 1124
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+53,
+2,
+0
+],
+"old": 1348,
+"new": 1036
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+54,
+1,
+0
+],
+"old": "Drink this elixir, and for the next 30 years, your Health and Life Energy will not decrease.",
+"new": "Drink this elixir, and for the next 30 years your Health and Feeling of Life will not decrease."
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+56,
+2,
+0
+],
+"old": 1054,
+"new": 1324
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+57,
+2,
+0
+],
+"old": 134,
+"new": 124
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+58,
+2,
+0
+],
+"old": 110,
+"new": 146
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+59,
+2,
+0
+],
+"old": 138,
+"new": 114
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+60,
+2,
+0
+],
+"old": 101,
+"new": 123
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+61,
+2,
+0
+],
+"old": 107,
+"new": 127
+},
+{
+"file": "SpecialShop_New_EN.json",
+"path": [
+"data",
+62,
+2,
+0
+],
+"old": 103,
+"new": 136
+},
+{
+"file": "SpecialShop_RU.json",
+"path": [
+"data",
+1,
+7,
+0
+],
+"old": "После употребления этого эликсира, у героя не будет отниматься Здоровье и Чувство жизни в течении 30 лет.",
+"new": "После употребления этого эликсира, у героя не будет отниматься Здоровье и Чувство жизни в течение 30 лет."
+},
+{
+"file": "Statistica_EN.json",
+"path": [
+"data",
+8,
+0,
+0
+],
+"old": "Friends & Acquaintances (time)",
+"new": "Friends & acquaintances (time)"
+},
+{
+"file": "Statistica_EN.json",
+"path": [
+"data",
+13,
+0,
+0
+],
+"old": "Total Lifetime Earnings",
+"new": "Total money over life"
+},
+{
+"file": "Statistica_EN.json",
+"path": [
+"data",
+16,
+0,
+0
+],
+"old": "Friends & Acquaintances",
+"new": "Friends & loved ones"
+},
+{
+"file": "Statistica_EN.json",
+"path": [
+"data",
+22,
+0,
+0
+],
+"old": "Mistress",
+"new": "Lovers"
+},
+{
+"file": "Statistica_EN.json",
+"path": [
+"data",
+38,
+0,
+0
+],
+"old": "Liters of blood drank (vampirism)",
+"new": "Liters of blood drunk (vampirism)"
+},
+{
+"file": "Transport_RU.json",
+"path": [
+"data",
+5,
+1,
+0
+],
+"old": "Горные велосипед",
+"new": "Горный велосипед"
+},
+{
+"file": "TravelActions_New_EN.json",
+"path": [
+"data",
+295,
+1,
+0
+],
+"old": "Criket G",
+"new": "Melbourne Cricket Ground"
+},
+{
+"file": "TravelActions_New_RU.json",
+"path": [
+"data",
+529,
+1,
+0
+],
+"old": "Скульптура  Родина-Мать",
+"new": "Скульптура Родина-Мать"
+},
+{
+"file": "TravelActions_New_RU.json",
+"path": [
+"data",
+869,
+1,
+0
+],
+"old": "Памятник  Уста Истины",
+"new": "Памятник Уста Истины"
+},
+{
+"file": "TravelActions_New_RU.json",
+"path": [
+"data",
+1717,
+1,
+0
+],
+"old": "Концернтый зал Дарпа",
+"new": "Концертный зал Харпа"
+},
+{
+"file": "TravelActions_New_RU.json",
+"path": [
+"data",
+1733,
+1,
+0
+],
+"old": "Морской Музей",
+"new": "Морской музей"
+}
+]
+}

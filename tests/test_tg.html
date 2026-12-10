@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>NL2 test (Telegram mock)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+<link rel="stylesheet" href="style.css">
+<script src="env.js"></script>
+<!-- ТЕСТОВАЯ страница: имитация Telegram WebApp (initData, CloudStorage в localStorage). В деплой не входит. -->
+<script>
+  window.NL2_ANALYTICS_DRYRUN = true;
+  (function () {
+    const P = 'mockcloud:';
+    const E = {}; window.__tgEmit = (n) => (E[n] || []).forEach((f) => f());
+    const get = (k) => localStorage.getItem(P + k);
+    const CS = {
+      setItem(k, v, cb) { localStorage.setItem(P + k, v); setTimeout(() => cb && cb(null, true), window.__mockDelay || 0); },
+      getItem(k, cb) { setTimeout(() => cb(null, get(k) || ''), window.__mockDelay || 0); },
+      getItems(ks, cb) { const o = {}; ks.forEach((k) => { o[k] = get(k) || ''; }); setTimeout(() => cb(null, o), window.__mockDelay || 0); },
+      removeItems(ks, cb) { ks.forEach((k) => localStorage.removeItem(P + k)); setTimeout(() => cb && cb(null, true), window.__mockDelay || 0); },
+      getKeys(cb) { const out = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(P)) out.push(k.slice(P.length)); } setTimeout(() => cb(null, out), window.__mockDelay || 0); },
+    };
+    window.Telegram = { WebApp: {
+      initData: 'mock', initDataUnsafe: { user: { id: 12345, language_code: 'ru' }, start_param: window.__startParam || 'test' },
+      platform: 'mock', version: '8.0', isVersionAtLeast: () => true, CloudStorage: CS,
+      ready() {}, expand() {}, setHeaderColor() {}, setBackgroundColor() {}, setBottomBarColor() {},
+      disableVerticalSwipes() {}, lockOrientation() {}, enableClosingConfirmation() { window.__closingConfirm = true; }, disableClosingConfirmation() { window.__closingConfirm = false; }, colorScheme: window.__colorScheme || 'light',
+      BackButton: { _cb: null, isVisible: false, onClick(f) { this._cb = f; }, show() { this.isVisible = true; }, hide() { this.isVisible = false; } },
+      HapticFeedback: { selectionChanged() { window.__hap = (window.__hap || 0) + 1; }, impactOccurred() {}, notificationOccurred(t) { (window.__hapN = window.__hapN || []).push(t); } },
+      onEvent(n, f) { (E[n] = E[n] || []).push(f); }, offEvent(n, f) { E[n] = (E[n] || []).filter((x) => x !== f); },
+      showConfirm(t, cb) { (window.__confirms = window.__confirms || []).push(t); setTimeout(() => cb && cb(!!window.__confirmAnswer), 50); },
+      showAlert(t, cb) { (window.__alerts = window.__alerts || []).push(t); setTimeout(() => cb && cb(), 50); },
+      showPopup(p, cb) { (window.__popups = window.__popups || []).push(p); const a = window.__popupAnswer; if (a !== undefined) setTimeout(() => cb && cb(a), 50); },
+      openLink(u) { console.log('openLink', u); }, openTelegramLink(u) { console.log('openTelegramLink', u); },
+      addToHomeScreen() { window.__home = (window.__home || 0) + 1; }, checkHomeScreenStatus(cb) { setTimeout(() => cb(window.__homeStatus || 'missed'), 20); },
+      openTelegramLink(u) { (window.__tgLinks = window.__tgLinks || []).push(u); },
+    } };
+  })();
+</script>
+<script src="telegram.js"></script>
+<script src="cloudsave.js"></script>
+<script src="analytics.js"></script>
+	<script src="gamehooks.js"></script>
+	<script src="tgui.js"></script>
+	<script src="growth.js"></script>
+</head>
+<body>
+<script src="scripts/modernjscheck.js"></script>
+<script src="scripts/supportcheck.js"></script>
+	<!-- Игра стартует только после загрузки облачного сохранения (cloudsave.js): иначе можно начать играть
+	     на старой копии. Без сети — сразу; если облако не ответило за 20 с — запускаемся с тем, что есть. -->
+	<!-- Заставка в цветах меню: держится, пока ждём облако и пока Construct грузит игру (аудит UI-16, CODE-06). -->
+	<style>
+	#nl2Wait{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:10;
+		background:linear-gradient(#58bdd4,#b4ffff);font:600 18px/1.4 system-ui,sans-serif;color:#0b4b5a;transition:opacity .25s}
+	#nl2Wait img{width:min(46vw,220px);height:auto}
+	#nl2Wait i{width:34px;height:34px;border-radius:50%;border:4px solid rgba(11,75,90,.25);border-top-color:#0b4b5a;animation:nl2spin .9s linear infinite}
+	@keyframes nl2spin{to{transform:rotate(360deg)}}
+	#nl2Age{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;padding:4px 10px;border:2px solid #0b4b5a;border-radius:10px;font:700 18px/1 system-ui,sans-serif;color:#0b4b5a}
+	</style>
+	<div id="nl2Wait"><b id="nl2Age" aria-label="16+">16+</b><img src="icons/loading-logo.png" alt=""><i></i><span id="nl2WaitText"></span></div>
+	<script>
+	(function () {
+		var started = false, wait = document.getElementById("nl2Wait");
+		var tg = window.Telegram && window.Telegram.WebApp, lang = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code;
+		var txt = document.getElementById("nl2WaitText"); if (txt) txt.textContent = lang && lang.indexOf("ru") !== 0 ? "Loading…" : "Загрузка…";
+		function hide() { if (!wait) return; var w = wait; wait = null; w.style.opacity = "0"; setTimeout(function () { w.remove(); }, 300); }
+		function go() {
+			if (started) return; started = true; window.__nl2GameStarted = true;
+			// заставка уходит, когда игра показала первый настоящий экран (или через 60 с)
+			var g = window.NL2Game;
+			if (g && g.onLayout) g.onLayout(function (cur) { if (cur && cur !== "PreLoad") hide(); });
+			setTimeout(hide, 60000);
+			["scripts/main.js", "adbridge.js"].forEach(function (src) {
+				var s = document.createElement("script"); s.type = "module"; s.async = false; s.src = src; document.body.appendChild(s);
+			});
+		}
+		var p = window.NL2CloudReady;
+		if (!p || !p.then || navigator.onLine === false) go();
+		else { p.then(go, go); setTimeout(function t() { if (window.__nl2Asking && Date.now() - window.__nl2Asking < 40000) setTimeout(t, 1000); else go(); }, 20000); }   // пока открыто окно «Повторить» — ждём ответа
+	})();
+	</script>
+</body>
+</html>
