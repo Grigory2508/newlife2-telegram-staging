@@ -24,7 +24,8 @@
   const arr = (key) => { try { return rt().GetObjectClassByName(C.types[key]).GetInstances()[0].GetSdkInstance(); } catch (e) { return null; } };
   const fam = (r, c) => { const a = arr('family'); return a ? a.At(r, c, 0) : null; };
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
-  const rnd = () => Math.random();
+  let rndFn = Math.random;
+  const rnd = () => rndFn();   // тесты подменяют через NL2Events.debug.random
 
   // Состояние игры для условий.
   function snap() {
@@ -34,8 +35,15 @@
       credit: +get('Credit') || 0, disease: +get('SelectDiseases') || 0, homes: +get('HomeInInvent') || 0,
       grandkids: +get('Grandchild') || 0, sexAll: +get('SexPeoplesAll') || 0, vampire: +get('Vampirism_ON') || 0,
       parent: fam(1, 1) === 1 || fam(2, 1) === 1, spouse: fam(4, 1) === 1, spouseRel: +fam(4, 8) || 0,
-      gameEvent: +get('RandomEventInThisYear') || 0,
+      gameEvent: +get('RandomEventInThisYear') || 0, feel: +get('PlayerFeelLife') || 0, cheating: +get('Cheating') || 0,
+      friend: hasFriend(),
     };
+  }
+  // Друг в контактах игры: статус 2 или 3 в таблице людей (1 — знакомый, 4 — встречаетесь).
+  function hasFriend() {
+    const a = arr('peoples'); if (!a) return false;
+    try { for (let r = 1; r < a.GetWidth(); r++) { const st = a.At(r, 1, 0); if (st === 2 || st === 3) return true; } } catch (e) {}
+    return false;
   }
 
   // ---------- память движка (одна жизнь) ----------
@@ -54,6 +62,7 @@
       if (a && fam(4, 1) === 1) { for (const c of [8, 9]) a.Set(4, c, 0, clamp((+a.At(4, c, 0) || 0) + eff.rel, 0, 100)); out.rel = eff.rel; }
     }
     if (eff.sex) addCasualSex();
+    if (eff.fn) eff.fn();   // изменения памяти линии (шкала, этап) — после чисел
     for (const [k, val] of Object.entries(eff.flags || {})) S.flags[k] = val;
     for (const k of eff.unflag || []) delete S.flags[k];
     return out;
@@ -218,7 +227,178 @@
         { text: R('Остаться на улице', 'Stay on the street'), go: () => ({ eff: { health: -15 }, res: R('Вы нашли место у теплотрассы. Зиму пережили, но здоровье подорвано.', 'You found a spot by a heating pipe. You survived the winter, but your health took a hit.') }) },
       ],
     },
+    // ================= Драматичные линии (документ «драматичные механики») =================
+    // ---- Чёрная полоса: чувство жизни ниже 25 два года подряд. Сцен самоповреждения нет. ----
+    streakEdge: {
+      chain: true, line: true,
+      when: (s) => S.flags.streak && s.feel < 10 && !S.flags.streak.edge,
+      text: R('Вы почти не выходите из дома и ничего не чувствуете.\n\nЕсли чувство жизни упадёт до нуля, персонаж умрёт. Поднять его можно досугом, хобби, отпуском и путешествиями.',
+        'You barely leave the house and feel nothing.\n\nIf joy of life drops to zero, your character will die. Leisure, hobbies, holidays and travel can raise it.'),
+      options: [
+        { text: R('Понятно', 'Got it'), go: () => ({ eff: { fn: () => { S.flags.streak.edge = 1; } }, res: R('Иногда первый шаг — просто выйти на улицу.', 'Sometimes the first step is just going outside.') }) },
+      ],
+    },
+    streakEnd: {
+      chain: true, line: true,
+      when: (s) => S.flags.streak && (S.flags.streak.good >= 2 || S.flags.streak.therapy >= 1) && s.age > S.flags.streak.since,
+      text: R('Однажды утром вы поймали себя на том, что улыбаетесь. Вы снова чувствуете вкус жизни.', 'One morning you catch yourself smiling. You can taste life again.'),
+      options: [
+        { text: R('Наконец-то', 'At last'), go: () => ({ eff: { feel: 10, unflag: ['streak'], flags: { streakDone: 1 } }, res: R('Чёрная полоса закончилась.', 'The dark stretch is over.') }) },
+      ],
+    },
+    streakYear: {
+      chain: true, line: true, repeat: 1,
+      when: (s) => S.flags.streak && s.age > S.flags.streak.since,
+      text: (s) => [R('Вы пропустили встречу с друзьями: не было сил даже ответить на сообщение.', 'You skipped a get-together with friends: you could not even answer the message.'),
+        R('Дома беспорядок, посуда неделями в раковине. Вам всё равно.', 'The house is a mess, dishes in the sink for weeks. You do not care.'),
+        R('Вы спите по четырнадцать часов и всё равно просыпаетесь уставшим.', 'You sleep fourteen hours and still wake up tired.')][s.age % 3],
+      options: [
+        { text: R('Психотерапевт', 'See a therapist'), cost: 1500, go: () => ({ eff: { money: -1500, feel: 10, fn: () => { S.flags.streak.therapy++; } }, res: R('Раз в неделю вы говорите о том, о чём молчали годами. Становится легче.', 'Once a week you talk about what you kept silent for years. It is getting easier.') }) },
+        { text: R('Позвонить другу', 'Call a friend'), if: (s) => s.friend, go: () => ({ eff: { feel: 5 }, res: R('Друг приехал с пиццей и просидел до ночи. Ничего не решилось, но вы были не одни.', 'Your friend came with pizza and stayed till late. Nothing was solved, but you were not alone.') }) },
+        { text: R('Заливать', 'Drink it away'), go: () => ({ eff: { feel: 5, fn: () => addictUp() }, res: R('Пара бокалов вечером — и мысли тише. Пока.', 'A couple of glasses in the evening, and the thoughts go quiet. For now.') }) },
+        { text: R('Ничего не делать', 'Do nothing'), go: () => ({ eff: { feel: -5 }, res: R('Дни сливаются в один серый день.', 'The days blur into one grey day.') }) },
+      ],
+    },
+    streakStart: {
+      chain: true, line: true,
+      when: (s) => !S.flags.streak && !S.flags.streakDone && (S.flags.lowYears || 0) >= 2 && s.age >= 16,
+      text: R('Вам ничего не хочется. Дни сливаются, радуют только сон и тишина.', 'You do not want anything. The days blur together; only sleep and silence feel good.'),
+      options: [
+        { text: R('Сходить к врачу', 'See a doctor'), cost: 500, go: (s) => ({ eff: { money: -500, feel: 5, flags: { streak: { since: s.age, therapy: 1, good: 0 } } }, res: R('Врач назвал это депрессией и выписал направление к психотерапевту. Уже легче, что у этого есть имя.', 'The doctor called it depression and referred you to a therapist. It helps that it has a name.') }) },
+        { text: R('Позвонить другу', 'Call a friend'), if: (s) => s.friend, go: (s) => ({ eff: { feel: 5, flags: { streak: { since: s.age, therapy: 0, good: 0 } } }, res: R('Вы проговорили полночи. Друг обещал звонить чаще.', 'You talked half the night. Your friend promised to call more often.') }) },
+        { text: R('Переждать', 'Wait it out'), go: (s) => ({ eff: { flags: { streak: { since: s.age, therapy: 0, good: 0 } } }, res: R('«Само пройдёт», — решили вы.', '“It will pass,” you decided.') }) },
+      ],
+    },
+
+    // ---- Зависимость: шкала 0–5 (пока источник — «Заливать» в чёрной полосе). ----
+    addictBottom: {
+      chain: true, line: true, repeat: 1,
+      when: (s) => (S.flags.addict || 0) >= 5,
+      text: (s) => (s.spouse ? R('Дно. Вы проснулись в чужом подъезде без телефона и денег. Супруг ставит ультиматум: лечение или развод.', 'Rock bottom. You woke up in a stranger’s stairwell with no phone and no money. Your spouse gives an ultimatum: treatment or divorce.')
+        : R('Дно. Вы проснулись в чужом подъезде без телефона и денег и не помните, как сюда попали.', 'Rock bottom. You woke up in a stranger’s stairwell with no phone and no money, and you do not remember how you got there.')),
+      options: [
+        { text: R('Лечь в реабилитацию', 'Go to rehab'), cost: 5000, go: () => (rnd() < 0.7
+          ? { eff: { money: -5000, fn: () => { S.flags.addict = 1; } }, res: R('Три месяца в клинике. Вы вышли другим человеком, но тяга никуда не делась.', 'Three months in the clinic. You came out a different person, but the craving has not gone.') }
+          : { eff: { money: -5000, fn: () => { S.flags.addict = 4; } }, res: R('Вы сбежали из клиники через месяц.', 'You ran away from the clinic after a month.') }) },
+        { text: R('Продолжить', 'Carry on'), go: () => ({ eff: { health: -20, money: -5000, rel: -30 }, res: R('Вы продолжили. Здоровье и семья платят за это.', 'You carried on. Your health and family are paying for it.') }) },
+      ],
+    },
+    addictDev: {
+      chain: true, line: true, repeat: 1,
+      when: (s) => (S.flags.addict || 0) >= 3 && S.flags.addict < 5,
+      text: (s) => R('Выпивка стала каждодневной. За год на неё ушло ' + (S.flags.addictLoss || 0).toLocaleString('ru-RU') + '$, по утрам дрожат руки.' + (s.spouse ? ' Супруг всё чаще молчит.' : ''),
+        'Drinking has become a daily thing. It cost you $' + (S.flags.addictLoss || 0).toLocaleString('en-US') + ' this year, and your hands shake in the morning.' + (s.spouse ? ' Your spouse talks less and less.' : '')),
+      options: [
+        { text: R('Лечь в реабилитацию', 'Go to rehab'), cost: 5000, go: () => (rnd() < 0.7
+          ? { eff: { money: -5000, fn: () => { S.flags.addict = 1; } }, res: R('Клиника помогла. Теперь главное — не сорваться.', 'The clinic helped. Now the main thing is not to relapse.') }
+          : { eff: { money: -5000, fn: () => addictUp() }, res: R('Вы сорвались в первую же неделю после выписки.', 'You relapsed in the first week after discharge.') }) },
+        { text: R('Бросить самому', 'Quit on your own'), go: () => (rnd() < 0.4
+          ? { eff: { health: 5, fn: () => sober() }, res: R('Было тяжело, но вы справились сами.', 'It was hard, but you did it yourself.') }
+          : { eff: { feel: -5, fn: () => addictUp() }, res: R('Неделя без алкоголя — и срыв. Стало только хуже.', 'A week without alcohol, then a relapse. It only got worse.') }) },
+        { text: R('Скрывать', 'Hide it'), go: () => ({ eff: { rel: -10, fn: () => addictUp() }, res: R('Бутылки теперь спрятаны в шкафу. Дома все делают вид, что не замечают.', 'The bottles are now hidden in the wardrobe. At home everyone pretends not to notice.') }) },
+      ],
+    },
+    addictStart: {
+      chain: true, line: true, repeat: 2,
+      when: (s) => (S.flags.addict || 0) >= 1 && S.flags.addict <= 2,
+      text: R('Вы замечаете, что снимаете стресс всё время одним способом — бокалом вечером.', 'You notice you always unwind the same way, with a glass in the evening.'),
+      options: [
+        { text: R('Ограничить себя', 'Cut back'), go: () => ({ eff: { feel: -5, fn: () => addictDown() }, res: R('Только по праздникам. Пока получается.', 'Only on holidays. So far, so good.') }) },
+        { text: R('Не обращать внимания', 'Ignore it'), go: () => ({ eff: { fn: () => addictUp() }, res: R('Все так живут, решили вы.', 'Everyone lives like this, you decided.') }) },
+      ],
+    },
+    temptation: {
+      chain: true, line: true, repeat: 5,
+      when: (s) => S.flags.sober !== undefined && s.age - S.flags.sober >= 5,
+      text: R('Праздник, все пьют. «Одна рюмка не повредит», — говорят вам.', 'A party, everyone is drinking. “One drink won’t hurt,” they tell you.'),
+      options: [
+        { text: R('Отказаться', 'Say no'), go: (s) => ({ eff: { feel: 3, flags: { sober: s.age } }, res: R('Вы пили сок весь вечер. Это было проще, чем вы думали.', 'You drank juice all night. It was easier than you thought.') }) },
+        { text: R('Одну можно', 'Just one'), go: () => ({ eff: { fn: () => { delete S.flags.sober; S.flags.addict = 2; S.flags.addictUp = (S.age || 0); } }, res: R('Одна, потом вторая. Старая привычка вернулась.', 'One, then another. The old habit is back.') }) },
+      ],
+    },
+
+    // ---- Шантаж: только если есть тайна — измена (игра), ребёнок вне брака или побег от алиментов (наши флаги). ----
+    bmReveal: {
+      chain: true, line: true,
+      when: () => S.flags.bm && S.flags.bm.reveal,
+      text: () => secretText(S.flags.bm.secret, 'reveal'),
+      options: [
+        { text: R('Что теперь будет', 'What happens now'), go: () => ({ eff: revealEff(S.flags.bm.secret), res: R('Тайна раскрыта. Шантажисту больше нечем вам угрожать.', 'The secret is out. The blackmailer has nothing left to threaten you with.') }) },
+      ],
+    },
+    bmYear: {
+      chain: true, line: true, repeat: 1,
+      when: (s) => S.flags.bm && !S.flags.bm.reveal && s.age > S.flags.bm.since,
+      text: () => R('Снова сообщение от шантажиста. Теперь он хочет ' + S.flags.bm.amount.toLocaleString('ru-RU') + '$.', 'Another message from the blackmailer. Now they want $' + S.flags.bm.amount.toLocaleString('en-US') + '.'),
+      options: [
+        { text: () => R('Заплатить ' + S.flags.bm.amount.toLocaleString('ru-RU') + '$', 'Pay $' + S.flags.bm.amount.toLocaleString('en-US')), if: (s) => s.money >= S.flags.bm.amount,
+          go: () => ({ eff: { money: -S.flags.bm.amount, fn: () => { S.flags.bm.amount = Math.round(S.flags.bm.amount * 1.5 / 100) * 100; } }, res: R('Вы заплатили. Вы знаете, что он вернётся.', 'You paid. You know they will be back.') }) },
+        { text: R('Нанять детектива', 'Hire a detective'), cost: 1500, go: () => (rnd() < 0.5
+          ? { eff: { money: -1500, feel: 10, unflag: ['bm'], flags: { bmDone: 1 } }, res: R('Детектив вычислил шантажиста — это был ваш знакомый. После разговора с ним сообщения прекратились.', 'The detective tracked the blackmailer down: it was an acquaintance of yours. After a talk, the messages stopped.') }
+          : { eff: { money: -1500 }, res: R('Детектив развёл руками: следов нет.', 'The detective came up empty: no leads.') }) },
+        { text: R('Больше не платить', 'Stop paying'), go: () => ({ eff: { fn: () => { S.flags.bm.reveal = 1; } }, res: R('Вы не ответили. Ответ пришёл не вам.', 'You did not reply. The answer went to someone else.') }) },
+      ],
+    },
+    bmStart: {
+      chain: true, line: true,
+      when: (s) => !S.flags.bm && !S.flags.bmDone && s.age >= 20 && !!secretOf(s),
+      roll: () => rnd() < 0.1,
+      text: (s) => secretText(secretOf(s), 'start'),
+      options: [
+        { text: R('Заплатить 2 000$', 'Pay $2,000'), cost: 2000, go: (s) => ({ eff: { money: -2000, flags: { bm: { since: s.age, amount: 3000, secret: secretOf(s) } } }, res: R('Вы перевели деньги на незнакомую карту.', 'You transferred the money to an unknown card.') }) },
+        { text: R('Проигнорировать', 'Ignore it'), go: (s) => ({ eff: { flags: { bm: { since: s.age, amount: 3000, secret: secretOf(s), reveal: 1 } } }, res: R('Вы удалили сообщение и постарались забыть.', 'You deleted the message and tried to forget it.') }) },
+        { text: R('Признаться самому', 'Confess yourself'), go: (s) => confess(s, secretOf(s)) },
+      ],
+    },
   };
+
+  // ---------- помощники линий ----------
+  function addictUp() { S.flags.addict = Math.min(5, (S.flags.addict || 0) + 1); S.flags.addictUp = S.age; delete S.flags.sober; }
+  function addictDown() { S.flags.addict = (S.flags.addict || 0) - 1; if (S.flags.addict <= 0) sober(); }
+  function sober() { delete S.flags.addict; delete S.flags.addictUp; delete S.flags.addictLoss; S.flags.sober = S.age; }
+  // Тайна для шантажа: измена (игра считает её сама), ребёнок вне брака, побег от алиментов.
+  function secretOf(s) {
+    if (s.cheating > 0 && s.rel > 0) return 'cheat';
+    if (S.flags.childOut !== undefined && s.spouse) return 'child';
+    if (S.flags.runaway !== undefined) return 'runaway';
+    return null;
+  }
+  const SECRET = {
+    cheat: { start: R('Анонимное сообщение: «Я знаю про твою измену. Заплати 2 000$, или узнает твоя половинка».', 'An anonymous message: “I know you cheated. Pay $2,000, or your partner finds out.”'),
+      reveal: R('Ваша половинка получила фотографии. Скандал был страшный.', 'Your partner received the photos. The row was terrible.') },
+    child: { start: R('Анонимное сообщение: «Я знаю про твоего ребёнка на стороне. Заплати 2 000$, или узнает супруг».', 'An anonymous message: “I know about your child on the side. Pay $2,000, or your spouse finds out.”'),
+      reveal: R('Супруг узнал о ребёнке на стороне. Дома стало очень тихо.', 'Your spouse found out about the child on the side. The house went very quiet.') },
+    runaway: { start: R('Анонимное сообщение: «Я знаю, где тебя ищут с алиментами. Заплати 2 000$, или скажу им».', 'An anonymous message: “I know who is looking for you over child support. Pay $2,000, or I tell them.”'),
+      reveal: R('Шантажист сдал ваш адрес. Повестка пришла почти сразу.', 'The blackmailer gave away your address. The summons arrived almost at once.') },
+  };
+  const secretText = (k, part) => (SECRET[k] || SECRET.cheat)[part];
+  function revealEff(k) {
+    if (k === 'cheat') return { rel: -30, feel: -15, unflag: ['bm'], flags: { bmDone: 1 } };
+    if (k === 'child') return { rel: -15, feel: -10, unflag: ['bm'], flags: { bmDone: 1 } };
+    return { feel: -10, unflag: ['bm'], flags: { bmDone: 1 }, fn: () => { if (S.flags.runaway !== undefined) S.flags.runaway = S.age - 3; } };   // суд по алиментам — уже в следующем году
+  }
+  function confess(s, k) {
+    const ok = rnd() < 0.5;
+    const eff = { feel: -15, rel: s.spouse || s.rel ? (ok ? -10 : -30) : 0, flags: { bmDone: 1 }, unflag: ['bm'] };
+    if (k === 'runaway') eff.fn = () => { if (S.flags.runaway !== undefined) S.flags.runaway = S.age - 3; };
+    return { eff, res: k === 'runaway' ? R('Вы сами пришли к матери ребёнка и предложили платить. Шантажисту больше нечем вам угрожать.', 'You went to the child’s mother yourself and offered to pay. The blackmailer has nothing left to threaten you with.')
+      : ok ? R('Был тяжёлый разговор. Вас простили — не сразу, но простили.', 'It was a hard conversation. You were forgiven, not at once, but forgiven.')
+        : R('Вы признались. Вас выслушали и ушли ночевать к друзьям. Доверие придётся возвращать годами.', 'You confessed. They listened and went to stay with friends. It will take years to win back trust.') };
+  }
+
+  // ---------- годовой учёт линий (в момент, когда прошёл год) ----------
+  function yearly(s) {
+    S.flags.lowYears = s.feel < 25 ? (S.flags.lowYears || 0) + 1 : 0;
+    if (S.flags.streak) S.flags.streak.good = s.feel > 40 ? (S.flags.streak.good || 0) + 1 : 0;
+    const lvl = S.flags.addict || 0;
+    if (lvl >= 3) {
+      const loss = 2000 + Math.round(rnd() * 3000), hp = 5 + Math.round(rnd() * 5);
+      set('PlayerMoney', get('PlayerMoney') - loss); set('PlayerHealth', clamp(get('PlayerHealth') - hp, -100, 100));
+      S.flags.addictLoss = loss;
+    } else if (lvl > 0 && (S.flags.addictUp === undefined || S.flags.addictUp < s.age - 1)) {
+      addictDown();   // на ранней стадии год без срыва снижает шкалу
+    }
+  }
   const ORDER = Object.keys(EV);
 
   // ---------- выбор события ----------
@@ -236,7 +416,8 @@
   }
   function pick(s) {
     // продолжения цепочек — в свой год, без общего жребия и паузы
-    for (const id of ORDER) if (EV[id].chain && canShow(id, s) && (!EV[id].roll || EV[id].roll())) return id;
+    // окна драматичных линий (line) — не в год, когда у игры было своё событие
+    for (const id of ORDER) if (EV[id].chain && !(EV[id].line && s.gameEvent) && canShow(id, s) && (!EV[id].roll || EV[id].roll())) return id;
     if (s.gameEvent) return null;                      // у игры в этом году было своё событие
     if (s.age - S.last < MIN_GAP) return null;
     if (rnd() >= api.debug.chance) return null;
@@ -318,6 +499,7 @@
       S.lastSex = Math.max(0, s.sexAll - (S.sexAll0 === null ? s.sexAll : S.sexAll0));
       S.sexAll0 = s.sexAll; S.age = s.age; pending = true; calmSince = 0;
       if (S.flags.alimony !== undefined && s.age <= S.flags.alimony) { set('PlayerMoney', get('PlayerMoney') - 1000); toast(); }
+      yearly(s);
     }
     if (!pending) return;
     const busy = g.v('Message_Active') || +get('Tutorial') !== 2 || window.__nl2Asking || (window.NL2Ads && window.NL2Ads.showing);
@@ -355,6 +537,6 @@
   const api = window.NL2Events = {
     events: EV,
     get state() { return S; },
-    debug: { chance: CHANCE, auto: true, force: (id) => show(id), pick: () => pick(snap()), snap, reset: newLife, get showing() { return showing; } },
+    debug: { chance: CHANCE, auto: true, random: (fn) => { rndFn = fn || Math.random; }, yearly: () => yearly(snap()), force: (id) => show(id), pick: () => pick(snap()), snap, reset: newLife, get showing() { return showing; } },
   };
 })();

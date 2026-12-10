@@ -19,7 +19,7 @@ window.__t = {
   fam: (r, c, x) => { const a = window.__rt.GetObjectClassByName('Array_Family').GetInstances()[0].GetSdkInstance(); if (x !== undefined) a.Set(r, c, 0, x); return a.At(r, c, 0); },
   sl: (r) => window.__rt.GetObjectClassByName('Array_SexList').GetInstances()[0].GetSdkInstance().At(r, 0, 0),
   box: () => { const b = document.getElementById('nl2Ev'); return b && b.style.display !== 'none' ? { text: b.innerText, buttons: [...b.querySelectorAll('button')].map(x => x.textContent) } : null; },
-  press: (label) => { const b = [...document.querySelectorAll('#nl2Ev button')].find(x => x.textContent === label); if (!b) return false; b.click(); return true; },
+  press: (label) => { const n = (x) => x.replace(/\u00a0/g, ' '); const b = [...document.querySelectorAll('#nl2Ev button')].find(x => n(x.textContent) === n(label)); if (!b) return false; b.click(); return true; },
 };"""
 
 async def setup(g):
@@ -105,8 +105,19 @@ async def t_each():
     check('paid options hidden when money is short', poor and poor['buttons'] == ['Пусть идёт как идёт'], poor and poor['buttons'])
     free = await ev(g, "Object.entries(NL2Events.events).filter(([k, e]) => !e.options.some(o => !o.cost)).map(([k]) => k)")
     check('every event has a free option', not free, free)
-    texts_en = await ev(g, "Object.entries(NL2Events.events).every(([k, e]) => (typeof e.text === 'function' ? e.text({male: true}) : e.text).en && e.options.every(o => o.text.en))")
-    check('every event has English texts', texts_en)
+    bad = await ev(g, """(() => { const F = NL2Events.state.flags, keep = JSON.stringify(F); const bad = [];
+        Object.assign(F, { bm: { amount: 3000, secret: 'cheat', since: 1 }, addictLoss: 2500 });
+        const base = NL2Events.debug.snap();
+        for (const male of [true, false]) {
+          const s = Object.assign({}, base, { male, spouse: true });
+          for (const [k, e] of Object.entries(NL2Events.events)) {
+            const all = [e.text, ...e.options.map(o => o.text)];
+            for (const x of all) { const o = typeof x === 'function' ? x(s) : x; if (!o || !o.ru || !o.en) bad.push(k); }
+          }
+        }
+        for (const k of Object.keys(F)) delete F[k]; Object.assign(F, JSON.parse(keep));
+        return [...new Set(bad)]; })()""")
+    check('every event has Russian and English texts', not bad, bad)
     errs = console_errors(g); check('no console errors', not errs, errs[:3])
     await g.br.close(); await g.pw.stop()
 
