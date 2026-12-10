@@ -90,16 +90,18 @@ async def t_back():
     await g.br.close(); await g.pw.stop()
 
 async def t_lang():
-    L = "() => [NL2I18n.lang(), localStorage.getItem('nl2_lang'), (document.getElementById('nl2WaitText')||{}).textContent || null]"
+    # надпись заставки запоминаем в момент показа: под нагрузкой игра грузится быстрее, чем тест успевает её прочитать
+    SPLASH = "document.addEventListener('DOMContentLoaded', () => { const t = document.getElementById('nl2WaitText'); window.__splash = t && t.textContent; });"
+    L = "() => [NL2I18n.lang(), localStorage.getItem('nl2_lang'), window.__splash || null]"
     # язык Telegram до выбора в игре
     for code, want in [('ru', 'ru'), ('uk', 'ru'), ('', 'ru'), ('de', 'en'), ('en-US', 'en')]:
-        g = await launch(init="window.__tgLang = %s;" % json.dumps(code), wait_splash=False)
+        g = await launch(init="window.__tgLang = %s;" % json.dumps(code) + SPLASH, wait_splash=False)
         await asyncio.sleep(1.5)
         r = await g.p.evaluate(L)
         check('telegram %r → %s (splash)' % (code, want), r[0] == want and r[2] == ('Загрузка…' if want == 'ru' else 'Loading…'), r)
         await g.br.close(); await g.pw.stop()
     # Telegram на русском, в игре выбран английский: дальше всё на английском, и после перезапуска тоже
-    g = await launch()
+    g = await launch(init=SPLASH)
     await play_to_game(g, EN)
     r = await g.p.evaluate(L)
     check('game EN chosen → en, remembered', r[0] == 'en' and r[1] == 'en', r)
